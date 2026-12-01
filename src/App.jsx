@@ -210,7 +210,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="app-root min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* Exclusive Master Authentication Gate */}
       <AuthGateModal
         isLocked={isLocked}
@@ -220,6 +220,7 @@ export default function App() {
       {/* Main App Content (Only accessible after passphrase authentication) */}
       {!isLocked && (
         <>
+          <div className={`flex flex-col flex-1 ${isReportOpen ? 'no-print' : ''}`}>
           {/* Top Header */}
           <Header
             currentProject={currentProject}
@@ -304,6 +305,7 @@ export default function App() {
               </p>
             </div>
           </footer>
+          </div>
 
           {/* Modals */}
           <AcademicReportModal

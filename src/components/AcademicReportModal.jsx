@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   SYLLABUS_SECTIONS, 
   generateDefaultAiAudit, 
@@ -33,6 +33,11 @@ export default function AcademicReportModal({
 }) {
   const [copied, setCopied] = useState(false);
   const [lecturerNotes, setLecturerNotes] = useState(currentProject.lecturerNotes || '');
+  const reportBodyRef = useRef(null);
+
+  useEffect(() => {
+    setLecturerNotes(currentProject.lecturerNotes || '');
+  }, [currentProject.id, currentProject.lecturerNotes]);
 
   if (!isOpen) return null;
 
@@ -80,7 +85,38 @@ export default function AcademicReportModal({
   else if (finalScore >= 40) { gradeLetter = 'D'; gradePredicate = 'Kurang (Tidak Memenuhi Standar)'; }
 
   const handlePrint = () => {
-    window.print();
+    if (lecturerNotes !== (currentProject.lecturerNotes || '')) {
+      onUpdateProject({
+        ...currentProject,
+        lecturerNotes
+      });
+    }
+
+    if (reportBodyRef.current) {
+      reportBodyRef.current.scrollTop = 0;
+    }
+
+    const originalTitle = document.title;
+    const safeClass = (currentProject.classGroup || '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const safeName = (currentProject.studentName || 'Mahasiswa').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const safeNim = (currentProject.studentNim || 'KP').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const fileParts = ['Laporan_Nilai_QA', safeClass, safeName, safeNim].filter(Boolean);
+    document.title = fileParts.join('_');
+
+    let restored = false;
+    const restoreTitle = () => {
+      if (!restored) {
+        restored = true;
+        document.title = originalTitle;
+        window.removeEventListener('afterprint', restoreTitle);
+      }
+    };
+
+    window.addEventListener('afterprint', restoreTitle);
+    setTimeout(() => {
+      window.print();
+      setTimeout(restoreTitle, 1500);
+    }, 60);
   };
 
   const handleDownloadMarkdown = () => {
@@ -255,8 +291,8 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="academic-report-overlay fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div className="academic-report-dialog bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         
         {/* Modal Toolbar (Hidden on Print) */}
         <div className="no-print p-4 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
@@ -314,10 +350,13 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
         </div>
 
         {/* Printable Academic Document Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 bg-white text-slate-900 print-card font-sans">
+        <div
+          ref={reportBodyRef}
+          className="academic-report-body flex-1 overflow-y-auto p-6 sm:p-10 bg-white text-slate-900 font-sans"
+        >
           
           {/* Academic Header / Kop Surat */}
-          <div className="border-b-2 border-slate-900 pb-4 mb-6 text-center relative">
+          <div className="print-avoid-break border-b-2 border-slate-900 pb-4 mb-5 text-center relative">
             <h2 className="text-sm uppercase tracking-widest font-bold text-slate-600">
               PROGRAM STUDI SISTEM INFORMASI
             </h2>
@@ -335,15 +374,20 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
           </div>
 
           {/* Identity Table */}
-          <div className="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-3 gap-x-4">
+          <div className="print-avoid-break mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-y-3 gap-x-4">
               <div>
-                <span className="text-slate-500 block text-[11px]">Nama Mahasiswa:</span>
+                <span className="text-slate-500 block text-[11px]">Nama Mahasiswa / Kelompok:</span>
                 <span className="font-bold text-slate-900 text-sm">{currentProject.studentName}</span>
+                {currentProject.classGroup && !(currentProject.studentName || '').toLowerCase().includes(currentProject.classGroup.toLowerCase()) && (
+                  <span className="block text-[10px] font-semibold text-slate-600 mt-0.5">
+                    {currentProject.classGroup}
+                  </span>
+                )}
               </div>
               <div>
                 <span className="text-slate-500 block text-[11px]">NIM Mahasiswa:</span>
-                <span className="font-bold font-mono text-slate-900 text-sm">{currentProject.studentNim}</span>
+                <span className="font-bold font-mono text-slate-900 text-sm break-all">{currentProject.studentNim}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[11px]">Mata Kuliah:</span>
@@ -353,7 +397,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                 <span className="text-slate-500 block text-[11px]">Tahun Akademik:</span>
                 <span className="font-semibold text-slate-800">{currentProject.academicYear}</span>
               </div>
-              <div className="sm:col-span-2">
+              <div className="col-span-2 print:col-span-2">
                 <span className="text-slate-500 block text-[11px]">Judul Proyek Aplikasi:</span>
                 <span className="font-bold text-slate-900">{currentProject.projectName}</span>
               </div>
@@ -365,15 +409,21 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                 <span className="text-slate-500 block text-[11px]">Tanggal Penilaian:</span>
                 <span className="font-semibold text-slate-800">{currentProject.evaluationDate || '2026-11-22'}</span>
               </div>
+              {currentProject.targetUrl && (
+                <div className="col-span-2 sm:col-span-4 print:col-span-4 pt-2 border-t border-slate-200/80">
+                  <span className="text-slate-500 block text-[11px]">URL Target Aplikasi / Hosting:</span>
+                  <span className="font-mono text-[11px] font-semibold text-slate-800 break-all">{currentProject.targetUrl}</span>
+                </div>
+              )}
             </div>
 
             {/* Tim Anggota Kelompok Kerja Praktik (Jika Ada) */}
             {currentProject.teamMembers && currentProject.teamMembers.length > 0 && (
               <div className="mt-3 pt-3 border-t border-slate-200">
-                <span className="font-bold text-slate-700 block text-[11px] uppercase tracking-wider mb-2">
+                <span className="print-keep-with-next font-bold text-slate-700 block text-[11px] uppercase tracking-wider mb-2">
                   Daftar Anggota Kelompok Kerja Praktik ({currentProject.teamMembers.length} Mahasiswa):
                 </span>
-                <div className="overflow-hidden rounded-lg border border-slate-200">
+                <div className="print-table-wrap overflow-hidden rounded-lg border border-slate-200">
                   <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
                     <thead className="bg-slate-100 font-semibold text-slate-700">
                       <tr>
@@ -390,7 +440,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                           <td className="py-1.5 px-3 font-mono font-bold text-slate-900">{m.nim}</td>
                           <td className="py-1.5 px-3 font-medium text-slate-800">{m.name}</td>
                           <td className="py-1.5 px-3 text-center text-[11px] text-slate-600">
-                            {idx === 0 ? 'Ketua / Lead Developer' : 'Anggota Pengembang'}
+                            {m.role || (idx === 0 ? 'Ketua / Lead Developer' : 'Anggota Pengembang')}
                           </td>
                         </tr>
                       ))}
@@ -402,7 +452,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
           </div>
 
           {/* Final Score Banner */}
-          <div className="mb-6 p-4 rounded-xl border-2 border-slate-900 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="print-avoid-break mb-5 p-4 rounded-xl border-2 border-slate-900 bg-slate-50 flex flex-col sm:flex-row print:flex-row items-center justify-between gap-4">
             <div>
               <span className="text-xs uppercase font-bold tracking-wider text-slate-600 block">
                 Hasil Penilaian Kumulatif
@@ -419,7 +469,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
               </p>
             </div>
 
-            <div className="text-right text-xs space-y-1">
+            <div className="text-right text-xs space-y-1 shrink-0">
               <div className="font-medium text-emerald-700">✓ {passedCount} Fitur Tuntas (Passed)</div>
               <div className="font-medium text-amber-700">~ {partialCount} Fitur Sebagian (Partial)</div>
               <div className="font-medium text-rose-700">✗ {missingCount} Fitur Belum Ada (Missing)</div>
@@ -428,23 +478,23 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
 
           {/* Section Matrix */}
           <div className="mb-6 space-y-4">
-            <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-300">
+            <h3 className="print-keep-with-next font-bold text-sm text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-300">
               Matriks Penilaian Detail Fitur & Integrasi
             </h3>
 
             {SYLLABUS_SECTIONS.map((section) => (
-              <div key={section.id} className="text-xs border border-slate-200 rounded-lg overflow-hidden">
-                <div className="bg-slate-100 p-2.5 font-bold text-slate-900 flex justify-between border-b border-slate-200">
+              <div key={section.id} className="print-table-wrap text-xs border border-slate-200 rounded-lg overflow-hidden">
+                <div className="print-keep-with-next bg-slate-100 p-2.5 font-bold text-slate-900 flex justify-between border-b border-slate-200">
                   <span>{section.title}</span>
                   <span className="text-slate-600 font-normal">Bobot: {section.weight}%</span>
                 </div>
                 <table className="w-full text-left border-collapse text-[11px]">
                   <thead>
                     <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
-                      <th className="p-2 w-1/4">Nama Fitur</th>
-                      <th className="p-2 w-1/2">Ketentuan Silabus</th>
-                      <th className="p-2 w-1/12 text-center">Status</th>
-                      <th className="p-2 w-1/12 text-center">Nilai</th>
+                      <th className="p-2 w-[23%]">Nama Fitur</th>
+                      <th className="p-2 w-[55%]">Ketentuan Silabus</th>
+                      <th className="p-2 w-[12%] text-center">Status</th>
+                      <th className="p-2 w-[10%] text-center">Nilai</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -452,8 +502,8 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                       const scoreObj = scores[item.id] || { status: 'MISSING', score: 0 };
                       return (
                         <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/50">
-                          <td className="p-2 font-semibold text-slate-800">{item.name}</td>
-                          <td className="p-2 text-slate-600">
+                          <td className="p-2 font-semibold text-slate-800 align-top">{item.name}</td>
+                          <td className="p-2 text-slate-600 align-top">
                             {item.requirement}
                             {scoreObj.note && (
                               <div className="text-slate-900 font-medium mt-0.5 italic">
@@ -461,8 +511,8 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                               </div>
                             )}
                           </td>
-                          <td className="p-2 text-center font-bold">
-                            <span className={`px-1.5 py-0.5 rounded text-[10px] ${
+                          <td className="p-2 text-center font-bold align-top">
+                            <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] ${
                               scoreObj.status === 'PASSED' ? 'bg-emerald-100 text-emerald-800' :
                               scoreObj.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800' :
                               'bg-rose-100 text-rose-800'
@@ -470,7 +520,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                               {scoreObj.status}
                             </span>
                           </td>
-                          <td className="p-2 text-center font-mono font-bold text-slate-800">
+                          <td className="p-2 text-center font-mono font-bold text-slate-800 align-top">
                             {scoreObj.score}
                           </td>
                         </tr>
@@ -485,13 +535,13 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
           {/* Security & Vulnerability Findings */}
           {vulnerabilities.length > 0 && (
             <div className="mb-6 p-4 rounded-xl border border-rose-300 bg-rose-50 text-xs">
-              <h4 className="font-bold text-rose-900 flex items-center gap-1.5 mb-2">
+              <h4 className="print-keep-with-next font-bold text-rose-900 flex items-center gap-1.5 mb-2">
                 <ShieldCheck className="w-4 h-4 text-rose-700" />
                 Temuan Celah Keamanan & Kerentanan Kode (Wajib Diperbaiki)
               </h4>
               <div className="space-y-2">
                 {vulnerabilities.map((v, i) => (
-                  <div key={i} className="p-2 rounded bg-white border border-rose-200">
+                  <div key={i} className="print-avoid-break p-2 rounded bg-white border border-rose-200">
                     <span className="font-bold text-rose-800">[{v.severity}] {v.rule}</span>
                     <span className="text-slate-500 ml-2">File: {v.file}</span>
                     <p className="text-slate-700 mt-1">{v.description}</p>
@@ -505,25 +555,25 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
           )}
 
           {/* Section: Audit Deteksi Pemanfaatan AI & Bimbingan Pedagogis */}
-          <div className="mb-6 p-4 rounded-xl border border-purple-200 bg-purple-50/50 text-xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-200 pb-3">
-              <div className="flex items-center gap-2">
-                <BrainCircuit className="w-5 h-5 text-purple-700 shrink-0" />
-                <div>
-                  <h4 className="font-bold text-sm text-purple-950">
+          <div className="page-break mb-6 p-4 rounded-xl border border-purple-200 bg-purple-50/50 text-xs space-y-4">
+            <div className="print-avoid-break print-keep-with-next flex flex-col gap-2 border-b border-purple-200 pb-3">
+              <div className="flex items-start gap-2.5">
+                <BrainCircuit className="w-5 h-5 text-purple-700 shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1">
+                  <h4 className="font-bold text-sm text-purple-950 leading-snug">
                     Audit Deteksi Pemanfaatan Generative AI & Bimbingan Pedagogis
                   </h4>
-                  <span className="text-[11px] text-purple-700">
+                  <span className="text-[11px] text-purple-700 block mt-0.5">
                     Analisis Estimasi AI, Indikator per Modul, Nasihat Akademik, dan Scope PR Mahasiswa
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 font-mono font-bold text-xs border border-purple-300">
                   {aiAudit.overallPercentage}% AI-Assisted
                 </span>
-                <span className="text-[10px] font-semibold text-purple-800 bg-purple-200/60 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-semibold text-purple-800 bg-purple-200/60 px-2.5 py-1 rounded-lg">
                   {aiAudit.classification}
                 </span>
               </div>
@@ -534,26 +584,26 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
             </p>
 
             {/* Feature Breakdown Table */}
-            <div className="border border-purple-200 rounded-lg overflow-hidden bg-white">
-              <div className="bg-purple-100/70 p-2 font-bold text-purple-950 text-[11px]">
+            <div className="print-table-wrap border border-purple-200 rounded-lg overflow-hidden bg-white">
+              <div className="print-keep-with-next bg-purple-100/70 p-2 font-bold text-purple-950 text-[11px]">
                 Tabel Rincian Fitur & Indikator Deteksi AI:
               </div>
               <table className="w-full text-left border-collapse text-[11px]">
                 <thead>
                   <tr className="bg-purple-50 text-purple-900 border-b border-purple-200 font-semibold">
-                    <th className="p-2 w-1/4">Modul / Fitur</th>
-                    <th className="p-2 w-1/12 text-center">Estimasi AI</th>
-                    <th className="p-2 w-1/3">Kenapa Diasumsikan AI?</th>
-                    <th className="p-2 w-1/3">Fitur yang Diwakili AI</th>
+                    <th className="p-2 w-[23%]">Modul / Fitur</th>
+                    <th className="p-2 w-[11%] text-center">Estimasi AI</th>
+                    <th className="p-2 w-[33%]">Kenapa Diasumsikan AI?</th>
+                    <th className="p-2 w-[33%]">Fitur yang Diwakili AI</th>
                   </tr>
                 </thead>
                 <tbody>
                   {aiAudit.featureBreakdown && aiAudit.featureBreakdown.map((f, i) => (
                     <tr key={i} className="border-b border-slate-100 hover:bg-purple-50/30">
-                      <td className="p-2 font-semibold text-slate-900">{f.feature}</td>
-                      <td className="p-2 text-center font-mono font-bold text-purple-800">{f.aiPercentage}%</td>
-                      <td className="p-2 text-slate-700 text-[10px] leading-tight">{f.indicator}</td>
-                      <td className="p-2 text-slate-700 text-[10px] leading-tight">{f.whatAiDid}</td>
+                      <td className="p-2 font-semibold text-slate-900 align-top">{f.feature}</td>
+                      <td className="p-2 text-center font-mono font-bold text-purple-800 align-top">{f.aiPercentage}%</td>
+                      <td className="p-2 text-slate-700 text-[10px] leading-tight align-top">{f.indicator}</td>
+                      <td className="p-2 text-slate-700 text-[10px] leading-tight align-top">{f.whatAiDid}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -561,7 +611,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
             </div>
 
             {/* Dosen Human Advice Box */}
-            <div className="p-3.5 rounded-lg border border-amber-300 bg-amber-50/80 text-amber-950 space-y-1.5">
+            <div className="print-avoid-break p-3.5 rounded-lg border border-amber-300 bg-amber-50/80 text-amber-950 space-y-1.5">
               <span className="font-bold text-xs text-amber-900 flex items-center gap-1.5">
                 <GraduationCap className="w-4 h-4 text-amber-700" />
                 Nasihat Manusiawi Dosen Penguji & Pembimbing (Faik Bajsair, S.Kom., M.Kom.):
@@ -573,13 +623,13 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
 
             {/* Homework PR Scope */}
             <div className="space-y-2">
-              <span className="font-bold text-xs text-indigo-950 flex items-center gap-1.5">
+              <span className="print-keep-with-next font-bold text-xs text-indigo-950 flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4 text-indigo-700" />
                 Daftar PR (Scope Materi yang Wajib Dipelajari Mahasiswa Sebelum Sidang):
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-2 text-[11px]">
                 {aiAudit.homeworkScope && aiAudit.homeworkScope.map((hw, i) => (
-                  <div key={i} className="p-2.5 rounded-lg border border-indigo-200 bg-white">
+                  <div key={i} className="print-avoid-break p-2.5 rounded-lg border border-indigo-200 bg-white">
                     <span className="font-bold text-indigo-900 block mb-0.5">
                       PR {i + 1}: {hw.topic}
                     </span>
@@ -597,7 +647,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
 
           {/* Section: Penilaian Deskriptif Resmi Dosen Penguji */}
           <div className="mb-6 p-4 rounded-xl border border-slate-300 bg-slate-50 text-xs space-y-3">
-            <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
+            <div className="print-avoid-break print-keep-with-next border-b border-slate-200 pb-2 flex items-center justify-between gap-2">
               <div>
                 <h4 className="font-bold text-sm text-slate-900">
                   Penilaian Deskriptif Resmi Dosen Penguji (Faik Bajsair, S.Kom., M.Kom.)
@@ -606,7 +656,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                   Evaluasi Holistik Capaian Kerja Praktik & Kesiapan Aplikasi
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold text-[10px]">
+              <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold text-[10px] shrink-0">
                 {descriptive.academicRole}
               </span>
             </div>
@@ -615,19 +665,19 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
               <strong>Ringkasan Eksekutif:</strong> {descriptive.executiveSummary}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-              <div className="p-2.5 rounded bg-white border border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 text-[11px]">
+              <div className="print-avoid-break p-2.5 rounded bg-white border border-slate-200">
                 <strong className="text-blue-900 block mb-1">🏢 Kesesuaian Bisnis ERP UMKM:</strong>
                 <p className="text-slate-700 leading-tight text-[10px]">{descriptive.businessModelEvaluation}</p>
               </div>
-              <div className="p-2.5 rounded bg-white border border-slate-200">
+              <div className="print-avoid-break p-2.5 rounded bg-white border border-slate-200">
                 <strong className="text-teal-900 block mb-1">⚙️ Kualitas Arsitektur Teknis:</strong>
                 <p className="text-slate-700 leading-tight text-[10px]">{descriptive.technicalArchitectureEvaluation}</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-              <div className="p-2.5 rounded bg-emerald-50 border border-emerald-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 text-[11px]">
+              <div className="print-avoid-break p-2.5 rounded bg-emerald-50 border border-emerald-200">
                 <strong className="text-emerald-900 block mb-1">✓ Poin Keunggulan Proyek:</strong>
                 <ul className="space-y-1 text-slate-700 text-[10px]">
                   {descriptive.strengths && descriptive.strengths.map((s, i) => (
@@ -635,7 +685,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
                   ))}
                 </ul>
               </div>
-              <div className="p-2.5 rounded bg-amber-50 border border-amber-200">
+              <div className="print-avoid-break p-2.5 rounded bg-amber-50 border border-amber-200">
                 <strong className="text-amber-900 block mb-1">! Celah yang Perlu Diperbaiki:</strong>
                 <ul className="space-y-1 text-slate-700 text-[10px]">
                   {descriptive.weaknesses && descriptive.weaknesses.map((w, i) => (
@@ -645,7 +695,7 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
               </div>
             </div>
 
-            <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[11px]">
+            <div className="print-avoid-break p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[11px]">
               <strong className="text-indigo-950 block">Keputusan Sidang / Evaluasi:</strong>
               <span className="font-bold text-indigo-900 text-xs block mt-0.5">
                 {descriptive.finalVerdict}
@@ -656,38 +706,44 @@ Silakan buka file laporan detail untuk melihat rincian modul yang harus diperbai
             </div>
           </div>
 
-          {/* Lecturer Notes & Signature Section */}
-          <div className="mb-6">
-            <h4 className="font-bold text-xs uppercase tracking-wider text-slate-700 mb-2">
-              Catatan & Arahan Pembinaan Dosen:
-            </h4>
-            <div className="no-print mb-2">
-              <textarea
-                rows={3}
-                value={lecturerNotes}
-                onChange={(e) => setLecturerNotes(e.target.value)}
-                onBlur={saveNotes}
-                placeholder="Tuliskan evaluasi, saran perbaikan, atau batas waktu revisi untuk mahasiswa..."
-                className="w-full p-2.5 rounded-lg border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
-              />
-            </div>
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
-              {lecturerNotes || 'Aplikasi dinilai sesuai standar silabus pemrograman dan arsitektur enterprise.'}
-            </div>
-          </div>
-
-          {/* Signature Box */}
-          <div className="pt-6 border-t border-slate-300 flex justify-end">
-            <div className="text-center text-xs min-w-[220px]">
-              <span className="text-slate-500 block mb-12">
-                Dosen Penguji / Quality Analyst,
-              </span>
-              <div className="font-bold text-slate-900 border-b border-slate-900 pb-1">
-                Faik Bajsair, S.Kom., M.Kom.
+          {/* Lecturer Notes & Signature Section (Kept Together on Print) */}
+          <div className="print-avoid-break">
+            <div className="mb-6">
+              <h4 className="print-keep-with-next font-bold text-xs uppercase tracking-wider text-slate-700 mb-2">
+                Catatan & Arahan Pembinaan Dosen:
+              </h4>
+              <div className="no-print mb-2">
+                <textarea
+                  rows={3}
+                  value={lecturerNotes}
+                  onChange={(e) => setLecturerNotes(e.target.value)}
+                  onBlur={saveNotes}
+                  placeholder="Tuliskan evaluasi, saran perbaikan, atau batas waktu revisi untuk mahasiswa..."
+                  className="w-full p-2.5 rounded-lg border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                />
               </div>
-              <span className="text-slate-600 text-[11px] block mt-0.5">
-                Dosen Program Studi Sistem Informasi
-              </span>
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
+                {lecturerNotes || 'Aplikasi dinilai sesuai standar silabus pemrograman dan arsitektur enterprise.'}
+              </div>
+            </div>
+
+            {/* Signature Box */}
+            <div className="pt-6 border-t border-slate-300 flex justify-between items-end gap-4">
+              <div className="text-[10px] text-slate-500">
+                <p className="font-semibold text-slate-700">APEX-QA™ Academic Quality Assurance Report</p>
+                <p>Program Studi Sistem Informasi • Dicetak pada {new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              </div>
+              <div className="text-center text-xs min-w-[220px]">
+                <span className="text-slate-500 block mb-14">
+                  Dosen Penguji / Quality Analyst,
+                </span>
+                <div className="font-bold text-slate-900 border-b border-slate-900 pb-1">
+                  Faik Bajsair, S.Kom., M.Kom.
+                </div>
+                <span className="text-slate-600 text-[11px] block mt-0.5">
+                  Dosen Program Studi Sistem Informasi
+                </span>
+              </div>
             </div>
           </div>
 
