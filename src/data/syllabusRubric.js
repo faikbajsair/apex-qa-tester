@@ -709,18 +709,59 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-s5a-kelompok-7') {
-    // Kelompok 7 (Bolang.com): 42 / 100 - Grade D (Belum Ada Live Hosting & Git)
-    const res = createBase(0, 'Belum diimplementasikan.');
-    allIds.forEach(id => {
-      res[id] = { status: 'MISSING', score: 0, note: 'Belum ada URL live hosting publik dan repositori git.' };
-    });
-    [
-      'fe_beranda', 'fe_tentang_kami', 'fe_kontak_kami', 'fe_katalog_produk',
-      'erp_produk', 'erp_kategori', 'erp_users_admin', 'erp_pesanan',
-      'ux_ui_bersih', 'ux_intuitif', 'erp_sync_inventaris'
-    ].forEach(id => {
-      res[id] = { status: 'PARTIAL', score: 45, note: 'Tahap perancangan konseptual proposal (belum ada kode/hosting).' };
-    });
+    // Kelompok 7 (Bolang.com - Update Live Audit 2026-12-01): 62 / 100 - Grade C
+    const res = createBase(0, 'Belum tersedia pada versi live saat ini.');
+    // Section 1: Frontend 1
+    res.fe_beranda = { status: 'PASSED', score: 88, note: 'Landing page dark-green sporty aktif di https://bolang.infinityfreeapp.com/bolang/ dengan hero banner dan 3 kartu keunggulan.' };
+    res.fe_tentang_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Tentang Kami (visi/misi/profil) pada navigasi situs.' };
+    res.fe_kontak_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kontak Kami, form pesan, maupun peta lokasi.' };
+    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ (pertanyaan yang sering diajukan).' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat dan Ketentuan booking lapangan.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi pengguna.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 55, note: 'Rating bintang lapangan (4.7–4.9) tampil pada kartu katalog, namun belum ada halaman testimoni/ulasan pelanggan.' };
+    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Blog atau artikel berita olahraga.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Promo atau kode voucher diskon sewa lapangan.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur simpan lapangan favorit (Wishlist).' };
+
+    // Section 2: Frontend 2
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 65, note: 'Fitur Login & Daftar akun pelanggan mandiri tersedia, namun pengaturan profil/ganti password/notifikasi belum lengkap.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 85, note: 'Menu Riwayat pemesanan aktif dengan pencatatan kode booking (BOL-5470, BOL-8903, dll.).' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 80, note: 'Informasi metode pembayaran (Virtual Account Bank, QRIS, E-Wallet) tercantum jelas.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 65, note: 'Adaptasi non-fisik (sewa lapangan): filter lokasi area Jakarta Selatan & jadwal main tersedia, belum ada manajemen profil tim/e-ticket.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 92, note: 'Katalog lapangan olahraga lengkap dengan filter kategori (Padel, Mini Soccer, Futsal, Badminton), filter area Jakarta Selatan, rating, dan tarif per jam.' };
+    res.fe_keranjang = { status: 'PASSED', score: 82, note: 'Alur pemilihan lapangan & jadwal slot sewa (menu Sewa) berfungsi baik.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 70, note: 'Pilihan pembayaran tersedia, namun integrasi gateway callback otomatis (Midtrans/Xendit) belum terverifikasi.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 65, note: 'Adaptasi non-fisik: reservasi jadwal lapangan di venue, belum ada opsi e-ticket QR maupun bayar di venue terstruktur.' };
+    res.fe_checkout = { status: 'PASSED', score: 86, note: 'Proses booking & pembuatan transaksi (BOL-xxxx) berjalan dan tersimpan ke database MySQL.' };
+
+    // Section 3: Backend ERP 1
+    res.erp_produk = { status: 'PASSED', score: 88, note: 'Modul manajemen Lapangan (bolang-admin/courts.php) tersedia di panel admin.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 82, note: 'Modul manajemen Pengguna (bolang-admin/users.php) mencatat 8 pengguna aktif.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 60, note: 'Adaptasi non-fisik: status booking tercatat di tabel Transaksi, namun belum ada modul manajemen jadwal check-in venue/e-ticket.' };
+    res.erp_pembayaran = { status: 'PARTIAL', score: 70, note: 'Status pembayaran (Berhasil/Dibatalkan) digabung di Transaksi, belum ada modul verifikasi bukti pembayaran terpisah.' };
+    res.erp_stok = { status: 'PARTIAL', score: 72, note: 'Validasi slot waktu anti-bentrok diklaim aktif, namun belum ada menu khusus manajemen kuota/slot & peringatan jadwal penuh.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 65, note: 'Kategori olahraga (Padel, Mini Soccer, Futsal, Badminton) aktif di katalog, namun belum ada menu CRUD kategori terpisah di admin.' };
+    res.erp_pesanan = { status: 'PASSED', score: 88, note: 'Modul Transaksi (transactions.php) dan daftar 5 Transaksi Terakhir aktif menampilkan ID BOL-xxxx, lapangan, total, dan status.' };
+
+    // Section 4: Backend ERP 2
+    res.erp_pengembalian = { status: 'PARTIAL', score: 50, note: 'Status pembatalan transaksi (Dibatalkan) tercatat (BOL-8905), namun belum ada modul pengajuan refund/reschedule jadwal (RMA).' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 65, note: 'Status booking dapat dilihat di Riwayat pelanggan, belum ada halaman cek validitas kode booking (BOL-xxxx) publik.' };
+    res.erp_users_admin = { status: 'PASSED', score: 84, note: 'Proteksi autentikasi admin (bolang-admin/login.php) aktif memblokir akses langsung ke halaman internal tanpa sesi login.' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum ada menu Pengaturan Website di admin; footer masih menyisakan teks template migrasi Google Apps Script.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'KPI Total Pendapatan (Rp 1.155.000) tampil di Dashboard, namun belum ada modul pengeluaran maupun laporan laba/rugi periodik.' };
+    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum tersedia modul CRM (log interaksi, follow-up, maupun segmentasi pelanggan).' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 68, note: 'KPI Lapangan Terpopuler & Pengguna Aktif tampil, namun 2 panel grafik (Tren Pendapatan Bulanan & Mingguan) tampil kosong saat diuji.' };
+
+    // Section 5: UI/UX
+    res.ux_responsif = { status: 'PASSED', score: 86, note: 'Tampilan halaman user dan admin tertata responsif.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 88, note: 'Desain dark-green sporty modern dan konsisten antara storefront user dan dashboard admin.' };
+    res.ux_intuitif = { status: 'PASSED', score: 85, note: 'Navigasi filter jenis olahraga & area Jakarta Selatan sangat intuitif bagi pengguna.' };
+    res.ux_informasi_jelas = { status: 'PARTIAL', score: 75, note: 'Informasi harga & status transaksi jelas, tetapi masih ada teks footer keliru (Google Apps Script) dan kotak grafik kosong.' };
+
+    // Section 6: ERP Integrations
+    res.erp_sync_inventaris = { status: 'PASSED', score: 82, note: 'Pengecekan ketersediaan jadwal lapangan terhubung ke tabel transaksi booking MySQL.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 65, note: 'Adaptasi jasa sewa lapangan (non-fisik): transaksi booking terbit dengan kode BOL-xxxx, namun belum ada auto-generate QR e-ticket & validasi check-in di lapangan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 80, note: 'Transaksi berstatus Berhasil (BOL-5470, BOL-8903, BOL-8901) terakumulasi otomatis pada Total Pendapatan (Rp 1.155.000) di Dashboard Admin.' };
     return res;
   }
 
@@ -3462,57 +3503,80 @@ const RAW_PRESET_PROJECTS = [
     classGroup: 'Kelas S5A',
     groupNumber: 'Kelompok 7',
     studentName: 'Kelas S5A - Kelompok 7 (Bolang.com: James, Nurul Baeihaky, Geovani, Ridwan)',
-    studentNim: '202433500094 / 090 / 097 / 089',
+    studentNim: '202433500094 / 090 / 089 / 097',
     teamMembers: [
-      { nim: '202433500094', name: 'James A. Daulima' },
-      { nim: '202433500090', name: 'Nurul Baeihaky R.S' },
-      { nim: '202433500097', name: 'Geovani Rakha Firdaus' },
-      { nim: '202433500089', name: 'Muhammad Ridwan' }
+      { nim: '202433500094', name: 'James A Daulima' },
+      { nim: '202433500090', name: 'Nurul Baeihaky' },
+      { nim: '202433500089', name: 'Geovani Rakha Firdaus' },
+      { nim: '202433500097', name: 'Muhammad Ridwan' }
     ],
     courseName: 'Kerja Praktik (KP)',
     prodi: 'Sistem Informasi',
-    academicYear: '2026/2027 / Semester 5',
-    projectName: 'Perancangan dan Pembuatan Aplikasi Bolang.com',
-    targetUrl: '',
-    adminUrl: '',
-    orderUrl: '',
+    academicYear: '2024 / Semester 5',
+    projectName: 'Aplikasi Bolang.com (Platform Booking Lapangan Olahraga Premium)',
+    targetUrl: 'https://bolang.infinityfreeapp.com/bolang/',
+    adminUrl: 'https://bolang.infinityfreeapp.com/bolang-admin/login.php',
+    orderUrl: 'https://bolang.infinityfreeapp.com/bolang/',
     portals: [
-      { title: 'Status Proposal', url: '', badge: 'Belum Tersedia' }
+      { title: 'Storefront Bolang.com (User)', url: 'https://bolang.infinityfreeapp.com/bolang/', badge: 'InfinityFree SSL' },
+      { title: 'Backoffice Admin Bolang.com', url: 'https://bolang.infinityfreeapp.com/bolang-admin/login.php', badge: 'Admin ERP' }
     ],
     demoCredentials: {
-      admin: { username: '-', password: '-' },
-      user: { username: '-', password: '-' }
+      admin: { username: 'admin', password: 'password' },
+      user: { username: 'Daftar mandiri (pelanggan)', password: 'Buat akun di menu Login / Daftar' }
     },
     githubRepoUrl: '',
-    hostingPlatform: 'Belum Tersedia',
-    framework: 'PHP & MySQL',
-    evaluationDate: '2026-11-25',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native, HTML, CSS, JavaScript, MySQL (phpMyAdmin)',
+    evaluationDate: '2026-12-01',
     scores: generateGroupSpecificScores('project-s5a-kelompok-7', 'Bolang.com'),
-    lecturerNotes: 'Aplikasi Bolang.com dari Kelompok 7 Kelas S5A saat ini masih dalam tahap perancangan proposal dan belum memiliki tautan live hosting maupun repositori GitHub publik.',
+    lecturerNotes: 'RE-AUDIT LIVE (1 Desember 2026): Progres positif dibanding tahap proposal sebelumnya (42/D → 62/C). Aplikasi Bolang.com (Booking Lapangan Olahraga Jakarta Selatan) kini sudah online HTTPS di InfinityFree baik portal User (/bolang/) maupun Admin (/bolang-admin/login.php, login terverifikasi dengan admin/password). Tampilan dark-green sporty modern dan katalog filter olahraga/area berjalan baik. Namun masih diperlukan perbaikan penting: (1) perbaiki 2 grafik Tren Pendapatan di Dashboard Admin yang masih kosong, (2) lengkapi halaman informasi Slide 1 (Tentang Kami, Kontak, FAQ, Syarat, Privasi, Promo) & modul ERP (Laporan Keuangan Laba/Rugi, CRM, Reschedule/Refund, E-Ticket Check-in), (3) bersihkan sisa teks footer "Google Apps Script", dan (4) unggah source code ke repositori GitHub publik agar keamanan kode dapat diaudit.',
     vulnerabilities: [],
     aiAudit: {
-      overallPercentage: 60,
-      classification: 'Tahap Perancangan Konseptual (Draft Phase, 60%)',
-      summaryAnalysis: 'Proyek Bolang.com belum dapat diuji secara otomatis karena belum memiliki link live hosting publik maupun repositori GitHub aktif. Mahasiswa baru mengumpulkan deskripsi konseptual aplikasi.',
+      overallPercentage: 82,
+      classification: 'Dominan Dibantu AI (High AI-Assisted, 82%)',
+      summaryAnalysis: 'Aplikasi Bolang.com menunjukkan indikator kuat penggunaan generative AI dalam pembuatan antarmuka dark-mode sporty dan migrasi aplikasi—terbukti secara eksplisit dari teks footer yang masih tertinggal ("Aplikasi ini telah dimigrasi ke Google Apps Script secara penuh dan responsif") padahal aplikasi sudah berjalan di PHP & MySQL InfinityFree. Ketiadaan repositori GitHub publik juga membatasi audit kualitas kode sumber secara langsung.',
       featureBreakdown: [
         {
-          feature: 'Perancangan Konseptual Halaman Utama & Admin',
-          aiPercentage: 60,
-          indicator: 'Deskripsi proposal dasar perancangan sistem berbasis web.',
-          whatAiDid: 'Menyusun gambaran umum sistem informasi Bolang.com.'
-        }
-      ],
-      dosenAdvice: 'Kamu boleh menggunakan AI, tapi yang paling penting kamu harus tahu Alur, Logika, Tujuan, Cara Membaca Coding-nya, dan Cara Membangun Coding-nya dari nol. Kelompok 7 wajib segera merealisasikan coding aplikasi, mengunggah ke GitHub, dan men-deploy ke cloud hosting agar dapat dinilai secara komprehensif.',
-      homeworkScope: [
-        {
-          topic: 'Realisasi Coding Backend PHP & Database MySQL',
-          description: 'Segera bangun struktur CRUD database MySQL dan form antarmuka web.',
-          guidingQuestions: 'Fitur utama apa yang akan disediakan di Bolang.com untuk membedakannya dengan sistem lain?'
+          feature: 'Landing Page & Katalog Lapangan Jakarta Selatan (/bolang/)',
+          aiPercentage: 85,
+          indicator: 'Desain dark-green modern, copywriting hero, serta sisa teks footer "dimigrasi ke Google Apps Script" menjadi indikator kuat hasil generasi/migrasi berbantuan AI.',
+          whatAiDid: 'Menyusun antarmuka katalog 4 kategori olahraga (Padel, Mini Soccer, Futsal, Badminton), filter area Jakarta Selatan, dan alur booking.'
         },
         {
-          topic: 'Deployment Cloud & Repositori Git Publik',
-          description: 'Deploy aplikasi ke hosting gratis (Vercel / InfinityFree) dan buat repositori publik di GitHub.',
-          guidingQuestions: 'Mengapa live cloud hosting menjadi syarat wajib kelulusan Kerja Praktik?'
+          feature: 'Dashboard Admin & Manajemen Transaksi (/bolang-admin/)',
+          aiPercentage: 80,
+          indicator: 'Struktur 4 kartu KPI, sidebar 4 menu dasar (Dashboard, Transaksi, Lapangan, Pengguna), dan 2 wadah grafik Tren Pendapatan yang belum merender data.',
+          whatAiDid: 'Membangun kerangka dashboard PHP & MySQL dengan tabel transaksi BOL-xxxx serta proteksi redirect sesi login admin.'
+        },
+        {
+          feature: 'Manajemen Source Code & Dokumentasi (GitHub)',
+          aiPercentage: 80,
+          indicator: 'Belum menyertakan repositori GitHub publik sehingga alur pengembangan versi (commit history) dan keamanan query tidak dapat diaudit.',
+          whatAiDid: 'Kode langsung diunggah manual ke hosting InfinityFree tanpa version control Git.'
+        }
+      ],
+      dosenAdvice: 'Apresiasi karena aplikasi Bolang.com kini sudah berhasil online dan bisa diuji langsung di InfinityFree! Namun perhatikan hal kecil namun fatal seperti sisa teks "Google Apps Script" di footer dan 2 grafik dashboard yang kosong—hal tersebut menandakan ketergantungan pada hasil generate AI tanpa peninjauan teliti. Kamu boleh memakai AI, tapi wajib menguasai alur database, memperbaiki grafik yang rusak, melengkapi modul ERP yang masih kosong, serta mengunggah kode ke GitHub sebelum sidang.',
+      homeworkScope: [
+        {
+          topic: 'Perbaikan Grafik Analitik & Laporan Keuangan (Dashboard Admin)',
+          description: 'Debug mengapa panel "Tren Pendapatan Bulanan" dan "Tren Pendapatan Mingguan" tampil kosong (periksa library Chart.js, ID canvas, dan query GROUP BY bulan/minggu di MySQL).',
+          guidingQuestions: 'Query SQL apa yang digunakan untuk menghitung Tren Pendapatan Bulanan, dan mengapa grafiknya belum tampil di browser?'
+        },
+        {
+          topic: 'Adaptasi Digital Fulfillment untuk Jasa Sewa Lapangan (Non-Fisik)',
+          description: 'Lengkapi fitur pengganti pengiriman fisik: terbitkan E-Ticket / Kode Booking QR (BOL-xxxx) setelah bayar, fitur Cek Status Booking, Check-In di venue, dan modul Reschedule/Refund.',
+          guidingQuestions: 'Bagaimana sistem mencegah dua tim menyewa lapangan yang sama di jam yang sama pada database MySQL?'
+        },
+        {
+          topic: 'Publikasi Repositori GitHub & Sanitasi Keamanan PHP',
+          description: 'Unggah seluruh source code dan struktur dump SQL (tanpa password asli) ke GitHub publik serta pastikan seluruh query memakai prepared statement dan password_hash.',
+          guidingQuestions: 'Mengapa password admin tidak boleh disimpan dalam bentuk plain text di database, dan bagaimana sesi login admin divalidasi di setiap halaman?'
+        },
+        {
+          topic: 'Kelengkapan Halaman Informasi & Pembersihan Artefak AI',
+          description: 'Tambahkan halaman Tentang Kami, Kontak, FAQ, Syarat & Ketentuan, Kebijakan Privasi, dan hapus teks keliru "Google Apps Script" di footer.',
+          guidingQuestions: 'Di file PHP mana bagian footer dirender dan bagaimana cara menjadikannya komponen include yang konsisten?'
         }
       ]
     },
@@ -3520,20 +3584,23 @@ const RAW_PRESET_PROJECTS = [
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Proyek Bolang.com karya Kelompok 7 Kelas S5A masih dalam tahap konseptual. Belum ada bukti implementasi kode di GitHub maupun deploy cloud aktif.',
-      businessModelEvaluation: 'Ide awal sistem manajemen informasi Bolang.com memiliki potensi, namun memerlukan rincian modul bisnis ERP yang lebih konkrit.',
-      technicalArchitectureEvaluation: 'Rencana teknologi PHP dan MySQL merupakan standar yang baik, tetapi belum ada artefak kode yang dapat diuji.',
+      executiveSummary: 'Hasil re-audit live (1 Desember 2026) atas proyek "Aplikasi Bolang.com (Platform Booking Lapangan Olahraga Premium)" karya Kelompok 7 Kelas S5A menunjukkan peningkatan nyata dari tahap proposal (42/D) menjadi aplikasi live online di InfinityFree dengan nilai 62 / 100 (Grade C — 15 Tuntas, 15 Sebagian, 10 Belum Ada). Portal pelanggan (/bolang/) dan panel admin (/bolang-admin/) sudah berjalan di HTTPS dengan transaksi nyata di database, namun masih memerlukan penyempurnaan kelengkapan modul Slide 1 & ERP, perbaikan grafik kosong, dan publikasi repo GitHub.',
+      businessModelEvaluation: 'Model bisnis booking lapangan olahraga (Padel, Mini Soccer, Futsal, Badminton) area Jakarta Selatan sangat relevan dan menarik. Karena berupa jasa non-fisik, tim perlu melengkapi alur Digital Fulfillment (E-Ticket QR, validasi Check-In venue, serta Reschedule/Refund) agar setara dengan cakupan ERP kelompok lain.',
+      technicalArchitectureEvaluation: 'Aplikasi PHP Native + MySQL aktif stabil di InfinityFree dengan pemisahan folder /bolang/ dan /bolang-admin/ serta proteksi redirect sesi admin yang baik. Ketiadaan repositori GitHub publik, belum ter-rendernya grafik Tren Pendapatan Bulanan & Mingguan, serta sisa teks "Google Apps Script" pada footer menjadi catatan teknis utama yang wajib dibenahi.',
       strengths: [
-        'Konsep ide awal telah dirumuskan dengan pembagian halaman utama dan admin',
-        'Tim terdiri dari 4 anggota mahasiswa yang lengkap'
+        'Sudah online aktif di HTTPS InfinityFree baik sisi User (/bolang/) maupun Admin (/bolang-admin/) tanpa error PHP',
+        'Tampilan antarmuka dark-green sporty modern dan responsif dengan filter 4 cabang olahraga & area Jakarta Selatan yang intuitif',
+        'Proteksi sesi login admin berfungsi baik (memblokir akses langsung ke halaman internal sebelum login)',
+        'Data transaksi nyata (BOL-5470, BOL-8903, BOL-8901) terhubung otomatis ke KPI Total Pendapatan (Rp 1.155.000) di Dashboard'
       ],
       weaknesses: [
-        'Belum memiliki URL live cloud hosting aktif',
-        'Belum memiliki repositori GitHub publik',
-        'Kredensial pengujian belum tersedia'
+        'Belum menyertakan repositori GitHub publik sehingga audit keamanan & kualitas kode sumber tidak dapat dilakukan',
+        'Cakupan fitur masih terbatas: banyak halaman Slide 1 (Tentang, Kontak, FAQ, Syarat, Privasi, Blog, Promo, Wishlist) dan modul ERP (Pengaturan Web, CRM, Laporan Laba/Rugi, RMA Reschedule/Refund) belum tersedia',
+        'Dua panel grafik di Dashboard Admin (Tren Pendapatan Bulanan & Mingguan) tampil kosong, serta footer masih menyisakan teks artefak AI ("dimigrasi ke Google Apps Script")',
+        'Kredensial admin pada form pengiriman tertulis "passwordl" (typo dari password aktual "password")'
       ],
-      finalVerdict: 'PERLU AKSELERASI SEGERA (GRADE D / BELUM MEMENUHI STANDAR PENGUJIAN)',
-      recommendations: 'Kelompok 7 diberikan waktu perpanjangan untuk segera menyelesaikan coding, membuat repo GitHub, dan mendeploy aplikasi ke hosting cloud sebelum masa penilaian ditutup.'
+      finalVerdict: 'LULUS BERSYARAT — GRADE C (CUKUP, BANYAK FITUR BELUM TUNTAS & TANPA REPO GITHUB)',
+      recommendations: 'Kelompok 7 telah menunjukkan progres nyata dengan berhasil men-deploy aplikasi secara live (+20 poin dari nilai awal). Untuk menaikkan nilai ke B/B+ menjelang sidang, wajib: (1) perbaiki 2 grafik kosong di Dashboard Admin & bersihkan teks footer, (2) unggah source code + SQL ke GitHub publik, serta (3) lengkapi halaman informasi Slide 1 dan modul ERP Digital Fulfillment (E-Ticket Check-in, Reschedule/Refund, Laporan Keuangan, dan CRM).'
     }
   },
 
