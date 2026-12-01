@@ -482,22 +482,47 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-r5i-kelompok-4') {
-    // 4. Kelompok 4 - Budiarti Risol: 78 / 100 - Grade B+
-    const res = createBase(90, 'Storefront /user/ dan admin /admin/ aktif di domain budiartirisol.gamer.gd.');
-    res.fe_beranda = { status: 'PASSED', score: 90, note: 'Halaman toko risol mayo/sayur aktif di subdirektori /user/.' };
-    res.fe_faq = { status: 'PARTIAL', score: 65, note: 'FAQ seputar pengantaran risol masih terbatas.' };
-    res.fe_terms = { status: 'PARTIAL', score: 65, note: 'Syarat minimum order risol dasar.' };
-    res.fe_privacy = { status: 'PARTIAL', score: 65, note: 'Kebijakan privasi data pemesan dasar.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia modul blog atau artikel promosi UMKM.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur wishlist varian risol belum ada.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 65, note: 'Konfirmasi transfer rekening BCA manual via form/chat.' };
-    res.fe_delivery_cod = { status: 'PARTIAL', score: 70, note: 'COD terbatas di sekitar area produksi UMKM.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada prosedur retur produk risol basi/rusak.' };
-    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Data pelanggan tersimpan tanpa riwayat frekuensi beli.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'Tabel riwayat pembayaran saja, belum ada buku besar laba rugi.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 65, note: 'Ringkasan total transaksi sederhana.' };
-    res.erp_sync_inventaris = { status: 'PARTIAL', score: 65, note: 'Pengurangan stok risol belum otomatis terhubung dengan stok bahan kulit/mayo.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 65, note: 'Pencatatan kasir masih manual oleh admin.' };
+    // 4. Kelompok 4 - Budiarti Risol (Re-Audit Update 2026-12-01): 92 / 100 - Grade A
+    const res = createBase(92, 'Re-audit 1 Des 2026: Storefront HTTPS https://budiartirisol.gamer.gd/ & Backoffice ERP /admin/ (34 file PHP, 16 tabel MySQL) terverifikasi aktif penuh.');
+    res.fe_beranda = { status: 'PASSED', score: 95, note: 'Landing page HTTPS aktif di https://budiartirisol.gamer.gd/ dengan desain artisan warm palette, hero banner, dan menu favorit (0 broken images).' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 92, note: 'Profil UMKM Budiarti Risol (Depok), kisah brand, dan nilai kuliner homemade tersaji rapi.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 90, note: 'Form kontak, informasi layanan pelanggan, dan tautan Google Maps lokasi outlet tersedia.' };
+    res.fe_faq = { status: 'PASSED', score: 88, note: 'Accordion FAQ interaktif terintegrasi rapi pada halaman Tentang Kami (tentang.php).' };
+    res.fe_terms = { status: 'PASSED', score: 90, note: 'Halaman Syarat & Ketentuan (syarat.php) lengkap dan tertaut pada footer situs.' };
+    res.fe_privacy = { status: 'PASSED', score: 90, note: 'Halaman Kebijakan Privasi (privasi.php) lengkap dan tertaut pada footer situs.' };
+    res.fe_testimoni = { status: 'PASSED', score: 90, note: 'Modul testimoni & ulasan pelanggan (testimoni.php) terhubung ke tabel ulasan MySQL.' };
+    res.fe_blog = { status: 'PASSED', score: 90, note: 'Modul Blog/Artikel UMKM (blog.php) kini aktif dengan 4 artikel kuliner dan aset gambar WebP.' };
+    res.fe_promo = { status: 'PARTIAL', score: 80, note: 'Halaman Promo (promo.php) menyediakan daftar promo & salin kode voucher (RISOL10, BELI5GRATIS1, ONGKIRGRATIS), namun potongan kode belum otomatis dihitung di checkout.' };
+    res.fe_wishlist = { status: 'PASSED', score: 90, note: 'Fitur Wishlist (wishlist.php & tambah_wishlist.php) aktif lengkap dengan validasi stok dan tombol tambah ke keranjang.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 94, note: 'Profil lengkap, unggah foto profil, ganti password (password_verify), preferensi notifikasi, serta lupa/reset password via PHPMailer Gmail SMTP.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 92, note: 'Riwayat pesanan (orders.php & order_detail.php) menampilkan status real-time dan rincian transaksi.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 84, note: 'Form alamat lengkap (provinsi, kota, kecamatan, kode pos) aktif di checkout, namun ongkir masih tarif flat Rp 7.000 (belum integrasi API ongkir dinamis).' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 94, note: 'Katalog 12 varian risol aktif (Risol Asin, Risol Manis, Paket Hemat) lengkap dengan detail komposisi, berat, dan foto tajam.' };
+    res.fe_keranjang = { status: 'PASSED', score: 92, note: 'Keranjang belanja (cart.php) tervalidasi terhadap batas stok produk tersedia.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 82, note: 'Tersedia pembayaran QRIS (dengan tombol simpan QR & unggah bukti bayar) serta verifikasi di admin/pembayaran.php, namun belum terhubung webhook API payment gateway otomatis (Midtrans/Xendit).' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 88, note: 'Mendukung metode COD (Cash on Delivery) serta pilihan pengiriman kurir instan GoSend & GrabExpress.' };
+    res.fe_checkout = { status: 'PASSED', score: 92, note: 'Checkout terpadu (checkout.php & process_order.php) dengan validasi lengkap dan transaksi database atomik.' };
+    res.erp_produk = { status: 'PASSED', score: 94, note: 'Manajemen Produk CRUD lengkap (produk.php, tambah/edit/hapus) + upload gambar produk.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 92, note: 'Manajemen Pelanggan & riwayat pesanan pelanggan terintegrasi (pengguna.php, riwayat_pelanggan.php).' };
+    res.erp_pengiriman = { status: 'PASSED', score: 90, note: 'Manajemen Pengiriman (pengiriman.php) mendukung kurir GoSend/GrabExpress, nomor resi, dan sinkronisasi status ke orders.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 92, note: 'Manajemen Pembayaran (pembayaran.php & lihat_bukti.php) dengan verifikasi/tolak bukti transfer & auto-enqueue pengiriman.' };
+    res.erp_stok = { status: 'PASSED', score: 94, note: 'Manajemen Stok (stok.php, stok_produk.php) dengan pratinjau kalkulasi langsung serta peringatan Stok Habis (<=0) & Stok Menipis (<=5) di dashboard.' };
+    res.erp_kategori = { status: 'PASSED', score: 92, note: 'Manajemen Kategori CRUD lengkap (kategori.php) beserta gambar kategori.' };
+    res.erp_pesanan = { status: 'PASSED', score: 92, note: 'Manajemen Pesanan (pesanan.php, detail_pesanan.php, update_status.php) dengan whitelist validasi status.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 92, note: 'Modul RMA Pengembalian & Penukaran end-to-end (user/pengembalian.php & admin/pengembalian.php) lengkap dengan unggah foto bukti & 5 status persetujuan.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 92, note: 'Form Lacak Pesanan (user/lacak.php) terverifikasi Order ID + Nomor HP penerima dengan timeline progres real-time.' };
+    res.erp_users_admin = { status: 'PASSED', score: 90, note: 'Manajemen Pengguna/Admin CRUD dengan proteksi role (admin/auth.php), session_regenerate_id, dan password_hash.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 90, note: 'Pengaturan Website (admin/pengaturan.php & config/brand.php) untuk profil toko, slogan, dan identitas brand.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 94, note: 'Laporan Keuangan & Pengeluaran (laporan.php & pengeluaran.php) dengan filter tanggal, pendapatan terverifikasi/lunas, pengeluaran, Laba Bersih otomatis, dan produk terlaris.' };
+    res.erp_crm = { status: 'PASSED', score: 94, note: 'Modul CRM (crm.php) dengan donut chart pelanggan aktif/tidak aktif 6 bulan, grafik Chart.js 14 hari, total belanja, log interaksi CRUD, dan pintasan WhatsApp.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 95, note: 'Dashboard & Analitik Pengunjung (dashboard.php, pengunjung.php) dengan grafik Chart.js pengunjung vs pembeli 7 hari, rasio konversi, dan perbandingan pendapatan harian.' };
+    res.ux_responsif = { status: 'PASSED', score: 92, note: 'Desain responsif desktop & mobile dilengkapi sidebar collapsible yang rapi pada panel admin.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 95, note: 'Identitas visual artisan kuliner (#542D1C espresso & #F8EFE5 cream, tipografi serif editorial) sangat bersih dan konsisten.' };
+    res.ux_intuitif = { status: 'PASSED', score: 93, note: 'Navigasi menu utama & backoffice terkelompok logis (Menu Utama, Manajemen, Lainnya) sehingga sangat mudah digunakan.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 92, note: 'Feedback validasi, badge status warna, pratinjau kalkulasi stok, dan pesan error ramah pengguna berjalan baik.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 94, note: 'Checkout memakai transaksi SQL ACID (mysqli_begin_transaction, SELECT ... FOR UPDATE, atomic SET stok = stok - ?, rollback) sehingga aman dari race condition.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 90, note: 'Verifikasi pembayaran otomatis memasukkan pesanan ke tabel pengiriman dan perubahan status pengiriman sinkron ke orders & lacak pesanan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 92, note: 'Order baru otomatis tercatat ke tabel pembayaran; status Terverifikasi/Lunas otomatis masuk Laporan Keuangan & kalkulasi Laba Bersih dikurangi pengeluaran.' };
     return res;
   }
 
@@ -3734,12 +3759,13 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'Pengembangan Sistem Pemasaran dan Pemesanan Berbasis Web untuk Memperluas Jangkauan Pasar UMKM Budiarti Risol',
-    targetUrl: 'http://budiartirisol.gamer.gd/RisolBudiarti/user/',
-    adminUrl: 'http://budiartirisol.gamer.gd/RisolBudiarti/admin/',
-    orderUrl: 'http://budiartirisol.gamer.gd/RisolBudiarti/user/',
+    targetUrl: 'https://budiartirisol.gamer.gd/',
+    adminUrl: 'https://budiartirisol.gamer.gd/RisolBudiarti/admin/dashboard.php',
+    orderUrl: 'https://budiartirisol.gamer.gd/RisolBudiarti/user/',
     portals: [
-      { title: 'Storefront Risol Budiarti', url: 'http://budiartirisol.gamer.gd/RisolBudiarti/user/', badge: 'InfinityFree' },
-      { title: 'Backoffice Admin', url: 'http://budiartirisol.gamer.gd/RisolBudiarti/admin/', badge: 'Admin ERP' }
+      { title: 'Storefront Risol Budiarti (HTTPS)', url: 'https://budiartirisol.gamer.gd/', badge: 'InfinityFree SSL' },
+      { title: 'Backoffice Admin ERP', url: 'https://budiartirisol.gamer.gd/RisolBudiarti/admin/dashboard.php', badge: 'Admin ERP' },
+      { title: 'Login Multi-Role (User/Admin)', url: 'https://budiartirisol.gamer.gd/RisolBudiarti/user/login.php', badge: 'Auth Portal' }
     ],
     demoCredentials: {
       admin: { username: 'admin@budiarti.com', password: 'admin123' },
@@ -3747,68 +3773,68 @@ const RAW_PRESET_PROJECTS = [
     },
     githubRepoUrl: 'https://github.com/nurul459/budiarti-risol',
     hostingPlatform: 'InfinityFree',
-    framework: 'PHP Native & MySQL',
-    evaluationDate: '2026-11-24',
+    framework: 'PHP Native (mysqli Prepared + ACID), MySQL (16 Tabel), Chart.js, PHPMailer SMTP',
+    evaluationDate: '2026-12-01',
     scores: generateGroupSpecificScores('project-r5i-kelompok-4', 'UMKM Budiarti Risol'),
-    lecturerNotes: 'Aplikasi Budiarti Risol dari Kelompok 4 dirancang untuk memperluas jangkauan pemasaran UMKM produk risol dengan katalog varian rasa, alur pemesanan pelanggan, serta panel admin pengelola.',
+    lecturerNotes: 'RE-AUDIT UPDATE (1 Desember 2026): Peningkatan kualitas yang sangat signifikan dari evaluasi awal (78/B+ → 92/A). Seluruh modul yang sebelumnya kosong (Blog, Wishlist, RMA Pengembalian & Penukaran dengan upload foto bukti, CRM lengkap + Chart.js, Laporan Keuangan Laba/Rugi + Pengeluaran, dan Analitik Pengunjung) kini sudah terimplementasi dan live di HTTPS https://budiartirisol.gamer.gd/. Arsitektur transaksi checkout sudah menerapkan SQL ACID (mysqli_begin_transaction + FOR UPDATE), prepared statement, password_hash, dan reset password PHPMailer SMTP. Catatan penyempurnaan minor: integrasikan potongan kode promo ke subtotal checkout, tambahkan proteksi CSRF token, dan pertimbangkan API payment gateway (Midtrans/Xendit) untuk verifikasi otomatis.',
     vulnerabilities: [],
     aiAudit: {
-      overallPercentage: 76,
-      classification: 'Dominan Dibantu AI (High AI-Assisted, 76%)',
-      summaryAnalysis: 'Aplikasi Budiarti Risol menunjukkan pemanfaatan asisten generative AI yang kuat pada penataan katalog produk, alur pemesanan cart, template form login, dan penataan tabel MySQL. Kode berjalan fungsional di server InfinityFree gamer.gd, namun mahasiswa membutuhkan pendalaman komprehensif pada struktur logika backend dan pengelolaan relasi data.',
+      overallPercentage: 72,
+      classification: 'Kombinasi AI & Penyempurnaan Mandiri yang Matang (High-Moderate AI-Assisted, 72%)',
+      summaryAnalysis: 'Pasca pembaruan besar (commit 06b2faa — 16 tabel MySQL, 34 file admin, 28 file user), aplikasi Budiarti Risol menunjukkan iterasi rekayasa yang serius dan terstruktur (terlihat dari riwayat migrasi SQL tahap 3–11, sanitasi dump SQL, serta dokumentasi README dengan Mermaid ERD). Bantuan generative AI tetap kuat pada penataan antarmuka artisan CSS, konfigurasi Chart.js, serta pola transaksi ACID mysqli_prepare, namun penyesuaian domain UMKM Depok (varian risol, kurir GoSend/GrabExpress, alur RMA foto bukti) menunjukkan pemahaman bisnis yang semakin matang.',
       featureBreakdown: [
         {
-          feature: 'Halaman Pengguna & Katalog Risol (/user/)',
-          aiPercentage: 80,
-          indicator: 'Penataan kartu produk, grid layout, dan navigasi pemesanan memiliki struktur semantik yang sangat teratur khas scaffolding prompt AI.',
-          whatAiDid: 'Menyusun katalog varian risol (risol mayo, risol sayur, risol smoke beef) dan form order pelanggan.'
-        },
-        {
-          feature: 'Autentikasi Multi-User (Admin & User)',
-          aiPercentage: 80,
-          indicator: 'Sistem login menggunakan percabangan session standar ChatGPT dengan pengalihan header Location tanpa verifikasi CSRF.',
-          whatAiDid: 'Menyediakan halaman login terpisah untuk delamareta11@gmail.com dan admin@budiarti.com.'
-        },
-        {
-          feature: 'Keranjang Belanja & Form Checkout',
+          feature: 'Storefront Artisan, Blog, Wishlist & Profil (/user/)',
           aiPercentage: 75,
-          indicator: 'Logika kalkulasi total harga belanja dan array session cart mengikuti pola baku Copilot.',
-          whatAiDid: 'Membuat alur penambahan jumlah pcs risol, hitung total harga, dan input alamat pengantaran.'
+          indicator: 'Palet warna kustom (#542D1C & #F8EFE5), accordion FAQ, dan 28 halaman pelanggan dibangun dengan struktur CSS terpadu yang konsisten.',
+          whatAiDid: 'Membantu menyusun layout editorial storefront, blog 4 artikel WebP, wishlist, dan alur reset password PHPMailer.'
         },
         {
-          feature: 'Panel Pengelola Admin (/admin/)',
+          feature: 'Checkout ACID Transaction & Auto Stock Sync (process_order.php)',
           aiPercentage: 70,
-          indicator: 'Operasi CRUD data menu dan daftar pesanan menggunakan query dasar mysqli tanpa penanganan transaksi atomik saat pesanan masuk.',
-          whatAiDid: 'Menghasilkan tabel data penjualan dan verifikasi status order masuk.'
+          indicator: 'Penggunaan mysqli_begin_transaction, SELECT ... FOR UPDATE, atomic stock update, dan mysqli_rollback mencerminkan pola best-practice backend berbantuan AI.',
+          whatAiDid: 'Menyusun transaksi database atomik untuk mencegah stok minus dan sinkronisasi otomatis ke tabel orders, order_details, dan pembayaran.'
         },
         {
-          feature: 'Struktur Database & Tabel Relasional',
+          feature: 'ERP Backoffice, Keuangan Laba/Rugi & CRM (/admin/)',
+          aiPercentage: 72,
+          indicator: 'Dashboard Chart.js 7 hari, CRM donut chart pelanggan aktif 6 bulan, modul pengeluaran, dan RMA upload bukti mengikuti pola dashboard ERP modern.',
+          whatAiDid: 'Membangun 34 halaman operasional admin mulai dari stok/low-stock alert, pengiriman, pembayaran, RMA, hingga laporan laba bersih.'
+        },
+        {
+          feature: 'Keamanan Autentikasi & Sanitasi Repo Publik',
+          aiPercentage: 68,
+          indicator: 'Penerapan password_hash/password_verify, session_regenerate_id(true), prepared statements, serta pembersihan kredensial/data pelanggan di dump SQL repo.',
+          whatAiDid: 'Menyusun mekanisme autentikasi aman serta dokumentasi ERD Mermaid & panduan instalasi README.md.'
+        },
+        {
+          feature: 'Migrasi Database Bertahap (16 Tabel & 6 Foreign Key)',
           aiPercentage: 75,
-          indicator: 'Konvensi nama kolom dan tabel standar perancangan AI untuk e-commerce kuliner.',
-          whatAiDid: 'Menyusun DDL database pesanan, produk risol, dan akun pengguna.'
+          indicator: 'Terdapat 8 berkas migration_tahap*.sql dan helper ensure_erp_tables.php yang menunjukkan pengembangan inkremental terarah.',
+          whatAiDid: 'Menghasilkan skema relasional 16 tabel (users, products, orders, pembayaran, pengiriman, pengembalian_penukaran, pengeluaran, crm_interaksi, visitor_logs).'
         }
       ],
-      dosenAdvice: 'Kamu boleh menggunakan AI, tapi yang paling penting kamu harus tahu Alur, Logika, Tujuan, Cara Membaca Coding-nya, dan Cara Membangun Coding-nya dari nol. Biarlah AI sudah mewakili kalian dalam mempercepat pengerjaan fiturnya saat ini, namun tugas utama kalian sebagai calon Sarjana Sistem Informasi adalah mampu belajar dan menguasai bagaimana cara AI tersebut menyusun dan menyelesaikan setiap fitur tersebut.',
+      dosenAdvice: 'Apresiasi besar atas kemajuan luar biasa dari revisi yang kalian kerjakan! Aplikasi sekarang sudah setara standar ERP UMKM yang matang. Namun ingat prinsip utama: kamu boleh menggunakan AI sebagai akselerator, tetapi sebagai calon Sarjana Sistem Informasi kalian wajib menguasai penuh alur transaksi ACID (begin_transaction & FOR UPDATE), cara kerja prepared statement, relasi 16 tabel database, serta alur sinkronisasi dari pembayaran ke pengiriman dan laporan laba rugi tanpa membuka AI saat sidang.',
       homeworkScope: [
         {
-          topic: 'Pemahaman Mekanisme Sesi Autentikasi PHP & Cookie',
-          description: 'Pelajari bagaimana session_start(), $_SESSION, dan redirect header Location bekerja saat autentikasi admin dan user.',
-          guidingQuestions: 'Di file mana autentikasi dicek? Jika user langsung mengetik link /admin/ tanpa login, bagaimana kode mencegahnya?'
+          topic: 'Transaksi Database ACID & Row Locking (process_order.php)',
+          description: 'Pelajari mengapa process_order.php menggunakan mysqli_begin_transaction(), SELECT ... FOR UPDATE, dan mysqli_rollback() saat mengurangi stok risol.',
+          guidingQuestions: 'Apa yang terjadi jika dua pelanggan memesan risol terakhir di detik yang sama? Bagaimana baris FOR UPDATE mencegah stok menjadi minus?'
         },
         {
-          topic: 'Relasi Database & Pemisahan Data Pesanan (One-to-Many)',
-          description: 'Pelajari bagaimana data pemesanan risol dipecah antara data induk pesanan (pemesan, tanggal, status) dan rincian varian risol yang dipesan.',
-          guidingQuestions: 'Bagaimana tabel pesanan dan detail_pesanan dihubungkan? Apa fungsi foreign key dalam menjaga keutuhan data?'
+          topic: 'Sinkronisasi Lintas Modul ERP (Pembayaran → Pengiriman → Laba Rugi)',
+          description: 'Pahami bagaimana persetujuan pembayaran di admin/pembayaran.php otomatis memasukkan data ke tabel pengiriman dan menghitung pendapatan di admin/laporan.php.',
+          guidingQuestions: 'Mengapa pesanan yang status pembayarannya masih Menunggu Verifikasi tidak dihitung sebagai pendapatan di Laporan Keuangan?'
         },
         {
-          topic: 'Logika Sinkronisasi Stok Risol Harian (Slide 6 ERP)',
-          description: 'Pahami bagaimana stok varian risol berkurang secara otomatis ketika ada pesanan yang divalidasi admin.',
-          guidingQuestions: 'Bagaimana query UPDATE stock dijalankan di sistem saat admin menyetujui pesanan?'
+          topic: 'Keamanan Web: Prepared Statements, Password Hashing & CSRF',
+          description: 'Kuasai perbedaan mysqli_prepare vs mysqli_query langsung, fungsi session_regenerate_id(true), serta rencana penambahan CSRF token pada form admin.',
+          guidingQuestions: 'Di baris mana password dicek saat login, dan bagaimana cara menambahkan proteksi CSRF token pada form hapus/ubah status?'
         },
         {
-          topic: 'Kemampuan Code Literacy & Tracing Kode Mandiri',
-          description: 'Mahasiswa wajib mampu membaca setiap baris kode yang dibuatkan oleh AI tanpa membuka AI saat diuji di depan papan tulis.',
-          guidingQuestions: 'Dapatkah kamu menggambar flowchart alur data pemesanan dari klik tombol pesan hingga tersimpan di MySQL?'
+          topic: 'Integrasi Voucher Promo & Payment Gateway Masa Depan',
+          description: 'Siapkan rancangan alur bagaimana kode promo (RISOL10/ONGKIRGRATIS) dapat divalidasi di tabel promo dan memotong subtotal checkout secara otomatis.',
+          guidingQuestions: 'Tabel dan kolom apa yang perlu ditambahkan agar kode promo memiliki batas kuota dan masa berlaku aktif?'
         }
       ]
     },
@@ -3816,22 +3842,22 @@ const RAW_PRESET_PROJECTS = [
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Proyek "Pengembangan Sistem Pemasaran dan Pemesanan Berbasis Web untuk Memperluas Jangkauan Pasar UMKM Budiarti Risol" karya Kelompok 4 berhasil mengangkat studi kasus UMKM kuliner risol lokal. Aplikasi ini telah memiliki storefront pengguna (/user/) dan backoffice admin (/admin/) yang aktif di hosting InfinityFree.',
-      businessModelEvaluation: 'Model bisnis yang diusung sangat tepat guna bagi UMKM produsen risol rumahan yang ingin beralih dari pemesanan manual WhatsApp ke sistem web terpusat. Kategorisasi produk dan alur pemesanan mudah dipahami oleh calon pembeli.',
-      technicalArchitectureEvaluation: 'Aplikasi dibangun dengan arsitektur PHP Native dan MySQL yang sederhana namun fungsional. Struktur folder (/user/ dan /admin/) sudah terpisah dengan baik. Namun aspek sanitasi data, validasi form, dan keamanan koneksi hosting gratis (HTTP) perlu ditingkatkan sebelum masuk tahap produksi skala besar.',
+      executiveSummary: 'Hasil re-audit terbaru (1 Desember 2026) atas proyek "Pengembangan Sistem Pemasaran dan Pemesanan Berbasis Web untuk Memperluas Jangkauan Pasar UMKM Budiarti Risol" karya Kelompok 4 (Kelas R5I) menunjukkan lompatan kualitas yang luar biasa (naik dari 78/B+ menjadi 92/A). Seluruh 40 kriteria silabus kini telah terpenuhi tanpa satupun modul kosong (37 Tuntas, 3 Sebagian), aktif melalui HTTPS di https://budiartirisol.gamer.gd/ dengan 16 tabel database relasional dan tampilan artisan kuliner yang sangat profesional.',
+      businessModelEvaluation: 'Model bisnis e-commerce ERP untuk UMKM kuliner rumahan (Budiarti Risol Depok) dirancang sangat menyeluruh: mencakup storefront katalog 12 produk (Asin, Manis, Paket Hemat), wishlist, blog, pembayaran QRIS & COD, lacak pesanan via Order ID & No HP, pengajuan RMA pengembalian/penukaran dengan bukti foto, pengiriman GoSend/GrabExpress, CRM pelanggan, hingga laporan laba rugi bersih.',
+      technicalArchitectureEvaluation: 'Arsitektur PHP Native (mysqli) + MySQL 16 tabel sangat solid dan rapi: menerapkan prepared statements, password_hash/password_verify, session_regenerate_id(true), transaksi SQL ACID (FOR UPDATE + rollback) saat checkout, PHPMailer Gmail SMTP untuk reset password, visualisasi Chart.js, serta dokumentasi README + Mermaid ERD dan dump SQL yang sudah disanitasi dari data sensitif.',
       strengths: [
-        'Studi kasus nyata yang solutif untuk membantu pemasaran produk UMKM Budiarti Risol',
-        'Pemisahan folder yang jelas antara antarmuka pengguna (/user/) dan panel admin (/admin/)',
-        'Tersedia akun demo pelanggan dan admin yang siap diuji secara fungsional',
-        'Sudah online dan dapat diakses publik melalui domain budiartirisol.gamer.gd'
+        'Lompatan revisi menyeluruh: 0 fitur missing, seluruh modul ERP (RMA foto bukti, CRM Chart.js, Laporan Keuangan & Pengeluaran, Analitik Pengunjung, Blog, Wishlist) aktif live di HTTPS',
+        'Transaksi checkout memakai SQL ACID (begin_transaction, SELECT FOR UPDATE, atomic stock deduction, rollback) yang mencegah race condition stok',
+        'Kualitas UI/UX artisan kuliner (#542D1C & #F8EFE5) sangat konsisten dan profesional di Storefront maupun Backoffice Admin',
+        'Praktik keamanan & dokumentasi repositori sangat baik (prepared statements, password_hash, PHPMailer reset password, sanitasi dump SQL & Mermaid ERD di README)'
       ],
       weaknesses: [
-        'Pemanfaatan generative AI cukup tinggi (76%), pemahaman logika mendalam mahasiswa harus diuji pada sesi evaluasi',
-        'Sistem belum memiliki integrasi payment gateway otomatis dan masih mengandalkan konfirmasi admin manual',
-        'Koneksi hosting belum terproteksi SSL aktif (masih berjalan pada protokol HTTP)'
+        'Verifikasi pembayaran QRIS masih berbasis unggah bukti & konfirmasi admin manual (belum webhook API otomatis Midtrans/Xendit)',
+        'Kode voucher pada halaman Promo (RISOL10, BELI5GRATIS1, ONGKIRGRATIS) belum memotong nominal secara otomatis pada form checkout dan ongkir masih flat Rp 7.000',
+        'Belum menerapkan token CSRF pada form POST admin/user dan masih berjalan di shared hosting gratis InfinityFree'
       ],
-      finalVerdict: 'DITERIMA SEBAGAI PROYEK KERJA PRAKTIK (LULUS DENGAN PR PENDALAMAN LOGIKA KODE)',
-      recommendations: 'Kelompok 4 dinyatakan lulus evaluasi Kerja Praktik (KP). Seluruh anggota tim diwajibkan mempelajari dan menyelesaikan PR materi teknis yang telah ditentukan agar menguasai penuh sistem saat sidang akademik.'
+      finalVerdict: 'SANGAT MEMUASKAN — DITERIMA DENGAN GRADE A (PRODUCTION-READY UMKM ERP)',
+      recommendations: 'Kelompok 4 menunjukkan progres perbaikan yang patut menjadi percontohan. Dinyatakan lulus evaluasi dengan Grade A (92/100). Fokuskan persiapan sidang pada penguasaan logika transaksi ACID, relasi 16 tabel ERP, dan demonstrasi langsung alur ujung-ke-ujung dari pemesanan hingga laporan laba bersih.'
     }
   },
 
