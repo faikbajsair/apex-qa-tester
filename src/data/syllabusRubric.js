@@ -1619,48 +1619,48 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-r5b-kelompok-7') {
-    // Kelas R5B - Kelompok 7 (BGBH / Bebek Goreng Bumbu Hitam): 43 / 100 - Grade D
-    const res = createBase(65, 'Audit Live BGBH (bgbhshop.infinityfreeapp.com): tanpa repo GitHub publik & kredensial login tanpa password.');
-    res.fe_beranda = { status: 'PARTIAL', score: 65, note: 'Banner & tampilan beranda menarik, namun splash preloader dapat menahan render & 7/26 gambar menu rusak.' };
-    res.fe_tentang_kami = { status: 'PASSED', score: 80, note: 'Bagian Tentang Kami mengulas sejarah kuliner Bebek Goreng Bumbu Hitam Madura.' };
-    res.fe_kontak_kami = { status: 'PARTIAL', score: 70, note: 'Terdapat alamat Depok, jam buka, Instagram, & link Google Maps, tanpa form kontak.' };
+    // Kelas R5B - Kelompok 7 (BGBH / Bebek Goreng Bumbu Hitam): 59 / 100 - Grade C (Update verifikasi login Pelanggan rifqialamsyah3010@gmail.com / Alamsyah910)
+    const res = createBase(60, 'Audit Ulang BGBH (bgbhshop.infinityfreeapp.com): Portal Pelanggan aktif penuh, namun tanpa repo GitHub & email Admin terpisah belum disertakan.');
+    res.fe_beranda = { status: 'PASSED', score: 88, note: 'Beranda kuliner Madura live rapi dengan 26/26 gambar termuat penuh (0 broken), Tentang Kami, 15 menu + harga, & Google Maps.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 85, note: 'Bagian Tentang Kami (#tentang) mengulas profil bisnis & cita rasa bumbu hitam Madura.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 75, note: 'Alamat Cilodong Depok, jam buka Senin-Minggu 07:00-23:59, Instagram @bebekrumahan09, & Google Maps tersedia tanpa form pesan.' };
     res.fe_faq = { status: 'MISSING', score: 0, note: 'Halaman faq.php mengembalikan error 404 Not Found.' };
-    res.fe_terms = { status: 'MISSING', score: 0, note: 'Halaman Syarat & Ketentuan belum tersedia.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Halaman Kebijakan Privasi belum tersedia.' };
-    res.fe_testimoni = { status: 'PARTIAL', score: 65, note: 'Bagian Testimoni Pelanggan ada di landing, namun masih kosong ("Belum ada testimoni").' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Halaman Syarat & Ketentuan (terms.php) belum tersedia.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Halaman Kebijakan Privasi (privacy.php) belum tersedia.' };
+    res.fe_testimoni = { status: 'PASSED', score: 82, note: 'Section testimoni di beranda serta modul Ulasan Saya (dashboard.php?tab=ulasan) mendukung rating bintang, tag, edit/hapus, & foto/video.' };
     res.fe_blog = { status: 'MISSING', score: 0, note: 'Halaman blog.php mengembalikan error 404 Not Found.' };
-    res.fe_promo = { status: 'MISSING', score: 0, note: 'Halaman promo.php mengembalikan error 404 Not Found.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur Wishlist belum tersedia.' };
-    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 50, note: 'Halaman login.php & registrasi.php aktif, namun tidak menyertakan password akun demo sehingga gagal diverifikasi.' };
-    res.fe_riwayat_pesanan = { status: 'MISSING', score: 0, note: 'Rute pesanan.php 404 dan belum dapat diverifikasi tanpa akses akun valid.' };
-    res.fe_pembayaran_info = { status: 'MISSING', score: 0, note: 'Informasi metode pembayaran belum ditemukan di halaman publik.' };
-    res.fe_pengaturan_pengiriman = { status: 'MISSING', score: 0, note: 'Belum terlihat modul pengiriman pada area publik.' };
-    res.fe_katalog_produk = { status: 'PARTIAL', score: 65, note: '15 menu bebek/ayam/minuman tampil dengan harga, tetapi klik detail langsung dipaksa login dan 7 foto gagal muat.' };
-    res.fe_keranjang = { status: 'MISSING', score: 0, note: 'Rute keranjang.php mengembalikan 404 Not Found.' };
-    res.fe_payment_action = { status: 'MISSING', score: 0, note: 'Alur aksi pembayaran belum dapat diuji tanpa kredensial dan keranjang aktif.' };
-    res.fe_delivery_cod = { status: 'MISSING', score: 0, note: 'Fitur Delivery/COD belum terverifikasi.' };
-    res.fe_checkout = { status: 'PARTIAL', score: 45, note: 'Halaman checkout.php mengarah ke gerbang login; alur transaksi tidak dapat diaudit karena password kosong.' };
-    res.erp_produk = { status: 'PARTIAL', score: 55, note: 'Menu berasal dari folder uploads/products, namun halaman /admin/ berstatus 403 Forbidden & tanpa GitHub.' };
-    res.erp_pelanggan = { status: 'PARTIAL', score: 40, note: 'Tabel registrasi tersedia, backoffice pelanggan belum terverifikasi.' };
-    res.erp_pengiriman = { status: 'MISSING', score: 0, note: 'Belum ada verifikasi manajemen pengiriman maupun kode sumber.' };
-    res.erp_pembayaran = { status: 'MISSING', score: 0, note: 'Belum ada verifikasi manajemen pembayaran maupun kode sumber.' };
-    res.erp_stok = { status: 'MISSING', score: 0, note: 'Belum terverifikasi fitur manajemen stok dan low-stock alert.' };
-    res.erp_kategori = { status: 'PARTIAL', score: 50, note: 'Menu menampilkan paket, bebek, ayam, dan minuman, manajemen kategori admin belum terverifikasi.' };
-    res.erp_pesanan = { status: 'MISSING', score: 0, note: 'Portal manajemen pesanan admin tidak dapat diakses (/admin/ 403, /admin/login.php 404, password tidak dikirim).' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada modul pengembalian/retur.' };
-    res.erp_lacak_pesanan = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur lacak pesanan publik.' };
-    res.erp_users_admin = { status: 'PARTIAL', score: 45, note: 'Terdapat gerbang login terproteksi, tetapi kredensial admin tidak lengkap (hanya username Alamsyah910 tanpa password).' };
-    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
-    res.erp_laporan_keuangan = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
-    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
-    res.erp_analitik_statistik = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
-    res.ux_responsif = { status: 'PARTIAL', score: 72, note: 'Layout landing cukup responsif pada layar desktop/mobile.' };
-    res.ux_ui_bersih = { status: 'PARTIAL', score: 65, note: 'Palet maroon & emas serasi, namun terganggu 7 foto menu rusak.' };
-    res.ux_intuitif = { status: 'PARTIAL', score: 60, note: 'Klik item menu memaksa ke halaman login tanpa informasi detail harga/deskripsi dulu.' };
-    res.ux_informasi_jelas = { status: 'PARTIAL', score: 60, note: 'Preloader "Menyiapkan halaman..." terasa lambat dan informasi pesanan minim.' };
-    res.erp_sync_inventaris = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit karena nihil repositori GitHub dan tanpa kredensial admin.' };
-    res.erp_sync_logistik = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit.' };
-    res.erp_sync_keuangan = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Halaman promo.php mengembalikan error 404 Not Found (hanya terdapat kategori menu Paket Hemat).' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Halaman wishlist.php mengembalikan error 404 Not Found.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 92, note: 'Terverifikasi login Pelanggan (maulana): tab Profil Saya mendukung upload foto profil, edit data alamat/HP, & formulir Ganti Password.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 94, note: 'Tab Pesanan Saya lengkap dengan 6 filter status, detail item + add-on, tombol Batalkan, Pesan Lagi, & Beri Ulasan.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 90, note: 'Checkout menyediakan metode Bayar di Tempat (COD) serta Transfer (BCA, BRI, Mandiri, BNI, QRIS, OVO, DANA, GoPay, ShopeePay).' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 88, note: 'Alamat pengiriman default di profil plus opsi Dikirim (ongkir tetap Rp 10.000) atau Ambil Sendiri (tanpa ongkir).' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 94, note: 'Katalog dashboard.php lengkap dengan pencarian, filter kategori (Makanan/Minuman/Paket Hemat), stok live, & detail.php dengan 9 opsi add-on.' };
+    res.fe_keranjang = { status: 'PASSED', score: 92, note: 'Halaman cart.php berfungsi penuh: ubah qty (-/+), hapus item, kosongkan keranjang, & sinkronisasi badge header.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 75, note: 'Pemilihan channel bank/e-wallet/QRIS & status MENUNGGU KONFIRMASI ADMIN berjalan, belum memakai gateway pembayaran otomatis.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 88, note: 'Dukungan COD, Pickup, & kurir (GoSend, GrabExpress, SPX Express) aktif dengan keterangan jujur simulasi ongkir tetap.' };
+    res.fe_checkout = { status: 'PASSED', score: 92, note: 'Halaman checkout.php terverifikasi live: form penerima, metode kirim/kurir, pilihan bayar lengkap, catatan, ringkasan, & Buat Pesanan.' };
+    res.erp_produk = { status: 'PARTIAL', score: 60, note: 'Data 15 menu + 9 add-on bersumber dari database live, namun /admin/dashboard.php tidak dapat diaudit tanpa email Admin & GitHub.' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 55, note: 'Registrasi, login, dan profil pelanggan aktif, namun tabel pelanggan di panel admin belum dapat diverifikasi.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 60, note: 'Status pengiriman & mitra kurir tampak di order pelanggan, namun pengaturan admin belum dapat diaudit.' };
+    res.erp_pembayaran = { status: 'PARTIAL', score: 60, note: 'Alur verifikasi transfer/COD tampak pada riwayat pesanan, namun halaman manajemen pembayaran admin belum dapat diaudit.' };
+    res.erp_stok = { status: 'PARTIAL', score: 65, note: 'Stok per produk & per add-on sinkron live di katalog & detail (Stok tersedia 3-10), namun panel mutasi/low-stock admin belum dapat diaudit.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 65, note: 'Filter kategori Makanan, Minuman, & Paket Hemat berfungsi dinamis, namun CRUD kategori admin belum dapat diverifikasi.' };
+    res.erp_pesanan = { status: 'PARTIAL', score: 60, note: 'Siklus 6 status pesanan & notifikasi aktif di sisi pelanggan, namun manajemen pesanan admin (/admin/dashboard.php) belum dapat dibuka.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ditemukan modul pengembalian/retur (RMA) di portal pelanggan.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 86, note: 'Pelacakan pengiriman terintegrasi per pesanan di tab Pesanan Saya dengan linimasa 4 tahap kurir GrabExpress (mode simulasi).' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 65, note: 'RBAC /admin/dashboard.php aktif memblokir anonim & role Pelanggan, namun pengelolaan user admin belum dapat diaudit tanpa kredensial Admin.' };
+    res.erp_pengaturan_website = { status: 'PARTIAL', score: 45, note: 'Belum dapat diaudit karena kredensial Admin & repo GitHub belum disertakan.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 45, note: 'Belum dapat diaudit karena kredensial Admin & repo GitHub belum disertakan.' };
+    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum ditemukan bukti modul CRM maupun repositori GitHub untuk diaudit.' };
+    res.erp_analitik_statistik = { status: 'MISSING', score: 0, note: 'Belum dapat diverifikasi tanpa akses dashboard Admin maupun source code.' };
+    res.ux_responsif = { status: 'PASSED', score: 86, note: 'Tata letak landing page, katalog, keranjang, dan checkout responsif dan rapi.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 88, note: 'Estetika kuliner maroon-emas serasi dengan dashboard bersih dan 26/26 gambar tampil sempurna.' };
+    res.ux_intuitif = { status: 'PASSED', score: 86, note: 'Alur belanja dari katalog -> detail add-on -> cart.php -> checkout.php -> riwayat pesanan sangat logis.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 86, note: 'Badge keranjang, notifikasi pesanan, disclaimer simulasi tracking, & indikator stok sangat informatif.' };
+    res.erp_sync_inventaris = { status: 'PARTIAL', score: 68, note: 'Stok produk & add-on terlihat tersinkron di storefront pelanggan, namun verifikasi mutasi admin/SQL membutuhkan akses Admin & GitHub.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 68, note: 'Status kurir & metode kirim tampil di histori pesanan pelanggan, namun pembaruan sisi admin belum dapat diuji.' };
+    res.erp_sync_keuangan = { status: 'PARTIAL', score: 45, note: 'Total bayar & verifikasi admin terlihat pada pesanan pelanggan, namun sinkronisasi ke pembukuan keuangan admin belum dapat diaudit.' };
     return res;
   }
 
@@ -3439,52 +3439,53 @@ const RAW_PRESET_PROJECTS = [
     academicYear: '2026 / Semester 5',
     projectName: 'Rancangan Sistem Informasi E-Commerce Model ERP pada UMKM Bebek Goreng Bumbu Hitam (BGBH)',
     targetUrl: 'https://bgbhshop.infinityfreeapp.com/',
-    adminUrl: 'https://bgbhshop.infinityfreeapp.com/login.php',
-    orderUrl: 'https://bgbhshop.infinityfreeapp.com/#menu',
+    adminUrl: 'https://bgbhshop.infinityfreeapp.com/admin/dashboard.php',
+    orderUrl: 'https://bgbhshop.infinityfreeapp.com/dashboard.php',
     portals: [
       { title: 'Storefront BGBH', url: 'https://bgbhshop.infinityfreeapp.com/', badge: 'InfinityFree SSL' },
-      { title: 'Portal Login BGBH', url: 'https://bgbhshop.infinityfreeapp.com/login.php', badge: 'Login Gate' }
+      { title: 'Portal Pelanggan (Dashboard/Cart)', url: 'https://bgbhshop.infinityfreeapp.com/dashboard.php', badge: 'Customer Portal' },
+      { title: 'Backoffice Admin (RBAC Protected)', url: 'https://bgbhshop.infinityfreeapp.com/admin/dashboard.php', badge: 'Admin Protected' }
     ],
     demoCredentials: {
-      admin: { username: 'Alamsyah910 (password tidak dikirim)', password: '(tidak dicantumkan)' },
-      user: { username: 'rifqialamsyah3010@gmail.com (password tidak dikirim)', password: '(tidak dicantumkan)' }
+      admin: { username: '(belum disertakan — Alamsyah910 merupakan password Pelanggan)', password: '(belum disertakan)' },
+      user: { username: 'rifqialamsyah3010@gmail.com', password: 'Alamsyah910' }
     },
     githubRepoUrl: '',
     hostingPlatform: 'InfinityFree',
     framework: 'PHP Native & MySQL',
     evaluationDate: '2026-12-05',
     scores: generateGroupSpecificScores('project-r5b-kelompok-7', 'Bebek Goreng Bumbu Hitam'),
-    lecturerNotes: 'Audit Live 5 Desember 2026: Storefront BGBH (bgbhshop.infinityfreeapp.com) sudah live dengan hero kuliner Madura, Tentang Kami, 15 daftar menu + harga, lokasi Cilodong Depok + Google Maps, serta login.php / registrasi.php. Namun terdapat kendala serius: (1) Tidak ada repositori GitHub publik ("-") sehingga kualitas kode PHP & skema SQL tidak dapat diaudit; (2) Kredensial user & admin dikirim tanpa password (hanya email/username) dan akses /admin/ berstatus 403 Forbidden; (3) Halaman keranjang.php, faq.php, promo.php, blog.php, dan pesanan.php mengembalikan 404 Not Found; (4) 7 gambar menu gagal tampil di halaman depan dan splash screen "Menyiapkan halaman..." berpotensi menahan tampilan.',
+    lecturerNotes: 'Audit Ulang Live 5 Desember 2026: Kredensial rifqialamsyah3010@gmail.com dengan password Alamsyah910 berhasil masuk ke Portal Pelanggan (dashboard.php). Seluruh fitur Frontend Transaksional berfungsi baik: katalog 15 menu + filter kategori/search + stok live, detail.php dengan 9 pilihan add-on menu + stok per add-on, cart.php, checkout.php (COD & Transfer BCA/BRI/Mandiri/BNI/QRIS/e-wallet + GoSend/GrabExpress/SPX Express/Pickup), tab Profil + Ganti Password, tab Pesanan Saya + timeline kurir, serta tab Ulasan dengan upload foto/video. Kekurangan utama yang menahan nilai pada Grade C (59/100): (1) Email/password khusus Admin untuk membuka /admin/dashboard.php (terproteksi RBAC) belum disertakan; (2) Tidak ada repositori GitHub publik ("-"); (3) Halaman Slide 1 (faq.php, promo.php, blog.php, wishlist.php, terms.php, privacy.php) masih 404/belum ada.',
     vulnerabilities: [],
     aiAudit: {
-      overallPercentage: 78,
-      classification: 'Terindikasi Dibantu AI dengan Cakupan Verifikasi Terbatas (78%)',
-      summaryAnalysis: 'Antarmuka landing page BGBH menunjukkan tata letak kuliner modern berbahasa Indonesia (maroon & emas) yang kemungkinan disusun dengan bantuan AI untuk CSS landing, preloader, serta daftar menu dinamis PHP/MySQL. Karena tidak ada repositori GitHub publik maupun password demo yang valid untuk masuk ke portal pelanggan/admin, audit keamanan kode sumber serta logika ERP backend tidak dapat diverifikasi.',
+      overallPercentage: 76,
+      classification: 'Kolaborasi AI untuk Storefront & Portal Pelanggan Terstruktur (76%)',
+      summaryAnalysis: 'Landing page BGBH serta portal pelanggan terautentikasi (dashboard.php, detail.php, cart.php, checkout.php, tab Profil/Pesanan/Ulasan) tersusun cukup rapi dan fungsional dengan bantuan AI pada struktur HTML/CSS kuliner, keranjang, serta linimasa tracking. Namun audit keamanan kode sumber & backoffice ERP tidak dapat dituntaskan karena source code GitHub kosong dan akun Admin tidak dicantumkan secara terpisah.',
       featureBreakdown: [
         {
-          feature: 'Landing Page Kuliner, Galeri & Etalase Menu BGBH',
-          aiPercentage: 80,
-          indicator: 'Struktur section tunggal (#tentang, #menu, #testimoni, #maps) dengan kartu produk dan modal/preloader.',
-          whatAiDid: 'Membantu menyusun layout landing page kuliner dan tampilan card harga menu bebek & minuman.'
+          feature: 'Storefront Kuliner & Katalog Add-On (dashboard.php & detail.php)',
+          aiPercentage: 78,
+          indicator: 'Antarmuka kuliner maroon-emas konsisten dengan filter kategori, pencarian, stok per menu/add-on, dan 26/26 gambar aktif.',
+          whatAiDid: 'Membantu menyusun layout landing page, kartu katalog, serta variasi add-on per menu.'
         },
         {
-          feature: 'Gerbang Autentikasi (login.php & registrasi.php)',
-          aiPercentage: 75,
-          indicator: 'Redirect otomatis dari detail.php / checkout.php ke login.php?redirect=..., namun belum dilengkapi pengujian kredensial demo.',
-          whatAiDid: 'Membuat form login/register PHP dasar dengan parameter redirect.'
+          feature: 'Alur Transaksi Pelanggan (cart.php, checkout.php, & tab Pesanan/Ulasan)',
+          aiPercentage: 74,
+          indicator: 'Multi-payment (COD, Transfer Bank, QRIS, e-wallet), opsi pickup/kurir simulasi, upload bukti/ulasan, & status pesanan 6 tahap.',
+          whatAiDid: 'Menghasilkan komponen form checkout lengkap, filter status pesanan, dan simulasi step pelacakan GrabExpress.'
         }
       ],
-      dosenAdvice: 'Tampilan halaman depan sudah menarik selera kuliner UMKM, namun agar proyek kalian bisa dinyatakan layak pada sidang KP: (1) SEGERA unggah seluruh source code PHP + export .sql database ke GitHub publik; (2) Sertakan username DAN password demo yang aktif untuk User maupun Admin; (3) Perbaiki 7 gambar produk yang rusak serta tambahkan halaman/modul Slide 1–4 yang saat ini masih 404 (Keranjang, Riwayat Pesanan, FAQ, Promo, Blog, S&K, Kebijakan Privasi, dan modul ERP Admin).',
+      dosenAdvice: 'Portal pelanggan BGBH sebenarnya sudah bagus dan jauh lebih lengkap daripada tampilan beranda luarnya! Agar nilai kalian bisa naik signifikan menuju B+/A sebelum sidang KP: (1) SEGERA kirimkan username/email + password akun Admin yang valid agar backoffice /admin/dashboard.php dapat diaudit dosen; (2) Unggah seluruh source code PHP & dump SQL ke repositori GitHub publik; (3) Lengkapi halaman FAQ, S&K, Kebijakan Privasi, Promo, Blog, & Wishlist agar seluruh kriteria Slide 1 tuntas.',
       homeworkScope: [
         {
-          topic: 'Publikasi Repositori GitHub & Verifikasi Kredensial Uji',
-          description: 'Upload seluruh source code ke GitHub (tanpa file rahasia produksi) disertai SQL schema dan siapkan akun uji User + Admin yang valid beserta password-nya.',
-          guidingQuestions: 'File apa saja yang mengatur autentikasi admin dan di mana URL login admin berada?'
+          topic: 'Verifikasi Backoffice Admin (/admin/dashboard.php) & Publikasi GitHub',
+          description: 'Unggah seluruh berkas PHP + database .sql ke repositori GitHub publik dan serahkan akun demo Admin yang aktif untuk uji CRUD Produk, Stok, Pesanan, & Keuangan.',
+          guidingQuestions: 'Bagaimana mekanisme pengecekan session/role pada admin/dashboard.php dan tabel apa yang mencatat mutasi stok setelah checkout?'
         },
         {
-          topic: 'Pembangunan Modul Transaksi & Backoffice ERP (Slide 2–4)',
-          description: 'Lengkapi halaman keranjang, riwayat pesanan, info pembayaran/pengiriman, serta panel backoffice produk, stok, pesanan, dan laporan keuangan.',
-          guidingQuestions: 'Bagaimana alur database saat pelanggan memesan menu dari keranjang hingga masuk ke laporan pendapatan admin?'
+          topic: 'Kelengkapan Halaman Informasi Publik (Slide 1) & Integrasi Bukti Bayar',
+          description: 'Tambahkan halaman FAQ, Syarat & Ketentuan, Kebijakan Privasi, Promo, Blog, Wishlist, serta form unggah bukti transfer pada pembayaran manual.',
+          guidingQuestions: 'Bagaimana status pesanan berpindah dari pending menjadi confirmed di database ketika transfer pelanggan diverifikasi?'
         }
       ]
     },
@@ -3492,20 +3493,22 @@ const RAW_PRESET_PROJECTS = [
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Aplikasi UMKM Bebek Goreng Bumbu Hitam (BGBH) karya Kelompok 7 Kelas R5B saat ini meraih skor 20 / 100 (Grade E — 1 Tuntas, 14 Sebagian, 25 Belum Ada / Belum Terverifikasi). Meskipun tampilan landing kuliner di bgbhshop.infinityfreeapp.com sudah aktif, tidak adanya repositori GitHub, tidak diserahkannya password user maupun admin, error 404 pada modul keranjang/FAQ/promo/blog/pesanan, akses /admin/ 403, serta 7 gambar produk rusak menyebabkan mayoritas kriteria e-commerce & ERP belum terpenuhi atau belum dapat diaudit.',
-      businessModelEvaluation: 'Fokus kuliner UMKM Cilodong Depok dengan menu bebek, ayam, paket hemat, dan minuman sudah jelas, namun alur pemesanan pelanggan (cart → checkout → bayar → riwayat) belum berjalan terbuka dan testimoni masih kosong.',
-      technicalArchitectureEvaluation: 'Hosting InfinityFree aktif dengan HTTPS. Namun akses langsung /detail.php?id=... dan /checkout.php dipaksa ke /login.php tanpa demo password, rute /admin/ menghasilkan 403 Forbidden, serta nihil repositori GitHub sehingga keamanan kode (SQL Injection, hashing password, ACID) belum dapat diaudit.',
+      executiveSummary: 'Setelah diverifikasi ulang menggunakan kredensial Pelanggan (rifqialamsyah3010@gmail.com / Alamsyah910), aplikasi UMKM Bebek Goreng Bumbu Hitam (BGBH) karya Kelompok 7 Kelas R5B meraih skor 59 / 100 (Grade C — 16 Tuntas, 15 Sebagian, 9 Belum Ada). Seluruh alur transaksi pelanggan di dalam dashboard.php—mulai dari katalog stok real-time, 9 opsi add-on di detail.php, cart.php, checkout.php multi-metode (COD & Transfer/QRIS/e-wallet), profil, riwayat pesanan, tracking kurir simulasi, hingga ulasan—berjalan sangat baik. Nilai masih tertahan di C karena email Admin (/admin/dashboard.php) belum dikirim, tidak ada repo GitHub publik, dan halaman Slide 1 (FAQ/Promo/Blog/Wishlist/S&K/Privasi) masih kosong.',
+      businessModelEvaluation: 'Model pemesanan kuliner UMKM Bebek Goreng Bumbu Hitam Madura terwujud dengan baik pada sisi konsumen, termasuk add-on lauk/nasi/sambal terpisah dengan stok masing-masing serta opsi Ambil Sendiri vs Kurir (ongkir tetap Rp 10.000).',
+      technicalArchitectureEvaluation: 'Hosting InfinityFree SSL berjalan stabil (26/26 gambar beranda termuat), dan rute /admin/dashboard.php terbukti terproteksi RBAC (mengalihkan pelanggan ke dashboard.php dan anonim ke login.php). Namun tanpa akses Admin dan source code GitHub, keamanan backend (prepared statement, hashing, transaksi stok SQL) dan modul Laporan Keuangan ERP belum dapat diverifikasi.',
       strengths: [
-        'Website sudah terdeploy live HTTPS di InfinityFree (bgbhshop.infinityfreeapp.com)',
-        'Banner utama, Tentang Kami, 15 daftar menu + harga, dan tautan Google Maps lokasi usaha sudah tampil rapi'
+        'Portal Pelanggan terautentikasi (dashboard.php, detail.php, cart.php, checkout.php) terverifikasi live berfungsi penuh dan responsif',
+        'Setiap produk & 9 pilihan tambahan menu (add-on) menampilkan stok real-time yang dikelola dari database',
+        'Checkout mendukung COD, Transfer Bank (BCA/BRI/Mandiri/BNI), QRIS, e-wallet (OVO/DANA/GoPay/ShopeePay), Pickup, serta riwayat & pelacakan pesanan 6 status + ulasan multimedia',
+        'Rute /admin/dashboard.php sudah menerapkan proteksi kontrol akses berbasis peran (RBAC)'
       ],
       weaknesses: [
-        'Kredensial demo tidak lengkap: password untuk User (rifqialamsyah3010@gmail.com) dan Admin (Alamsyah910) tidak dicantumkan serta akses /admin/ diblokir 403',
-        'Tidak ada repositori GitHub publik sehingga audit keamanan & alur kode PHP/MySQL tidak dapat dijalankan',
-        'Rute standar e-commerce (keranjang.php, faq.php, promo.php, blog.php, pesanan.php) mengembalikan 404 Not Found dan 7 gambar produk gagal muat'
+        'Kredensial login Admin untuk mengakses /admin/dashboard.php belum disertakan pada data pengumpulan (Alamsyah910 teridentifikasi sebagai password akun Pelanggan rifqialamsyah3010@gmail.com)',
+        'Tidak ada repositori GitHub publik ("-") sehingga audit kode sumber PHP, SQL Injection, & transaksi database belum dapat dilakukan',
+        'Halaman informasi Slide 1 standar (faq.php, promo.php, blog.php, wishlist.php, syarat & ketentuan, kebijakan privasi) masih mengembalikan 404 / belum tersedia'
       ],
-      finalVerdict: 'WAJIB REVISI & VERIFIKASI ULANG (GRADE E — LENGKAPI PASSWORD DEMO, REPO GITHUB & MODUL ERP)',
-      recommendations: 'Kelompok 7 wajib melakukan perbaikan dan audit ulang sebelum sidang: lengkapi password akun User & Admin yang valid, publikasikan source code + dump SQL ke GitHub, perbaiki 7 asset gambar produk, dan bangun halaman Keranjang, FAQ, Promo, S&K, serta Backoffice ERP Admin yang dapat diuji.'
+      finalVerdict: 'PERLU PEMBINAAN & VERIFIKASI ADMIN/GITHUB (GRADE C — PORTAL PELANGGAN TUNTAS)',
+      recommendations: 'Kelompok 7 Kelas R5B meraih peningkatan ke Nilai 59 (Grade C) karena Portal Pelanggan & Checkout telah terverifikasi live. Untuk peningkatan nilai sebelum sidang KP, segera serahkan kredensial login Admin aktif, publikasikan source code + SQL ke GitHub, dan lengkapi halaman Slide 1 (FAQ, S&K, Privasi, Promo, Blog, Wishlist).'
     }
   },
 
