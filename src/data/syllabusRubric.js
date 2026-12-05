@@ -1526,6 +1526,374 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
+  if (projectId === 'project-r5b-kelompok-1') {
+    // Kelas R5B - Kelompok 1 (ARÔME HOUSE): 94 / 100 - Grade A
+    const res = createBase(95, 'Aplikasi e-commerce parfum & ERP ARÔME HOUSE aktif HTTPS di Railway (aromehouse.up.railway.app).');
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Hero video banner parfum elegan, navigasi kategori Pria/Unisex/Wanita, namun sebagian ikon strip & produk bawah memakai lazy load.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 94, note: 'Halaman ?page=about lengkap menguraikan visi, misi, dan identitas rumah parfum ARÔME HOUSE.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 92, note: 'Halaman ?page=contact dan formulir pesan pelanggan tersimpan ke tabel contact_messages.' };
+    res.fe_faq = { status: 'PASSED', score: 92, note: 'Halaman ?page=faqs memuat daftar tanya jawab pelanggan berbasis JSON.' };
+    res.fe_terms = { status: 'PASSED', score: 92, note: 'Halaman ?page=terms-conditions lengkap tersedia di footer Customer Services.' };
+    res.fe_privacy = { status: 'PASSED', score: 92, note: 'Halaman ?page=privacy-policy tersedia beserta aturan perlindungan data pelanggan.' };
+    res.fe_testimoni = { status: 'PASSED', score: 92, note: 'Halaman ?page=testimonials & ulasan produk per item (product_reviews) aktif.' };
+    res.fe_blog = { status: 'PASSED', score: 94, note: 'Halaman ?page=news menampilkan berita & artikel industri parfum modern.' };
+    res.fe_promo = { status: 'PASSED', score: 94, note: 'Halaman ?page=promo & tabel store_promotions aktif dikelola dari panel admin.' };
+    res.fe_wishlist = { status: 'PASSED', score: 92, note: 'Halaman ?page=wishlist aktif untuk penyimpanan parfum favorit pelanggan.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 95, note: 'Profil, upload foto profil, verifikasi email/WhatsApp OTP, dan reset password tersedia.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 95, note: 'Riwayat pesanan pelanggan (?page=orders) lengkap dengan badge notifikasi status.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 94, note: 'Instruksi QRIS, transfer bank kode unik otomatis, serta Midtrans payment settings aktif.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 92, note: 'Halaman delivery & shipping_methods dinamis tersedia.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 96, note: 'Katalog lengkap gender Pria/Wanita/Unisex, galeri multi-foto, aroma notes, dan stok real-time.' };
+    res.fe_keranjang = { status: 'PASSED', score: 95, note: 'Cart drawer AJAX & halaman ?page=cart berfungsi dengan kalkulasi otomatis.' };
+    res.fe_payment_action = { status: 'PASSED', score: 92, note: 'Integrasi Midtrans Snap/webhook & reservasi kode unik transfer bank (transfer_payment_reservations).' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 90, note: 'Opsi pengiriman terkonfigurasi lewat admin-shipping dan halaman delivery.' };
+    res.fe_checkout = { status: 'PASSED', score: 95, note: 'Alur checkout aman dengan CSRF token, validasi stok SQL, dan pencatatan order_items.' };
+    res.erp_produk = { status: 'PASSED', score: 96, note: 'CRUD produk, harga modal, galeri, dan manajemen iklan hero (admin-ads) lengkap.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 94, note: 'Manajemen pelanggan & audit riwayat pesanan di admin-customers.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 92, note: 'Manajemen kurir & tracking status (admin-shipping & admin-tracking).' };
+    res.erp_pembayaran = { status: 'PASSED', score: 94, note: 'Konfigurasi QRIS/rekening bank/Midtrans serta verifikasi status di admin-payments.' };
+    res.erp_stok = { status: 'PASSED', score: 95, note: 'Audit pergerakan stok (stock_movements) dan Purchase Order (purchase_orders + suppliers).' };
+    res.erp_kategori = { status: 'PASSED', score: 94, note: 'Manajemen kategori & koleksi produk (admin-categories & admin-collections).' };
+    res.erp_pesanan = { status: 'PASSED', score: 95, note: 'Manajemen order multi-tahap dengan role Admin & Owner terverifikasi live.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 90, note: 'Modul retur & refund tersedia via return_requests dan admin-returns.php.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 94, note: 'Halaman lacak pesanan ?page=tracking & ?page=awaiting-payment aktif.' };
+    res.erp_users_admin = { status: 'PASSED', score: 95, note: 'RBAC multi-role (Admin, Owner, User) lengkap dengan user_management_audit log.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 94, note: 'Pengaturan identitas toko, logo, iklan visual, & reset data transaksi di admin-website.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 96, note: 'Laporan Keuangan, Expenses, RAB/Budget (admin-budget), dan Laba/Rugi (admin-profit-loss).' };
+    res.erp_crm = { status: 'PASSED', score: 92, note: 'Modul CRM follow-up pelanggan dan catatan interaksi tersimpan pada tabel customer_crm.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 92, note: 'Pelacakan kunjungan page_visits, produk terlaris, dan KPI dashboard admin.' };
+    res.ux_responsif = { status: 'PASSED', score: 92, note: 'CSS mobile.css & responsive.css rapi; catatan minor ikon strip manfaat belum termuat optimal saat render awal.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 95, note: 'Tipografi & estetika butik parfum mewah sangat konsisten di storefront maupun admin.' };
+    res.ux_intuitif = { status: 'PASSED', score: 94, note: 'Navigasi storefront & sidebar ERP berkelompok (Admin Navigation spec) mudah dipahami.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 94, note: 'Notifikasi flash, toast, dan email/WA OTP berjalan responsif.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 95, note: 'Checkout & PO otomatis mencatat mutasi ke tabel stock_movements dalam SQL transaction.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 92, note: 'Status pengiriman di admin langsung tersinkron ke tracking pelanggan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 95, note: 'Pendapatan produk & ongkir otomatis disinkronkan ke modul Profit/Loss dan Finance.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5b-kelompok-2') {
+    // Kelas R5B - Kelompok 2 (Ekimochi): 74 / 100 - Grade B
+    const res = createBase(86, 'Aplikasi Laravel + MariaDB Ekimochi aktif di Railway (web-production-5ca5ea6c.up.railway.app).');
+    res.fe_beranda = { status: 'PARTIAL', score: 75, note: 'Hero UI mochi pastel sangat menarik, namun gambar produk & tautan menggunakan skema http:// (mixed content) serta 13 gambar gagal tampil.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 88, note: 'Halaman /about tersedia menguraikan cerita & produk artisanal Ekimochi.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 70, note: 'Informasi kontak & outlet (/outlets) tersedia, namun link layanan footer banyak mengarah ke #.' };
+    res.fe_faq = { status: 'PASSED', score: 88, note: 'Halaman /faq lengkap termasuk FAQ kebijakan retur mochi.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Tautan Syarat & Ketentuan di footer masih mengarah ke href="#" (halaman belum dibuat).' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Tautan Kebijakan Privasi di footer masih mengarah ke href="#" (halaman belum dibuat).' };
+    res.fe_testimoni = { status: 'MISSING', score: 0, note: 'Belum ada halaman Testimoni terpisah selain angka rating statis di beranda.' };
+    res.fe_blog = { status: 'PASSED', score: 85, note: 'Halaman /blog tersedia menyajikan promo & cerita produk mochi.' };
+    res.fe_promo = { status: 'PASSED', score: 86, note: 'Manajemen Promo admin & PromoPublishedNotification aktif pada tabel promos.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur & halaman Wishlist pelanggan belum diimplementasikan di routes/web.php.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 88, note: 'Profil, edit akun, lupa password, dan Google OAuth login tersedia.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 86, note: 'Dashboard pelanggan (/dashboard) menampilkan ringkasan riwayat pesanan.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 85, note: 'Konfigurasi Midtrans Payment & instruksi pembayaran tersedia.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 76, note: 'Mendukung order delivery & dine-in meja via QR outlet, namun ongkir dinamis per kurir masih sederhana.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 80, note: 'Katalog varian & Paket Box (/packages) ada, namun URL gambar http:// pada HTTPS membuat banyak thumbnail tidak tampil.' };
+    res.fe_keranjang = { status: 'PASSED', score: 86, note: 'CartController mendukung tambah, update qty, & validasi stok real-time.' };
+    res.fe_payment_action = { status: 'PASSED', score: 86, note: 'Integrasi Midtrans Snap & callback PaymentController lengkap.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 78, note: 'Pilihan order tipe delivery dan dine-in outlet tersedia saat checkout.' };
+    res.fe_checkout = { status: 'PARTIAL', score: 78, note: 'CheckoutController memakai DB::beginTransaction & decrement stok, namun form action http:// memicu peringatan keamanan HTTPS di browser.' };
+    res.erp_produk = { status: 'PASSED', score: 88, note: 'CRUD produk Laravel & manajemen Paket Box di panel admin.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 85, note: 'Manajemen pengguna & data pelanggan tersedia di admin.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 72, note: 'Status pesanan & pengaturan order tersedia, belum ada modul ekspedisi/resi khusus.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 85, note: 'Pencatatan tabel payments dan status transaksi Midtrans terhubung.' };
+    res.erp_stok = { status: 'PASSED', score: 85, note: 'Monitoring produk stok menipis (<10) dan stok habis di DashboardController.' };
+    res.erp_kategori = { status: 'PASSED', score: 88, note: 'CRUD Kategori Mochi (Classic, Original Series, Premium) aktif.' };
+    res.erp_pesanan = { status: 'PASSED', score: 88, note: 'SalesController & OrderSettingsController mengelola status order admin.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Aturan retur baru tercantum di teks FAQ, belum ada modul transaksi RMA di Admin.' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 70, note: 'Status order dipantau lewat akun login, belum ada form lacak publik.' };
+    res.erp_users_admin = { status: 'PASSED', score: 88, note: 'Auth Admin & User serta middleware RBAC aktif di /admin/dashboard.' };
+    res.erp_pengaturan_website = { status: 'PARTIAL', score: 75, note: 'Pengaturan outlet, order settings, & user settings terpisah, CMS global terbatas.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 75, note: 'Ringkasan omzet penjualan tampil di Sales & Analytics, belum ada modul pengeluaran/laba bersih.' };
+    res.erp_crm = { status: 'PASSED', score: 85, note: 'Terdapat CrmController (/admin/crm) pada backoffice Laravel.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 88, note: 'AnalyticsController menampilkan grafik pendapatan & performa penjualan.' };
+    res.ux_responsif = { status: 'PASSED', score: 86, note: 'Tampilan responsif Tailwind CSS rapi pada viewport desktop dan mobile.' };
+    res.ux_ui_bersih = { status: 'PARTIAL', score: 78, note: 'Tipografi pastel elegan, namun terganggu gambar produk yang pecah karena mixed content HTTP.' };
+    res.ux_intuitif = { status: 'PARTIAL', score: 78, note: 'Terdapat beberapa link footer buntu (#) dan peringatan HTTPS saat submit login.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 85, note: 'Tersedia notifikasi alert, promo notification, & status login.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 86, note: 'Stok produk otomatis berkurang di dalam DB::beginTransaction saat checkout.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 75, note: 'Sinkronisasi status pesanan antar outlet dan kasir berjalan dasar.' };
+    res.erp_sync_keuangan = { status: 'PARTIAL', score: 76, note: 'Pembayaran Midtrans memperbarui status order dan rekap omzet di Analytics.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5b-kelompok-7') {
+    // Kelas R5B - Kelompok 7 (BGBH / Bebek Goreng Bumbu Hitam): 43 / 100 - Grade D
+    const res = createBase(65, 'Audit Live BGBH (bgbhshop.infinityfreeapp.com): tanpa repo GitHub publik & kredensial login tanpa password.');
+    res.fe_beranda = { status: 'PARTIAL', score: 65, note: 'Banner & tampilan beranda menarik, namun splash preloader dapat menahan render & 7/26 gambar menu rusak.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 80, note: 'Bagian Tentang Kami mengulas sejarah kuliner Bebek Goreng Bumbu Hitam Madura.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 70, note: 'Terdapat alamat Depok, jam buka, Instagram, & link Google Maps, tanpa form kontak.' };
+    res.fe_faq = { status: 'MISSING', score: 0, note: 'Halaman faq.php mengembalikan error 404 Not Found.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Halaman Syarat & Ketentuan belum tersedia.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Halaman Kebijakan Privasi belum tersedia.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 65, note: 'Bagian Testimoni Pelanggan ada di landing, namun masih kosong ("Belum ada testimoni").' };
+    res.fe_blog = { status: 'MISSING', score: 0, note: 'Halaman blog.php mengembalikan error 404 Not Found.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Halaman promo.php mengembalikan error 404 Not Found.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur Wishlist belum tersedia.' };
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 50, note: 'Halaman login.php & registrasi.php aktif, namun tidak menyertakan password akun demo sehingga gagal diverifikasi.' };
+    res.fe_riwayat_pesanan = { status: 'MISSING', score: 0, note: 'Rute pesanan.php 404 dan belum dapat diverifikasi tanpa akses akun valid.' };
+    res.fe_pembayaran_info = { status: 'MISSING', score: 0, note: 'Informasi metode pembayaran belum ditemukan di halaman publik.' };
+    res.fe_pengaturan_pengiriman = { status: 'MISSING', score: 0, note: 'Belum terlihat modul pengiriman pada area publik.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 65, note: '15 menu bebek/ayam/minuman tampil dengan harga, tetapi klik detail langsung dipaksa login dan 7 foto gagal muat.' };
+    res.fe_keranjang = { status: 'MISSING', score: 0, note: 'Rute keranjang.php mengembalikan 404 Not Found.' };
+    res.fe_payment_action = { status: 'MISSING', score: 0, note: 'Alur aksi pembayaran belum dapat diuji tanpa kredensial dan keranjang aktif.' };
+    res.fe_delivery_cod = { status: 'MISSING', score: 0, note: 'Fitur Delivery/COD belum terverifikasi.' };
+    res.fe_checkout = { status: 'PARTIAL', score: 45, note: 'Halaman checkout.php mengarah ke gerbang login; alur transaksi tidak dapat diaudit karena password kosong.' };
+    res.erp_produk = { status: 'PARTIAL', score: 55, note: 'Menu berasal dari folder uploads/products, namun halaman /admin/ berstatus 403 Forbidden & tanpa GitHub.' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 40, note: 'Tabel registrasi tersedia, backoffice pelanggan belum terverifikasi.' };
+    res.erp_pengiriman = { status: 'MISSING', score: 0, note: 'Belum ada verifikasi manajemen pengiriman maupun kode sumber.' };
+    res.erp_pembayaran = { status: 'MISSING', score: 0, note: 'Belum ada verifikasi manajemen pembayaran maupun kode sumber.' };
+    res.erp_stok = { status: 'MISSING', score: 0, note: 'Belum terverifikasi fitur manajemen stok dan low-stock alert.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 50, note: 'Menu menampilkan paket, bebek, ayam, dan minuman, manajemen kategori admin belum terverifikasi.' };
+    res.erp_pesanan = { status: 'MISSING', score: 0, note: 'Portal manajemen pesanan admin tidak dapat diakses (/admin/ 403, /admin/login.php 404, password tidak dikirim).' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada modul pengembalian/retur.' };
+    res.erp_lacak_pesanan = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur lacak pesanan publik.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 45, note: 'Terdapat gerbang login terproteksi, tetapi kredensial admin tidak lengkap (hanya username Alamsyah910 tanpa password).' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
+    res.erp_laporan_keuangan = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
+    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
+    res.erp_analitik_statistik = { status: 'MISSING', score: 0, note: 'Belum terverifikasi.' };
+    res.ux_responsif = { status: 'PARTIAL', score: 72, note: 'Layout landing cukup responsif pada layar desktop/mobile.' };
+    res.ux_ui_bersih = { status: 'PARTIAL', score: 65, note: 'Palet maroon & emas serasi, namun terganggu 7 foto menu rusak.' };
+    res.ux_intuitif = { status: 'PARTIAL', score: 60, note: 'Klik item menu memaksa ke halaman login tanpa informasi detail harga/deskripsi dulu.' };
+    res.ux_informasi_jelas = { status: 'PARTIAL', score: 60, note: 'Preloader "Menyiapkan halaman..." terasa lambat dan informasi pesanan minim.' };
+    res.erp_sync_inventaris = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit karena nihil repositori GitHub dan tanpa kredensial admin.' };
+    res.erp_sync_logistik = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit.' };
+    res.erp_sync_keuangan = { status: 'MISSING', score: 0, note: 'Tidak dapat diaudit.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5c-kelompok-2') {
+    // Kelas R5C - Kelompok 2 (UMKM Agen AYA): 95 / 100 - Grade A
+    const res = createBase(95, 'Aplikasi Web E-Commerce & ERP Agen AYA terverifikasi live penuh (agenaya.rf.gd) & repo GitHub lengkap.');
+    res.fe_beranda = { status: 'PASSED', score: 96, note: 'Storefront Gas LPG & Air Mineral bersih, 22 gambar termuat 100% (0 broken), promo & produk terlaris live.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 92, note: 'Halaman customer/tentang.php menjelaskan profil usaha distribusi Agen AYA.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 94, note: 'Halaman customer/kontak.php terhubung ke API contact.php dan inbox pesan-kontak.php admin.' };
+    res.fe_faq = { status: 'PASSED', score: 92, note: 'Halaman customer/faq.php tersedia untuk bantuan pemesanan galon dan tabung gas.' };
+    res.fe_terms = { status: 'PASSED', score: 92, note: 'Halaman customer/syarat-ketentuan.php lengkap tersedia.' };
+    res.fe_privacy = { status: 'PASSED', score: 92, note: 'Halaman customer/kebijakan-privasi.php lengkap tersedia.' };
+    res.fe_testimoni = { status: 'PASSED', score: 92, note: 'Fitur customer_reviews & product_reviews aktif ditampilkan dan dimoderasi admin.' };
+    res.fe_blog = { status: 'PASSED', score: 92, note: 'Halaman customer/blog.php & modul admin/blog.php terhubung ke tabel blog_posts.' };
+    res.fe_promo = { status: 'PASSED', score: 95, note: 'Halaman promo.php & klaim kupon diskon (claimed_coupons + admin/kupon.php) aktif.' };
+    res.fe_wishlist = { status: 'PASSED', score: 92, note: 'Tab wishlist aktif pada profil.php terhubung ke tabel wishlists.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 94, note: 'Profil, edit akun, multi-alamat (customer_addresses), dan lupa password tersedia.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 95, note: 'Halaman riwayat-pesanan.php, pesanan-saya.php, & cetak struk.php aktif.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 95, note: 'Pembayaran QRIS (qris_aya.jpeg), COD, transfer bank, & Midtrans Snap tersedia.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 94, note: 'Pengaturan area antar toko & shipping_options dinamis via API.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 96, note: 'Katalog Gas LPG 3kg/12kg & Air Mineral Galon/Gelas aktif beserta jumlah terjual.' };
+    res.fe_keranjang = { status: 'PASSED', score: 95, note: 'Keranjang customer/keranjang.php sinkron lewat api/cart.php.' };
+    res.fe_payment_action = { status: 'PASSED', score: 94, note: 'Terintegrasi Midtrans API (midtrans-create & midtrans-notification webhook) serta bukti bayar manual.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 94, note: 'Dukungan COD & kurir toko pengantaran galon/LPG.' };
+    res.fe_checkout = { status: 'PASSED', score: 96, note: 'Checkout memakai CSRF guard, validasi alamat & ongkir, dan PDO transaction atomik.' };
+    res.erp_produk = { status: 'PASSED', score: 95, note: 'CRUD admin/produk.php aktif (10 produk aktif terverifikasi di dashboard live).' };
+    res.erp_pelanggan = { status: 'PASSED', score: 94, note: 'Manajemen pelanggan & riwayat transaksi per pelanggan aktif.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 95, note: 'Modul admin/pengiriman.php & tabel shipping_tracking_history lengkap.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 95, note: 'Verifikasi pembayaran & manajemen payment_methods aktif di admin/pembayaran.php.' };
+    res.erp_stok = { status: 'PASSED', score: 95, note: 'Manajemen stok + histori mutasi stock_movements di admin/stok.php.' };
+    res.erp_kategori = { status: 'PASSED', score: 94, note: 'CRUD kategori produk aktif di admin/kategori.php.' };
+    res.erp_pesanan = { status: 'PASSED', score: 96, note: 'Panel admin aktif dengan 55 pesanan nyata & total penjualan Rp 3.661.000.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 94, note: 'Alur pengajuan RMA retur & penukaran dari sisi pelanggan maupun admin lengkap.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 95, note: 'Halaman customer/lacak-pesanan.php & status-pesanan.php menampilkan timeline real-time.' };
+    res.erp_users_admin = { status: 'PASSED', score: 95, note: 'Login terpisah Admin (/admin/) & Customer (/customer/) dengan prepared statements + CSRF.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 94, note: 'Modul admin/pengaturan-website.php menyimpan konfigurasi ke site_settings.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 95, note: 'Laporan Keuangan, Pembelian Supplier (supplier_expenses), & Pengeluaran Operasional lengkap.' };
+    res.erp_crm = { status: 'PASSED', score: 92, note: 'Modul admin/crm.php mencatat interaksi pelanggan dan moderasi ulasan.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 94, note: 'Modul admin/analitik.php melacak kunjungan (visitor_logs) dan produk terlaris.' };
+    res.ux_responsif = { status: 'PASSED', score: 94, note: 'Navigasi desktop & bottom-bar mobile responsif sangat nyaman.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 96, note: 'Visual putih-hijau segar, bersih, dengan 0 broken image pada seluruh beranda.' };
+    res.ux_intuitif = { status: 'PASSED', score: 95, note: 'Kategori, pencarian instan, keranjang, dan tracking pesanan sangat intuitif.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 94, note: 'Badge counter keranjang, wishlist, notifikasi, serta pesan status login jelas.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 95, note: 'Pengurangan stok dilakukan dalam PDO beginTransaction() dan dicatat ke stock_movements.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 94, note: 'Status pengiriman di admin langsung memperbarui riwayat & timeline lacak pesanan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 94, note: 'Penjualan Rp 3,66 jt dan pengeluaran operasional tercatat konsisten di laporan admin.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5c-kelompok-3') {
+    // Kelas R5C - Kelompok 3 (UMKM ChocoLush): 66 / 100 - Grade B
+    const res = createBase(82, 'Audit Live & Repo ChocoLush (tokochocolush.rf.gd): Dashboard Admin aktif, namun storefront memaksa login & password memakai MD5.');
+    res.fe_beranda = { status: 'PARTIAL', score: 55, note: 'Tautan user/user.php langsung mengalihkan pengunjung publik ke login.php tanpa preview toko; login pelanggan tidak disertakan.' };
+    res.fe_tentang_kami = { status: 'PARTIAL', score: 75, note: 'File user/tentang_kami.php ada di kode sumber, namun terkunci di balik sesi login.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 75, note: 'Halaman user/cs.php tersedia sebagai Customer Service terautentikasi.' };
+    res.fe_faq = { status: 'PARTIAL', score: 75, note: 'File user/faq.php tersedia setelah user login.' };
+    res.fe_terms = { status: 'PARTIAL', score: 75, note: 'File user/syarat_ketentuan.php tersedia di sisi user terautentikasi.' };
+    res.fe_privacy = { status: 'PARTIAL', score: 75, note: 'File user/kebijakan_privasi.php tersedia di sisi user terautentikasi.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 75, note: 'Terdapat tabel reviews dan user/review_produk.php, belum tampil publik.' };
+    res.fe_blog = { status: 'PASSED', score: 85, note: 'Halaman blog.php (admin) & user/blog.php terhubung ke tabel blog_berita.' };
+    res.fe_promo = { status: 'PASSED', score: 85, note: 'Modul promo.php (admin) & user/promo.php terhubung ke tabel promos.' };
+    res.fe_wishlist = { status: 'PARTIAL', score: 75, note: 'File wishlist.php dan tambah_wishlist.php ada di /user/ dengan prepared statement.' };
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 70, note: 'edit_profil.php & ubah_password.php ada, namun autentikasi masih memakai hash MD5 rentan.' };
+    res.fe_riwayat_pesanan = { status: 'PARTIAL', score: 78, note: 'Halaman user/pesanan.php & detail pesanan tersedia.' };
+    res.fe_pembayaran_info = { status: 'PARTIAL', score: 75, note: 'Tersedia gambar qr.png dan konfirmasi transfer.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 75, note: 'Terdapat user/alamat.php & metode_pengiriman.php sederhana.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 80, note: 'Katalog produk dessert kunafa/brownis lengkap di DB, sayangnya tersembunyi di balik login.' };
+    res.fe_keranjang = { status: 'PARTIAL', score: 78, note: 'File user/keranjang.php tersedia di folder pelanggan.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 75, note: 'Alur upload/verifikasi transaksi transfer dilakukan di modul transaksi admin.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 72, note: 'Pilihan pengiriman dan kebijakan pengiriman tercantum di user/.' };
+    res.fe_checkout = { status: 'PARTIAL', score: 72, note: 'Checkout memakai mysqli_query standar tanpa database transaction locking / CSRF token.' };
+    res.erp_produk = { status: 'PASSED', score: 86, note: 'CRUD produk (produk.php, tambah_produk, edit_produk, hapus_produk) aktif live di Admin.' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 50, note: 'Jumlah pelanggan (8) tampil di dashboard, belum ada halaman manajemen data pelanggan terpisah.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 65, note: 'Status pengiriman dicatat langsung di pesanan, belum ada tabel/modul pengiriman kurir terpisah.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 82, note: 'Modul transaksi.php tersedia mengelola pembayaran masuk di panel Admin.' };
+    res.erp_stok = { status: 'PARTIAL', score: 78, note: 'Dashboard menampilkan peringatan "Perlu Restock" (mis. choco brownis stok 8), namun tanpa kartu mutasi stok.' };
+    res.erp_kategori = { status: 'MISSING', score: 0, note: 'Tidak ada tabel maupun menu Manajemen Kategori terpisah di panel Admin.' };
+    res.erp_pesanan = { status: 'PASSED', score: 86, note: 'Modul pesanan.php & detail_pesanan.php aktif live (30 pesanan tercatat).' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada modul pengembalian / retur barang di Admin maupun User.' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 72, note: 'Terdapat user/lacak_pesanan.php di dalam area member, belum ada pelacakan publik.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 45, note: 'Keamanan lemah: login/register memakai MD5 dan query SQL raw mysqli_query (rentan SQL Injection).' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Tidak ada menu pengaturan website/logo/kontak di dashboard Admin.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 82, note: 'Terdapat menu Laporan (laporan.php) dan statistik penjualan 7 hari di dashboard Admin.' };
+    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Terdapat halaman Customer Service (cs.php), namun tanpa manajemen leads & histori interaksi CRM.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 75, note: 'Dashboard Admin memiliki grafik 7 hari & menu terlaris, namun tanpa pelacakan pengunjung web.' };
+    res.ux_responsif = { status: 'PASSED', score: 82, note: 'Layout login pastel pink & dashboard admin tampil rapi.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 84, note: 'Tema cokelat-pastel konsisten, ikon emoji navigasi admin mudah dibaca.' };
+    res.ux_intuitif = { status: 'PARTIAL', score: 65, note: 'Pengunjung pertama langsung terhalang tembok login tanpa bisa melihat produk terlebih dahulu.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 80, note: 'Kartu ringkasan statistik & status stok pada dashboard admin cukup informatif.' };
+    res.erp_sync_inventaris = { status: 'PARTIAL', score: 70, note: 'Stok berkurang saat order tanpa row-locking SQL transaction.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 68, note: 'Perubahan status order dilakukan manual di halaman pesanan admin.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 80, note: 'Order masuk terhitung di grafik pendapatan 7 hari & halaman laporan.php.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5c-kelompok-5') {
+    // Kelas R5C - Kelompok 5 (NERF Toko Bangunan): 62 / 100 - Grade C
+    const res = createBase(78, 'Audit Live & Repo NERF (nerf.xo.je): Repo PHP/SQL lengkap, namun koneksi DB beranda live error ke localhost XAMPP & password Admin gagal.');
+    res.fe_beranda = { status: 'PARTIAL', score: 45, note: 'Root URL langsung redirect ke masuk.php; setelah user login ke beranda.php muncul tag rusak (\';">) serta error "Database belum terhubung" (db_opsional masih localhost).' };
+    res.fe_tentang_kami = { status: 'PARTIAL', score: 70, note: 'Terdapat info singkat perusahaan di beranda/CS, belum berdiri sebagai halaman profil khusus.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 82, note: 'Halaman customer-service.php tersedia dengan form keluhan/pesan.' };
+    res.fe_faq = { status: 'PASSED', score: 82, note: 'Tautan menu FAQ tersedia di navigasi beranda dan tabel faq di SQL.' };
+    res.fe_terms = { status: 'PASSED', score: 82, note: 'Terdapat halaman syarat-ketentuan dengan stylesheet syarat-ketentuan.css.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Tidak ada halaman Kebijakan Privasi terpisah pada navigasi maupun root repo.' };
+    res.fe_testimoni = { status: 'PASSED', score: 82, note: 'Halaman Testimoni & Tulis Testimoni tersedia terhubung ke tabel testimoni.' };
+    res.fe_blog = { status: 'PASSED', score: 82, note: 'Halaman artikel.php lengkap beserta tabel artikel dan migrasi SEO.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Tidak ditemukan halaman Promo/Voucher khusus di menu pelanggan maupun tabel SQL.' };
+    res.fe_wishlist = { status: 'PARTIAL', score: 75, note: 'Tabel wishlist tersedia di schema SQL, namun belum terverifikasi tampil di live karena error DB beranda.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 82, note: 'Terdapat pengaturan-logic.php, lupa-sandi-logic.php, & preferensi_notifikasi.' };
+    res.fe_riwayat_pesanan = { status: 'PARTIAL', score: 68, note: 'Menu Pesanan Saya & tabel riwayat_status_pesanan ada di repo, terkendala DB beranda di hosting.' };
+    res.fe_pembayaran_info = { status: 'PARTIAL', score: 65, note: 'Tabel pembayaran & alur info pembayaran ada di checkout, belum terverifikasi end-to-end.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 68, note: 'Multi-alamat (alamat_pelanggan) & tabel ongkir tersedia di kode sumber.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 45, note: 'Query katalog ada di repo, namun di hosting live nerf.xo.je menampilkan "Data produk tidak dapat dimuat" karena db_opsional() gagal.' };
+    res.fe_keranjang = { status: 'PARTIAL', score: 65, note: 'Logika keranjang.php rapi dengan prepared statement, terhambat db error di live beranda.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 65, note: 'Form konfirmasi pembayaran tersedia di alur checkout kode sumber.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 65, note: 'Skema pengiriman material bangunan & opsi ongkir tersedia di kode.' };
+    res.fe_checkout = { status: 'PARTIAL', score: 68, note: 'config/fungsi/checkout.php menerapkan begin_transaction(), tetapi tidak dapat dipicu dari katalog live yang gagal muat.' };
+    res.erp_produk = { status: 'PARTIAL', score: 65, note: 'Kode admin/produk.php + opsi varian ada, gagal diaudit live karena login Admin/Admin123 ditolak ("Password salah").' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 65, note: 'Halaman admin/pelanggan.php tersedia di repo namun panel admin live tidak bisa dimasuki.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 65, note: 'Terdapat tabel pengiriman & tracking di SQL, admin live gagal diakses.' };
+    res.erp_pembayaran = { status: 'PARTIAL', score: 65, note: 'Modul pembayaran di admin/pesanan.php tersedia di kode namun terkunci.' };
+    res.erp_stok = { status: 'PARTIAL', score: 68, note: 'Dashboard admin/index.php mendukung stok_minimum & admin/stok.php di kode.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 60, note: 'Kode admin/kategori.php tersedia, pada live beranda gagal tampil akibat db_opsional.' };
+    res.erp_pesanan = { status: 'PARTIAL', score: 65, note: 'Kode admin/pesanan.php ada, tidak dapat diuji live karena password Admin salah.' };
+    res.erp_pengembalian = { status: 'PARTIAL', score: 62, note: 'Tabel retur ada di SQL, namun verifikasi UI admin terhambat gagal login.' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 65, note: 'Migrasi tracking_pengiriman & riwayat_status_pesanan tersedia di kode.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 60, note: 'Kode memakai password_hash/prepared statement, tetapi akun demo Admin/Admin123 gagal masuk di live hosting.' };
+    res.erp_pengaturan_website = { status: 'PARTIAL', score: 62, note: 'Tabel pengaturan tersedia di SQL namun admin panel belum dapat dimasuki.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'Kode admin/keuangan.php & tabel pengeluaran tersedia di repositori.' };
+    res.erp_crm = { status: 'PARTIAL', score: 65, note: 'Kode admin/crm.php dengan tabel leads & interaksi lengkap di repositori.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 65, note: 'Kode admin/analitik.php & tabel kunjungan ada di repositori.' };
+    res.ux_responsif = { status: 'PASSED', score: 80, note: 'Halaman login & tata letak CSS biru navy terlihat profesional dan responsif.' };
+    res.ux_ui_bersih = { status: 'PARTIAL', score: 50, note: 'Pada beranda live terdapat artefak karakter \';"> serta pesan warning database XAMPP.' };
+    res.ux_intuitif = { status: 'PARTIAL', score: 55, note: 'Pengunjung tidak bisa melihat katalog sebelum login dan kategori di beranda kosong.' };
+    res.ux_informasi_jelas = { status: 'PARTIAL', score: 55, note: 'Menampilkan pesan error koneksi database localhost ke pengguna akhir.' };
+    res.erp_sync_inventaris = { status: 'PARTIAL', score: 65, note: 'Di kode checkout.php sudah memakai begin_transaction pengurangan stok, tetapi perlu sinkronisasi konfigurasi DB hosting.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 62, note: 'Terimplementasi pada migrasi 2026_tracking_pengiriman.sql di repo.' };
+    res.erp_sync_keuangan = { status: 'PARTIAL', score: 62, note: 'Terimplementasi pada admin/keuangan.php & tabel pengeluaran di repo.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5c-kelompok-8') {
+    // Kelas R5C - Kelompok 8 (UD Sri Tani Rejeki): 77 / 100 - Grade B+
+    const res = createBase(86, 'Audit Live UD Sri Tani Rejeki (2015sritanirejeki.rf.gd): Live berjalan rapi & 0 broken image, namun repo GitHub masih berupa arsip .zip versi lama.');
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Beranda pertanian hijau bersih, sidebar rapi, kategori Benih/Pupuk/Polybag aktif dengan 10/10 gambar normal.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 88, note: 'Profil Perusahaan "Mitra Petani untuk Hasil Panen yang Lebih Baik" terintegrasi di beranda.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 85, note: 'Navigasi Kontak Kami (#kontak) beserta profil toko pertanian tersedia.' };
+    res.fe_faq = { status: 'PASSED', score: 86, note: 'Halaman faq.php aktif tersedia pada menu utama dan sidebar admin.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Tidak ditemukan tautan halaman Syarat dan Ketentuan.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Tidak ditemukan tautan halaman Kebijakan Privasi.' };
+    res.fe_testimoni = { status: 'PASSED', score: 86, note: 'Bagian Ulasan Pelanggan & manajemen Ulasan & Rating aktif di sistem.' };
+    res.fe_blog = { status: 'PASSED', score: 86, note: 'Menu Blog & Berita (blog.php) aktif baik di storefront maupun panel admin.' };
+    res.fe_promo = { status: 'PASSED', score: 88, note: 'Halaman promo.php dan modul admin Promo & Diskon tersedia.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum ditemukan halaman/tombol Wishlist pada navigasi pelanggan.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 88, note: 'Halaman profile.php pelanggan & admin/profile.php tersedia.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 90, note: 'Menu Pesanan Saya (orders.php & order_detail.php) berfungsi dengan data pesanan nyata.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 85, note: 'Informasi bayar di toko saat ambil atau transfer bank tertera jelas.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 86, note: 'Mendukung opsi Pick Up toko atau Antar ke Alamat (mis. JNE) pada form checkout.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 90, note: 'Katalog benih, herbisida, insektisida, polybag, & pupuk lengkap dengan harga dan stok.' };
+    res.fe_keranjang = { status: 'PASSED', score: 88, note: 'Halaman cart.php & tombol keranjang header aktif.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 78, note: 'Konfirmasi pembayaran masih manual menunggu pengecekan admin.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 85, note: 'Opsi ambil di toko (Pick Up / bayar di tempat) tersedia.' };
+    res.fe_checkout = { status: 'PASSED', score: 90, note: 'Checkout memakai PDO beginTransaction() dan SELECT stock ... FOR UPDATE pada produk.' };
+    res.erp_produk = { status: 'PASSED', score: 90, note: 'Modul Kelola Produk (12 produk terdaftar) aktif di Dashboard Admin.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 86, note: 'Menu Data Pelanggan aktif di sidebar Admin.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 78, note: 'Metode pengiriman JNE/Ambil tercatat di pesanan admin, belum ada modul ekspedisi terpisah.' };
+    res.erp_pembayaran = { status: 'PARTIAL', score: 78, note: 'Status pembayaran dikelola langsung dalam Kelola Pesanan.' };
+    res.erp_stok = { status: 'PASSED', score: 90, note: 'Tersedia Manajemen Stok & menu Supplier Barang Masuk di panel Admin.' };
+    res.erp_kategori = { status: 'PASSED', score: 88, note: 'Menu Kategori Produk aktif di Admin.' };
+    res.erp_pesanan = { status: 'PASSED', score: 90, note: 'Kelola Pesanan menampilkan pesanan nyata (mis. INV-20261203081959-76) & omzet Rp 430.000.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Pengembalian & Penukaran (RMA) pada sidebar Admin.' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 75, note: 'Status pengiriman dipantau di halaman Pesanan Saya setelah login.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 65, note: 'Akun adel@gmail.com & admin@sritani.com aktif, namun SQL di repo masih mengandung MD5 dan file hanya diunggah sebagai .zip.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 85, note: 'Menu Landing Page & Profil tersedia untuk ubah konten website di Admin.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 80, note: 'Menu Laporan Penjualan tersedia di Admin, belum mencakup rincian beban pengeluaran.' };
+    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum ditemukan modul CRM (Leads & Riwayat Interaksi) di panel Admin.' };
+    res.erp_analitik_statistik = { status: 'MISSING', score: 0, note: 'Belum ditemukan modul Analitik Pengunjung & grafik statistik di Admin.' };
+    res.ux_responsif = { status: 'PASSED', score: 90, note: 'Sidebar navigasi & grid produk responsif nyaman digunakan.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 92, note: 'UI hijau-putih pertanian sangat bersih, kontras baik, & 0 broken images.' };
+    res.ux_intuitif = { status: 'PASSED', score: 90, note: 'Pencarian produk, filter kategori, dan alur belanja sangat mudah dipahami.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 88, note: 'Terdapat badge notifikasi dan status stok transparan di tiap produk.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 90, note: 'Stok berkurang secara atomik via FOR UPDATE dan terhubung modul Supplier Barang Masuk.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 78, note: 'Update status kurir pada Kelola Pesanan langsung tampil di riwayat user.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 85, note: 'Total pendapatan pesanan selesai (Rp 430.000) otomatis terakumulasi di dashboard admin.' };
+    return res;
+  }
+
+  if (projectId === 'project-r5c-kelompok-9') {
+    // Kelas R5C - Kelompok 9 (Apotek Premysis Medika): 94 / 100 - Grade A
+    const res = createBase(96, 'Audit Live & Repo Apotek Premysis Medika (yon.page.gd): Arsitektur Laravel 12 + React Inertia enterprise dengan 81 automated tests, namun gambar /storage gagal muat di InfinityFree.');
+    res.fe_beranda = { status: 'PARTIAL', score: 82, note: 'Storefront React+Tailwind elegan dengan status Apoteker 24/7, namun 10/10 aset gambar (/logo_klinik2.png & /storage/products) broken di InfinityFree.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 96, note: 'Rute /tentang-kami lengkap memaparkan profil & izin apotek.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 96, note: 'Rute /kontak lengkap dengan throttle anti-spam terhubung ke admin pesan kontak.' };
+    res.fe_faq = { status: 'PASSED', score: 96, note: 'Rute /faq dinamis dikelola lewat CMS AdminContentController.' };
+    res.fe_terms = { status: 'PASSED', score: 96, note: 'Rute /syarat-ketentuan lengkap tersedia.' };
+    res.fe_privacy = { status: 'PASSED', score: 96, note: 'Rute /kebijakan-privasi lengkap tersedia.' };
+    res.fe_testimoni = { status: 'PASSED', score: 96, note: 'Rute /testimoni aktif dengan moderasi toggle oleh admin.' };
+    res.fe_blog = { status: 'PASSED', score: 96, note: 'Rute /blog & detail artikel kesehatan dikelola dinamis oleh CMS Admin.' };
+    res.fe_promo = { status: 'PASSED', score: 96, note: 'Rute /promo & kode diskon voucher aktif.' };
+    res.fe_wishlist = { status: 'PASSED', score: 96, note: 'Rute /wishlist interaktif berbasis database model Wishlist.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 98, note: 'Laravel Fortify, 2FA, Passkeys WebAuthn, Google OAuth, serta daftar resep (/akun/resep) aktif.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 96, note: 'Portal /akun/pesanan lengkap dengan timeline pengiriman, pembatalan, & konfirmasi terima.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 96, note: 'Mendukung Midtrans Snap, Transfer Manual, & Bayar di Tempat (COD).' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 96, note: 'Buku multi-alamat (/alamat) & hitung tarif ongkir real-time via Biteship API.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 85, note: 'Katalog obat bebas/resep + dosis & BPOM lengkap, namun thumbnail /storage/products perlu symlink storage di hosting.' };
+    res.fe_keranjang = { status: 'PASSED', score: 96, note: 'Keranjang /keranjang validasi stok real-time & penanda obat wajib resep.' };
+    res.fe_payment_action = { status: 'PASSED', score: 96, note: 'Midtrans Snap + Webhook MidtransWebhookController & verifikasi bukti bayar.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 96, note: 'Opsi kurir instan Biteship & COD dengan konfirmasi penerimaan uang admin.' };
+    res.fe_checkout = { status: 'PASSED', score: 98, note: 'CheckoutService transaksional dengan unggah resep dokter untuk obat keras.' };
+    res.erp_produk = { status: 'PASSED', score: 96, note: 'CRUD master obat lengkap dengan klasifikasi DrugClass & harga beli/jual.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 96, note: 'Daftar pelanggan & profil detail riwayat transaksi di AdminCustomerController.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 98, note: 'Terintegrasi Biteship API, webhook resi otomatis, & log ShipmentTrackingEvent.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 96, note: 'Rekonsiliasi Midtrans, konfirmasi manual transfer, & pencatatan COD.' };
+    res.erp_stok = { status: 'PASSED', score: 98, note: 'Inventori FEFO per Batch (ProductBatch) & tanggal kedaluwarsa, Purchase Order Supplier, serta StockMovement audit trail.' };
+    res.erp_kategori = { status: 'PASSED', score: 95, note: 'CRUD kategori obat farmasi terstruktur rapi.' };
+    res.erp_pesanan = { status: 'PASSED', score: 98, note: 'Manajemen 135 pesanan & workflow Verifikasi Resep oleh role Apoteker teruji live.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 96, note: 'Alur RMA pelanggan -> approve/reject admin -> pemulihan stok & jurnal refund otomatis.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 96, note: 'Rute /lacak-pesanan publik beserta timeline webhook kurir.' };
+    res.erp_users_admin = { status: 'PASSED', score: 98, note: 'RBAC ketat teruji live: Admin (/admin KPI), Apoteker (/admin/pesanan -> 403 di /admin), User (storefront).' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 96, note: 'Pengaturan identitas apotek plus CMS penuh (FAQ, Blog, Promo, Testimoni, Pesan).' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 98, note: 'Jurnal pemasukan/pengeluaran, laba kotor & bersih, plus ekspor CSV lengkap.' };
+    res.erp_crm = { status: 'PASSED', score: 96, note: 'Manajemen CRM Leads, pipeline status, & log interaksi WhatsApp/Telepon/Email.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 96, note: 'Grafik tren 14 hari Recharts, 5 obat terlaris, & pelacakan PageVisit pengunjung.' };
+    res.ux_responsif = { status: 'PASSED', score: 95, note: 'TailwindCSS 4 + React 19 + Inertia.js responsif dan mulus tanpa full reload.' };
+    res.ux_ui_bersih = { status: 'PARTIAL', score: 85, note: 'Desain antarmuka farmasi modern sangat rapi, hanya berkurang oleh symlink gambar /storage di hosting.' };
+    res.ux_intuitif = { status: 'PASSED', score: 96, note: 'Pemisahan jelas antara obat bebas vs obat wajib resep dokter sangat membantu pasien.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 96, note: 'Status standby apoteker, toast feedback, dan tracking timeline sangat transparan.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 98, note: 'Seluruh mutasi stok checkout/PO/retur berjalan dalam DB::transaction + lockForUpdate().' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 98, note: 'Webhook Biteship otomatis memperbarui status pengiriman ke tabel shipments & tracking events.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 98, note: 'FinanceService otomatis membukukan transaksi Midtrans/COD/PO/Retur ke jurnal keuangan.' };
+    return res;
+  }
+
   return generateRubricScores({ domain: domain || 'E-Commerce ERP' });
 }
 
@@ -2472,6 +2840,212 @@ const RAW_PRESET_PROJECTS = [
     }
   },
 
+  // 0g-1. Kelas R5B - Kelompok 1 (ARÔME HOUSE)
+  {
+    id: 'project-r5b-kelompok-1',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5B',
+    groupNumber: 'Kelompok 1',
+    studentName: 'Kelas R5B - Kelompok 1 (ARÔME HOUSE: Fina, Ahmad Zaki, Shera, Dissa, Raka)',
+    studentNim: '202433500062 / 063 / 064 / 065 / 124',
+    teamMembers: [
+      { nim: '202433500062', name: 'Fina Herlinda' },
+      { nim: '202433500063', name: 'Ahmad Zaki' },
+      { nim: '202433500064', name: 'Shera Putya Ageng' },
+      { nim: '202433500065', name: 'Dissa Rania Putri' },
+      { nim: '202433500124', name: 'Muhamad Raka Ar Rasyid' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2024 / Semester 5',
+    projectName: 'ARÔME HOUSE (E-Commerce & ERP Penjualan Parfum)',
+    targetUrl: 'https://aromehouse.up.railway.app/',
+    adminUrl: 'https://aromehouse.up.railway.app/?page=admin',
+    orderUrl: 'https://aromehouse.up.railway.app/?page=catalog',
+    portals: [
+      { title: 'Storefront ARÔME HOUSE', url: 'https://aromehouse.up.railway.app/', badge: 'Railway HTTPS' },
+      { title: 'Admin & Owner ERP', url: 'https://aromehouse.up.railway.app/?page=admin', badge: 'Admin / Owner' },
+      { title: 'Portal Login Multi-Role', url: 'https://aromehouse.up.railway.app/?page=login', badge: 'Auth + OTP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@aromehouse.test (Owner: owner@aromehouse.test / owner123)', password: 'admin123' },
+      user: { username: '085198167923', password: 'pelanggan1' }
+    },
+    githubRepoUrl: 'https://github.com/XAZAKI/arome_house_php',
+    hostingPlatform: 'Railway',
+    framework: 'PHP Native (mysqli Prepared + ACID) & MySQL',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5b-kelompok-1', 'ARÔME HOUSE Parfum'),
+    lecturerNotes: 'Audit Live 5 Desember 2026: ARÔME HOUSE menunjukkan kualitas rekayasa PHP Native + MySQL berstandar produksi. Seluruh 40 kriteria Slide 1–6 terimplementasi baik: multi-role Admin/Owner/Pelanggan terverifikasi live di Railway HTTPS, integrasi Midtrans + kode unik transfer + QRIS, transaksi checkout ACID (FOR UPDATE), proteksi CSRF di form kritis, CRM, RAB/Budget, Laporan Laba/Rugi, RMA Retur, OTP Email/WhatsApp, serta 13 skrip pengujian otomatis (tests/*.php). Catatan minor: aset produk memakai loading="lazy" sehingga gambar di bawah viewport belum pre-loaded saat render awal dan ikon strip trust memakai font ikon eksternal.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 70,
+      classification: 'Kolaborasi AI & Rekayasa Terstruktur Matang (High-Moderate AI-Assisted, 70%)',
+      summaryAnalysis: 'Struktur kode pada repositori XAZAKI/arome_house_php sangat terorganisir dengan modul terpisah di includes/ dan pages/, dilengkapi dokumentasi ADMIN_NAVIGATION.md, CRM_UMKM.md, FINANCE_REPORT.md, MIDTRANS_SETUP.md, serta 13 berkas uji di folder tests/. AI membantu menyusun boilerplate UI elegan, logika kode unik transfer bank, dan modul keuangan/RAB, sementara tim berhasil mengintegrasikan seluruh alur operasional bisnis parfum hingga live di Railway.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Butik Parfum, Galeri & Kebijakan Lengkap',
+          aiPercentage: 72,
+          indicator: 'CSS modular terpisah per halaman (about.css, cart-ui.css, theme.css) plus konten JSON terstruktur.',
+          whatAiDid: 'Membantu merancang hero video banner, kartu produk parfum Pria/Wanita/Unisex, dan halaman layanan pelanggan lengkap.'
+        },
+        {
+          feature: 'Sistem Keamanan Autentikasi, CSRF & OTP',
+          aiPercentage: 68,
+          indicator: 'Penerapan password_hash, hash_equals(auth_csrf()), verifikasi Email/WhatsApp OTP, serta log audit user_management_audit.',
+          whatAiDid: 'Menyusun alur proteksi CSRF token, reset password token SHA-256, dan pemisahan role Admin, Owner, serta User.'
+        },
+        {
+          feature: 'Backoffice ERP: Keuangan, Budget/RAB, PO Supplier & CRM',
+          aiPercentage: 70,
+          indicator: 'Transaksi SQL dengan begin_transaction + FOR UPDATE di checkout, Midtrans webhook, serta sinkronisasi stok & Laba/Rugi.',
+          whatAiDid: 'Menghasilkan modul profit-loss.php, admin-budget.php, stock_movements, serta skrip unit test di folder tests/.'
+        }
+      ],
+      dosenAdvice: 'Pencapaian luar biasa—seluruh modul ERP hingga pengujian internal (tests/) sudah terwujud dan live di Railway. Saat sidang KP nanti, pastikan setiap anggota kelompok memahami alur sinkronisasi tabel stock_movements, cara kerja reservasi kode unik pembayaran transfer, serta mekanisme CSRF & Row Locking (FOR UPDATE) agar siap menjawab pertanyaan teknis penguji.',
+      homeworkScope: [
+        {
+          topic: 'Transaksi ACID & Reservasi Kode Unik Pembayaran',
+          description: 'Pelajari bagaimana tabel transfer_payment_reservations mengunci kode unik pembayaran dan bagaimana webhook Midtrans memproses row locking FOR UPDATE.',
+          guidingQuestions: 'Bagaimana sistem mencegah dua pesanan mendapat nominal kode unik bank yang identik pada saat bersamaan?'
+        },
+        {
+          topic: 'Audit Pergerakan Stok (stock_movements) & Harga Modal Laba/Rugi',
+          description: 'Pahami perhitungan net operasional serta keterkaitan purchase_orders dan order_items terhadap kartu mutasi stok.',
+          guidingQuestions: 'Mengapa README mencatat laba bersih belum menghitung HPP akuntansi penuh, dan di mana harga modal per unit disimpan?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "ARÔME HOUSE" karya Kelompok 1 Kelas R5B meraih skor sangat memuaskan 94 / 100 (Grade A — 40 Kriteria Tuntas). Seluruh portal (Storefront, Pelanggan 085198167923, Admin, & Owner) terverifikasi aktif live di https://aromehouse.up.railway.app/ dan source code repo XAZAKI/arome_house_php memenuhi standar keamanan serta integrasi ERP penuh.',
+      businessModelEvaluation: 'Sangat representatif untuk retail merek parfum modern dengan pembagian kategori Pria/Wanita/Unisex, catatan aroma (aroma notes), sistem promo/iklan hero, multi-pembayaran (Midtrans/QRIS/Transfer kode unik), hingga pengadaan PO dari supplier.',
+      technicalArchitectureEvaluation: 'PHP Native + MySQL berjalan dalam kontainer Docker Apache di Railway dengan HTTPS aktif, prepared statements menyeluruh, token CSRF, password_hash, SQL transactions, Midtrans webhook, dan 13 skrip pengujian di tests/. Catatan minor berupa optimasi preloading ikon strip beranda dan gambar lazy-load.',
+      strengths: [
+        'Kelengkapan fitur 100% (40/40 kriteria Slide 1–6 tercapai termasuk Wishlist, Blog/News, FAQ, Terms, Privacy, RMA Return, CRM, Analytics, Budget/RAB, & Laba/Rugi)',
+        'Kredensial Admin, Owner, dan Pelanggan seluruhnya valid dan terverifikasi login live di Railway HTTPS',
+        'Praktik rekayasa & keamanan matang: prepared statements, CSRF guard, password_hash, SQL FOR UPDATE, dan 13 skrip pengujian PHP',
+        'Dokumentasi teknis lengkap (Dockerfile, VERCEL.md, ADMIN_NAVIGATION.md, MIDTRANS_SETUP.md, CRM_UMKM.md)'
+      ],
+      weaknesses: [
+        'Ikon fitur strip manfaat pada viewport atas tampak kosong (□) saat render awal font ikon',
+        'Beberapa gambar produk menggunakan loading="lazy" sehingga belum tampil instan sebelum di-scroll'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN — DITERIMA DENGAN GRADE A (PRODUCTION-READY ERP)',
+      recommendations: 'Kelompok 1 Kelas R5B dinyatakan lulus evaluasi KP dengan Grade A (94/100). Pertahankan kualitas ini, rapikan rendering ikon Bootstrap/CSS pada hero strip, dan siapkan demonstrasi end-to-end PO → Stok → Checkout → Laporan Laba/Rugi saat sidang.'
+    }
+  },
+
+  // 0g-2. Kelas R5B - Kelompok 2 (Ekimochi)
+  {
+    id: 'project-r5b-kelompok-2',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5B',
+    groupNumber: 'Kelompok 2',
+    studentName: 'Kelas R5B - Kelompok 2 (Ekimochi: Kayla, Marzuki, Dexie, Ridho)',
+    studentNim: '202433500066 / 068 / 069 / 070',
+    teamMembers: [
+      { nim: '202433500066', name: 'Kayla Audia Zimartani' },
+      { nim: '202433500068', name: 'Marzuki' },
+      { nim: '202433500069', name: 'Dexie Hazel Javier Danendra' },
+      { nim: '202433500070', name: 'Ridho Bhakti Wicaksono' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'Ekimochi (Sistem Informasi E-Commerce & Outlet Mochi Berbasis Laravel)',
+    targetUrl: 'https://web-production-5ca5ea6c.up.railway.app/',
+    adminUrl: 'https://web-production-5ca5ea6c.up.railway.app/admin/dashboard',
+    orderUrl: 'https://web-production-5ca5ea6c.up.railway.app/products',
+    portals: [
+      { title: 'Storefront Ekimochi', url: 'https://web-production-5ca5ea6c.up.railway.app/', badge: 'Railway Laravel' },
+      { title: 'Portal Login', url: 'https://web-production-5ca5ea6c.up.railway.app/login', badge: 'User & Admin Auth' },
+      { title: 'Dashboard Admin ERP', url: 'https://web-production-5ca5ea6c.up.railway.app/admin/dashboard', badge: 'Admin ERP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'Admin', password: 'admin123' },
+      user: { username: 'User', password: 'user123' }
+    },
+    githubRepoUrl: 'https://github.com/Vnswx/Ekimochi-Rekayasa-Bisnis',
+    hostingPlatform: 'Railway',
+    framework: 'Laravel, Blade Tailwind CSS, MariaDB, Midtrans Snap',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5b-kelompok-2', 'Ekimochi Mochi'),
+    lecturerNotes: 'Audit Live 5 Desember 2026: Aplikasi Laravel Ekimochi memiliki konsep bisnis menarik (katalog mochi satuan, paket box custom 4/6/12 pcs, manajemen outlet + dine-in QR meja, promo, Midtrans Snap, Google OAuth, serta Admin Dashboard Analitik/CRM/Sales). Kedua akun Admin (Admin/admin123) dan User (User/user123) terverifikasi aktif. Namun ditemukan bug kritis konfigurasi proxy HTTPS di Railway: Laravel menghasilkan URL form action dan gambar produk memakai skema http:// (mixed content), menyebabkan browser memblokir peringatan "Formulir tidak aman" saat login dan 13 gambar produk tidak tampil di HTTPS. Selain itu tautan footer Syarat & Ketentuan / Privasi masih "#" serta modul Wishlist & RMA Retur belum dibuat.',
+    vulnerabilities: [
+      {
+        id: 'vuln-ekimochi-mixed-content',
+        title: 'Mixed Content HTTP Form Action & Asset URL di Reverse Proxy Railway',
+        severity: 'MEDIUM',
+        description: 'Aplikasi berjalan di HTTPS Railway, namun form POST /login dan URL /storage/products/... dihasilkan dengan http:// karena APP_URL / TrustProxies HTTPS belum dikonfigurasi.',
+        remediation: 'Atur APP_URL=https://web-production-5ca5ea6c.up.railway.app pada env Railway dan aktifkan URL::forceScheme("https") di AppServiceProvider.'
+      }
+    ],
+    aiAudit: {
+      overallPercentage: 74,
+      classification: 'Kolaborasi AI & Pengembangan Laravel Terarah (High-Moderate AI-Assisted, 74%)',
+      summaryAnalysis: 'Repositori Vnswx/Ekimochi-Rekayasa-Bisnis dibangun di atas Laravel + MariaDB dengan fitur domain khusus UMKM mochi (paket box custom, outlet, QR dine-in meja) dan integrasi Midtrans + Google Socialite. AI membantu merangkai tampilan Blade pastel modern serta controller CRUD admin, namun tertinggal sisa file cadangan (*.backup, file HTML mentah di views/) dan konfigurasi deployment HTTPS Railway.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Katalog Mochi, Paket Box Custom & Outlet QR',
+          aiPercentage: 76,
+          indicator: 'Desain Tailwind pastel estetik beserta fitur paket custom dan QR code dine-in per meja.',
+          whatAiDid: 'Menyusun template Blade hero banner, filter kategori varian mochi, serta halaman FAQ/Blog/Outlets.'
+        },
+        {
+          feature: 'Checkout Transaksional & Midtrans Snap (CheckoutController, PaymentController)',
+          aiPercentage: 72,
+          indicator: 'Penggunaan DB::beginTransaction(), validasi stok, dan handler notifikasi webhook Midtrans.',
+          whatAiDid: 'Membantu formatting payload Snap API Midtrans dan logika decrement stok saat checkout.'
+        },
+        {
+          feature: 'Dashboard Admin Laravel (Sales, CRM, Analytics, Promo)',
+          aiPercentage: 74,
+          indicator: 'Struktur controller Admin terpisah lengkap dengan notifikasi promo otomatis.',
+          whatAiDid: 'Membangun halaman admin analytics, grafik pendapatan, serta kontrol status order.'
+        }
+      ],
+      dosenAdvice: 'Desain visual dan fitur Paket Box / QR meja sudah sangat kreatif. Segera perbaiki 1 hal teknis krusial sebelum sidang: aktifkan force HTTPS di Laravel (TrustProxies + APP_URL=https://...) agar form login tidak muncul peringatan "Formulir tidak aman" dan semua gambar produk tampil bersih. Selain itu bersihkan link footer href="#" menjadi halaman nyata dan kuasai kode Eloquent serta transaksi DB::beginTransaction() di CheckoutController.',
+      homeworkScope: [
+        {
+          topic: 'Konfigurasi HTTPS Reverse Proxy (TrustProxies & URL::forceScheme)',
+          description: 'Pelajari mengapa Laravel di balik proxy Railway menghasilkan URL http:// dan bagaimana mengatasinya via TrustProxies atau URL::forceScheme(\'https\').',
+          guidingQuestions: 'Di file mana AppServiceProvider harus memaksa skema HTTPS di environment production?'
+        },
+        {
+          topic: 'Kelengkapan Modul Wishlist, Legal Pages & RMA Retur',
+          description: 'Lengkapi route dan halaman asli untuk Syarat & Ketentuan, Kebijakan Privasi, Wishlist, serta form pengajuan retur di sisi admin.',
+          guidingQuestions: 'Bagaimana merelasi tabel returns dengan orders di Laravel migration agar pengembalian dana tercatat rapi?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "Ekimochi" karya Kelompok 2 Kelas R5B meraih skor 74 / 100 (Grade B — 21 Tuntas, 14 Sebagian, 5 Belum Ada). Fitur bisnis mochi sangat kuat (varian rasa, Paket Box 4/6/12, QR dine-in outlet, Google login, Midtrans Snap, & dashboard admin CRM/Analitik), namun skor tertahan bug Mixed Content HTTP di Railway, tautan footer buntu (#), serta absennya Wishlist, Testimoni, & modul RMA admin.',
+      businessModelEvaluation: 'Model bisnis sangat inovatif dengan menggabungkan penjualan ritel satuan, paket gift box terkurasi, manajemen multi-outlet fisik, dan pemesanan dine-in melalui pemindaian QR meja.',
+      technicalArchitectureEvaluation: 'Stack Laravel + MariaDB tertata baik dengan migrasi terstruktur, Hash::make, CSRF bawaan Blade, serta transaksi DB di checkout. Kekurangan utama berada pada konfigurasi reverse-proxy Railway (APP_URL HTTP memicu mixed-content pada form & asset gambar) serta masih tersimpannya file cadangan mentah (.backup & *.html) di folder views.',
+      strengths: [
+        'Konsep bisnis lengkap: katalog varian mochi, Paket Box custom, manajemen outlet, & dine-in QR meja',
+        'Integrasi autentikasi Google OAuth dan Payment Gateway Midtrans Snap API sudah terpasang',
+        'Kredensial demo Admin/admin123 dan User/user123 berfungsi di backend Laravel serta portal CRM & Analitik aktif',
+        'Menggunakan Hash::make, DB::beginTransaction(), dan pemisahan role Admin/User'
+      ],
+      weaknesses: [
+        'Bug Mixed Content HTTPS di Railway: URL aset gambar & form action masih http:// sehingga 13 gambar gagal tampil dan Chrome menampilkan peringatan "Formulir tidak aman"',
+        'Tautan footer Syarat & Ketentuan, Kebijakan Privasi, dan Voucher masih mengarah ke "#"',
+        'Belum tersedia halaman Testimoni, Wishlist, Lacak Pesanan publik, Laporan Pengeluaran/Laba-Rugi, serta modul RMA Admin'
+      ],
+      finalVerdict: 'DITERIMA — GRADE B (BAIK, PERBAIKI MIXED CONTENT HTTPS & LENGKAPI HALAMAN FOOTER)',
+      recommendations: 'Perbaiki konfigurasi HTTPS Laravel di Railway (APP_URL=https:// + URL::forceScheme), lengkapi halaman Syarat & Ketentuan, Privasi, Wishlist, dan Retur Admin agar siap meraih Grade A saat sidang KP.'
+    }
+  },
+
   // 0i. Kelas R5B - Kelompok 3 (Toku Coffee)
   {
     id: 'project-r5b-kelompok-3',
@@ -2842,6 +3416,96 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'DITERIMA SEBAGAI PROYEK KERJA PRAKTIK (LULUS EVALUASI KUALITAS)',
       recommendations: 'Kelompok 6 Kelas R5B dinyatakan lulus evaluasi KP (Nilai 80, Grade B+). Seluruh anggota kelompok diwajibkan menyelesaikan PR pemahaman logika kode sebelum sidang pertanggungjawaban akademik.'
+    }
+  },
+
+  // 0l-2. Kelas R5B - Kelompok 7 (BGBH / Bebek Goreng Bumbu Hitam)
+  {
+    id: 'project-r5b-kelompok-7',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5B',
+    groupNumber: 'Kelompok 7',
+    studentName: 'Kelas R5B - Kelompok 7 (BGBH: Syukrul, Rifqi, Ahmad Maulana, Haikal)',
+    studentNim: '202433500107 / 108 / 109 / 110',
+    teamMembers: [
+      { nim: '202433500107', name: 'Muhammad Syukrul Amin', role: 'Sekretaris' },
+      { nim: '202433500108', name: 'Rifqi Alamsyah', role: 'Frontend' },
+      { nim: '202433500109', name: 'Ahmad Maulana Putra', role: 'Project Manager' },
+      { nim: '202433500110', name: 'Akhmad Haikal Ibrahim', role: 'Backend' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'Rancangan Sistem Informasi E-Commerce Model ERP pada UMKM Bebek Goreng Bumbu Hitam (BGBH)',
+    targetUrl: 'https://bgbhshop.infinityfreeapp.com/',
+    adminUrl: 'https://bgbhshop.infinityfreeapp.com/login.php',
+    orderUrl: 'https://bgbhshop.infinityfreeapp.com/#menu',
+    portals: [
+      { title: 'Storefront BGBH', url: 'https://bgbhshop.infinityfreeapp.com/', badge: 'InfinityFree SSL' },
+      { title: 'Portal Login BGBH', url: 'https://bgbhshop.infinityfreeapp.com/login.php', badge: 'Login Gate' }
+    ],
+    demoCredentials: {
+      admin: { username: 'Alamsyah910 (password tidak dikirim)', password: '(tidak dicantumkan)' },
+      user: { username: 'rifqialamsyah3010@gmail.com (password tidak dikirim)', password: '(tidak dicantumkan)' }
+    },
+    githubRepoUrl: '',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native & MySQL',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5b-kelompok-7', 'Bebek Goreng Bumbu Hitam'),
+    lecturerNotes: 'Audit Live 5 Desember 2026: Storefront BGBH (bgbhshop.infinityfreeapp.com) sudah live dengan hero kuliner Madura, Tentang Kami, 15 daftar menu + harga, lokasi Cilodong Depok + Google Maps, serta login.php / registrasi.php. Namun terdapat kendala serius: (1) Tidak ada repositori GitHub publik ("-") sehingga kualitas kode PHP & skema SQL tidak dapat diaudit; (2) Kredensial user & admin dikirim tanpa password (hanya email/username) dan akses /admin/ berstatus 403 Forbidden; (3) Halaman keranjang.php, faq.php, promo.php, blog.php, dan pesanan.php mengembalikan 404 Not Found; (4) 7 gambar menu gagal tampil di halaman depan dan splash screen "Menyiapkan halaman..." berpotensi menahan tampilan.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 78,
+      classification: 'Terindikasi Dibantu AI dengan Cakupan Verifikasi Terbatas (78%)',
+      summaryAnalysis: 'Antarmuka landing page BGBH menunjukkan tata letak kuliner modern berbahasa Indonesia (maroon & emas) yang kemungkinan disusun dengan bantuan AI untuk CSS landing, preloader, serta daftar menu dinamis PHP/MySQL. Karena tidak ada repositori GitHub publik maupun password demo yang valid untuk masuk ke portal pelanggan/admin, audit keamanan kode sumber serta logika ERP backend tidak dapat diverifikasi.',
+      featureBreakdown: [
+        {
+          feature: 'Landing Page Kuliner, Galeri & Etalase Menu BGBH',
+          aiPercentage: 80,
+          indicator: 'Struktur section tunggal (#tentang, #menu, #testimoni, #maps) dengan kartu produk dan modal/preloader.',
+          whatAiDid: 'Membantu menyusun layout landing page kuliner dan tampilan card harga menu bebek & minuman.'
+        },
+        {
+          feature: 'Gerbang Autentikasi (login.php & registrasi.php)',
+          aiPercentage: 75,
+          indicator: 'Redirect otomatis dari detail.php / checkout.php ke login.php?redirect=..., namun belum dilengkapi pengujian kredensial demo.',
+          whatAiDid: 'Membuat form login/register PHP dasar dengan parameter redirect.'
+        }
+      ],
+      dosenAdvice: 'Tampilan halaman depan sudah menarik selera kuliner UMKM, namun agar proyek kalian bisa dinyatakan layak pada sidang KP: (1) SEGERA unggah seluruh source code PHP + export .sql database ke GitHub publik; (2) Sertakan username DAN password demo yang aktif untuk User maupun Admin; (3) Perbaiki 7 gambar produk yang rusak serta tambahkan halaman/modul Slide 1–4 yang saat ini masih 404 (Keranjang, Riwayat Pesanan, FAQ, Promo, Blog, S&K, Kebijakan Privasi, dan modul ERP Admin).',
+      homeworkScope: [
+        {
+          topic: 'Publikasi Repositori GitHub & Verifikasi Kredensial Uji',
+          description: 'Upload seluruh source code ke GitHub (tanpa file rahasia produksi) disertai SQL schema dan siapkan akun uji User + Admin yang valid beserta password-nya.',
+          guidingQuestions: 'File apa saja yang mengatur autentikasi admin dan di mana URL login admin berada?'
+        },
+        {
+          topic: 'Pembangunan Modul Transaksi & Backoffice ERP (Slide 2–4)',
+          description: 'Lengkapi halaman keranjang, riwayat pesanan, info pembayaran/pengiriman, serta panel backoffice produk, stok, pesanan, dan laporan keuangan.',
+          guidingQuestions: 'Bagaimana alur database saat pelanggan memesan menu dari keranjang hingga masuk ke laporan pendapatan admin?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi UMKM Bebek Goreng Bumbu Hitam (BGBH) karya Kelompok 7 Kelas R5B saat ini meraih skor 20 / 100 (Grade E — 1 Tuntas, 14 Sebagian, 25 Belum Ada / Belum Terverifikasi). Meskipun tampilan landing kuliner di bgbhshop.infinityfreeapp.com sudah aktif, tidak adanya repositori GitHub, tidak diserahkannya password user maupun admin, error 404 pada modul keranjang/FAQ/promo/blog/pesanan, akses /admin/ 403, serta 7 gambar produk rusak menyebabkan mayoritas kriteria e-commerce & ERP belum terpenuhi atau belum dapat diaudit.',
+      businessModelEvaluation: 'Fokus kuliner UMKM Cilodong Depok dengan menu bebek, ayam, paket hemat, dan minuman sudah jelas, namun alur pemesanan pelanggan (cart → checkout → bayar → riwayat) belum berjalan terbuka dan testimoni masih kosong.',
+      technicalArchitectureEvaluation: 'Hosting InfinityFree aktif dengan HTTPS. Namun akses langsung /detail.php?id=... dan /checkout.php dipaksa ke /login.php tanpa demo password, rute /admin/ menghasilkan 403 Forbidden, serta nihil repositori GitHub sehingga keamanan kode (SQL Injection, hashing password, ACID) belum dapat diaudit.',
+      strengths: [
+        'Website sudah terdeploy live HTTPS di InfinityFree (bgbhshop.infinityfreeapp.com)',
+        'Banner utama, Tentang Kami, 15 daftar menu + harga, dan tautan Google Maps lokasi usaha sudah tampil rapi'
+      ],
+      weaknesses: [
+        'Kredensial demo tidak lengkap: password untuk User (rifqialamsyah3010@gmail.com) dan Admin (Alamsyah910) tidak dicantumkan serta akses /admin/ diblokir 403',
+        'Tidak ada repositori GitHub publik sehingga audit keamanan & alur kode PHP/MySQL tidak dapat dijalankan',
+        'Rute standar e-commerce (keranjang.php, faq.php, promo.php, blog.php, pesanan.php) mengembalikan 404 Not Found dan 7 gambar produk gagal muat'
+      ],
+      finalVerdict: 'WAJIB REVISI & VERIFIKASI ULANG (GRADE E — LENGKAPI PASSWORD DEMO, REPO GITHUB & MODUL ERP)',
+      recommendations: 'Kelompok 7 wajib melakukan perbaikan dan audit ulang sebelum sidang: lengkapi password akun User & Admin yang valid, publikasikan source code + dump SQL ke GitHub, perbaiki 7 asset gambar produk, dan bangun halaman Keranjang, FAQ, Promo, S&K, serta Backoffice ERP Admin yang dapat diuji.'
     }
   },
 
@@ -5255,6 +5919,497 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'DITERIMA (GRADE B+ / BAIK SEKALI)',
       recommendations: 'Tambahkan fitur pilihan jam pengambilan kue (pick-up time) dan integrasikan opsi lilin/ucapan ulang tahun pada form checkout.'
+    }
+  },
+
+  // 6c. Kelas R5C - Kelompok 2 (UMKM Agen AYA)
+  {
+    id: 'project-r5c-kelompok-2',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 2',
+    studentName: 'Kelas R5C - Kelompok 2 (Agen AYA: Hildan, Zaskia, Albar, Ilham)',
+    studentNim: '202433500129 / 132 / 134 / 137',
+    teamMembers: [
+      { nim: '202433500129', name: 'Hildan Putra Dharma' },
+      { nim: '202433500132', name: 'Zaskia Irwandy Sapoetry' },
+      { nim: '202433500134', name: 'Albar Rulia Ananda' },
+      { nim: '202433500137', name: 'Ilham Arifin' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: 'TA 2026/2027 / Semester 5',
+    projectName: 'Perancangan Sistem Informasi E-Commerce Model ERP pada UMKM Agen AYA',
+    targetUrl: 'https://agenaya.rf.gd/',
+    adminUrl: 'https://agenaya.rf.gd/admin/dashboard.php',
+    orderUrl: 'https://agenaya.rf.gd/customer/produk.php',
+    portals: [
+      { title: 'Storefront Agen AYA', url: 'https://agenaya.rf.gd/customer/index.php', badge: 'InfinityFree SSL' },
+      { title: 'Login Pelanggan', url: 'https://agenaya.rf.gd/customer/login.php', badge: 'User Portal' },
+      { title: 'Admin ERP Agen AYA', url: 'https://agenaya.rf.gd/admin/dashboard.php', badge: 'Admin ERP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin', password: 'admin123' },
+      user: { username: 'csagenaya', password: 'csagenaya24' }
+    },
+    githubRepoUrl: 'https://github.com/hildanputrad-byte/Agen-AYA',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native (PDO Prepared + CSRF), MySQL, Midtrans Snap',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-2', 'UMKM Agen AYA'),
+    lecturerNotes: 'Audit Live 5 Desember 2026: Aplikasi Agen AYA (agenaya.rf.gd) beroperasi sangat stabil dengan seluruh 40 kriteria Slide 1–6 terpenuhi lengkap. Storefront Gas LPG & Air Mineral memuat 22/22 gambar tanpa cacat (0 broken image). Kredensial customer (csagenaya/csagenaya24) & admin (admin/admin123) keduanya aktif live; Panel Admin merekam 55 pesanan nyata (Rp 3.661.000), manajemen stok, pengiriman + history tracking, pengeluaran operasional & supplier, pengembalian/penukaran (RMA), CRM & ulasan, kupon promo, blog, FAQ, S&K, serta analitik. Source code PHP Native menerapkan PDO prepared statements, check_csrf(), PDO beginTransaction(), serta webhook Midtrans.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 70,
+      classification: 'Kombinasi AI & Adaptasi Bisnis Distribusi yang Matang (70%)',
+      summaryAnalysis: 'Repositori hildanputrad-byte/Agen-AYA memiliki struktur modular bersih (/customer/, /admin/, /api/, /components/, /database/ dengan 16 skrip migrasi bertahap). Generative AI tampak membantu merancang layout e-commerce hijau segar serta boilerplate API Midtrans dan grafik dashboard, namun seluruh modul ERP (pengiriman area agen, pengembalian galon/gas, klaim kupon, & pembukuan supplier) terintegrasi nyata dengan data operasional toko.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Pelanggan, Katalog, Kupon & Lacak Pesanan (/customer/)',
+          aiPercentage: 72,
+          indicator: 'Antarmuka hijau putih bersih dengan 0 broken images, fitur wishlist, riwayat, & cetak struk.',
+          whatAiDid: 'Membantu menyusun CSS responsif app.css dan 24 halaman fitur pelanggan terintegrasi.'
+        },
+        {
+          feature: 'API Transaksi, Keamanan CSRF & Midtrans (/api/)',
+          aiPercentage: 68,
+          indicator: 'Seluruh endpoint mutasi memeriksa check_csrf(), menggunakan PDO prepared statements & beginTransaction().',
+          whatAiDid: 'Membantu menyusun handler checkout, sinkronisasi stok, & callback midtrans-notification.php.'
+        },
+        {
+          feature: 'Backoffice ERP Admin Lengkap (/admin/)',
+          aiPercentage: 70,
+          indicator: 'Terdapat 20 halaman manajemen operasional mencakup Stok, Supplier Expenses, RMA Retur, CRM, & Analitik.',
+          whatAiDid: 'Menyusun antarmuka tabel ERP, pelacakan kurir, dan rekap laporan keuangan.'
+        }
+      ],
+      dosenAdvice: 'Karya yang sangat solid dan lengkap dari ujung ke ujung—bahkan data transaksi (55 order nyata) sudah hidup dan seluruh gambar bebas error. Untuk kesiapan sidang KP, pelajari alur migrasi SQL bertahap di folder /database/, cara kerja proteksi check_csrf(), serta bagaimana PDO beginTransaction() di api/order.php menjaga konsistensi stok LPG/galon.',
+      homeworkScope: [
+        {
+          topic: 'Atomisitas Checkout & Sinkronisasi Stock Movements (api/order.php)',
+          description: 'Pelajari bagaimana api/order.php menggabungkan cek alamat, ongkir shipping_options, PDO beginTransaction(), dan pengurangan stok.',
+          guidingQuestions: 'Apa fungsi PDO::beginTransaction() pada api/order.php bila salah satu item di keranjang gagal divalidasi?'
+        },
+        {
+          topic: 'Arsitektur Midtrans Webhook & Verifikasi Pembayaran Ganda',
+          description: 'Kuasai alur kerja api/midtrans-create.php vs api/midtrans-notification.php serta fallback pembayaran QRIS manual.',
+          guidingQuestions: 'Bagaimana midtrans-notification.php memvalidasi bahwa notifikasi status pembayaran benar berasal dari Midtrans?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "UMKM Agen AYA" karya Kelompok 2 Kelas R5C meraih nilai sangat memuaskan 94 / 100 (Grade A — 40 Kriteria Tuntas). Aplikasi distribusi Gas LPG & Air Mineral ini hidup stabil di https://agenaya.rf.gd/ tanpa error gambar (22/22 aktif), portal Customer maupun Admin teruji dengan data nyata (55 pesanan, omzet Rp 3,66 juta), serta repositori GitHub memenuhi standar keamanan PDO + CSRF + ACID.',
+      businessModelEvaluation: 'Sangat tepat guna untuk agen distribusi LPG & air mineral harian: menggabungkan pilihan area pengiriman lokal, QRIS & Midtrans, klaim kupon promo, cetak struk, serta pencatatan pengeluaran kulakan supplier.',
+      technicalArchitectureEvaluation: 'PHP Native berarsitektur modular (/api/, /customer/, /admin/, /components/) dengan PDO prepared statements menyeluruh, token CSRF pada setiap endpoint POST, transaksi database atomik, webhook Midtrans, dan 16 berkas migrasi SQL terstruktur.',
+      strengths: [
+        'Cakupan 40/40 kriteria silabus Slide 1–6 tercapai utuh hingga modul RMA Retur, CRM, Pengeluaran Supplier, Blog, FAQ, S&K, Kebijakan Privasi, & Analitik',
+        'Integritas visual & aset sangat baik: 0 gambar rusak pada halaman live di InfinityFree',
+        'Kredensial demo Admin (admin/admin123) & Customer (csagenaya/csagenaya24) teruji valid dengan 55 order live di sistem',
+        'Implementasi keamanan kuat: PDO prepared statements, check_csrf() di API, dan PDO beginTransaction()'
+      ],
+      weaknesses: [
+        'Masih berjalan pada infrastruktur shared hosting gratis InfinityFree sehingga disarankan migrasi ke VPS/Cloud untuk skenario produksi komersial penuh',
+        'Beberapa halaman kebijakan dapat ditambah log persetujuan versi pengguna'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN — DITERIMA DENGAN GRADE A (PRODUCTION-READY UMKM ERP)',
+      recommendations: 'Kelompok 2 Kelas R5C dinyatakan lulus evaluasi dengan Grade A (94/100). Persiapkan demo sidang langsung mulai dari checkout pelanggan + kupon diskon, verifikasi pembayaran/kurir oleh admin, hingga pengurangan stok & laporan keuangan.'
+    }
+  },
+
+  // 6d. Kelas R5C - Kelompok 3 (UMKM ChocoLush)
+  {
+    id: 'project-r5c-kelompok-3',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 3',
+    studentName: 'Kelas R5C - Kelompok 3 (ChocoLush: Fahrizal, Reva, Puput, Veriska)',
+    studentNim: '202433500138 / 139 / 141 / 144',
+    teamMembers: [
+      { nim: '202433500138', name: 'Fahrizal Akbar' },
+      { nim: '202433500139', name: 'Reva Destiya' },
+      { nim: '202433500141', name: 'Puput Septiana' },
+      { nim: '202433500144', name: 'Veriska Nur Rahmah' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'Perancangan Sistem E-Commerce Model Enterprise Resource Planning (ERP) pada UMKM ChocoLush',
+    targetUrl: 'https://tokochocolush.rf.gd/coco_dengan_promo/coco/user/user.php',
+    adminUrl: 'https://tokochocolush.rf.gd/coco_dengan_promo/coco/admin/dashboard.php',
+    orderUrl: 'https://tokochocolush.rf.gd/coco_dengan_promo/coco/user/user.php',
+    portals: [
+      { title: 'Portal User ChocoLush (Login Gate)', url: 'https://tokochocolush.rf.gd/coco_dengan_promo/coco/user/user.php', badge: 'InfinityFree SSL' },
+      { title: 'Dashboard Admin ChocoLush', url: 'https://tokochocolush.rf.gd/coco_dengan_promo/coco/admin/dashboard.php', badge: 'Admin ERP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@chocolush.com', password: 'admin123' },
+      user: { username: '(tidak dicantumkan — tersedia tombol Daftar)', password: '-' }
+    },
+    githubRepoUrl: 'https://github.com/fahrizalakbar2004-bot/project_chocolush',
+    hostingPlatform: 'InfinityFree (rf.gd)',
+    framework: 'PHP Native & MySQL',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-3', 'UMKM ChocoLush'),
+    lecturerNotes: 'Audit Live & Repo 5 Desember 2026: Portal Admin ChocoLush (admin@chocolush.com / admin123) terverifikasi aktif live dengan 30 pesanan, 8 pelanggan, grafik penjualan 7 hari, menu terlaris, alert stok ("Perlu Restock"), Produk, Promo, Blog & Berita, Transaksi, CS, & Laporan. Pada folder user/ terdapat file blog, faq, kebijakan_privasi, syarat_ketentuan, wishlist, lacak_pesanan, keranjang, dan checkout. Namun terdapat catatan penting: (1) Halaman awal user.php langsung memaksa pengunjung ke login.php tanpa preview katalog toko & kelompok belum menyerahkan akun demo User; (2) Keamanan kode di GitHub rentan karena login.php/register.php masih memakai md5() + query SQL raw mysqli_query tanpa prepared statements menyeluruh maupun CSRF token; (3) Belum ada modul Kategori terpisah, RMA Retur, CRM Leads, & Pengaturan Website Admin.',
+    vulnerabilities: [
+      {
+        id: 'vuln-chocolush-md5-sqli',
+        title: 'Penggunaan Hash MD5 & Query String Interpolation (Potensi SQL Injection)',
+        severity: 'HIGH',
+        description: 'File login.php, register.php, dan beberapa query di repositori masih menggunakan md5($_POST["password"]) serta penggabungan variabel langsung di mysqli_query() tanpa prepared statement.',
+        remediation: 'Migrasi seluruh autentikasi ke password_hash() / password_verify() dan wajib ubah semua query input user menjadi prepared statements (mysqli_prepare).'
+      }
+    ],
+    aiAudit: {
+      overallPercentage: 76,
+      classification: 'Dominan Dibantu AI dengan Inkonsistensi Pola Kode (High AI-Assisted, 76%)',
+      summaryAnalysis: 'Repositori project_chocolush memperlihatkan dua gaya penulisan kode berbeda: beberapa file baru di user/ (wishlist.php, edit_profil.php, pesanan.php) sudah memakai mysqli_prepare, sementara modul inti (login.php, register.php, checkout.php, dashboard.php, laporan.php) masih menggunakan md5() dan mysqli_query string mentah. Pola tampilan pastel pink dan navigasi emoji admin khas iterasi prompt bertahap.',
+      featureBreakdown: [
+        {
+          feature: 'Dashboard Admin, Grafik 7 Hari & Alert Restock',
+          aiPercentage: 78,
+          indicator: 'Kartu statistik Total Pesanan (30), Terjual (33), Pelanggan (8), dan grafik mingguan di admin/dashboard.php.',
+          whatAiDid: 'Membantu menyusun layout sidebar admin ChocoLush dan query agregasi statistik harian.'
+        },
+        {
+          feature: 'Halaman Member & E-Commerce (/user/*.php)',
+          aiPercentage: 75,
+          indicator: 'Koleksi 20+ file user (blog, faq, privacy, terms, wishlist, review_produk) terkunci di balik sesi login.',
+          whatAiDid: 'Menyusun template halaman kebijakan, promo, serta logika CRUD wishlist/profil.'
+        },
+        {
+          feature: 'Sistem Autentikasi (login.php, register.php)',
+          aiPercentage: 72,
+          indicator: 'Masih mengandalkan md5() hashing dan interpolasi variabel string SQL.',
+          whatAiDid: 'Menghasilkan skrip login dasar sebelum ditingkatkan ke standar keamanan PHP modern.'
+        }
+      ],
+      dosenAdvice: 'Portal Admin dan halaman-halaman di folder user/ sudah cukup kaya fitur, namun saya wajib memberi catatan keras pada aspek keamanan dan UX: (1) JANGAN gunakan md5() untuk password lagi—ganti ke password_hash(); (2) Ubah semua query raw mysqli_query yang menerima input user menjadi prepared statements untuk mencegah SQL Injection; (3) Buka tampilan katalog beranda untuk pengunjung umum sebelum wajib login saat checkout, dan sediakan akun demo User.',
+      homeworkScope: [
+        {
+          topic: 'Migrasi Keamanan Autentikasi (MD5 → password_hash) & Anti SQL-Injection',
+          description: 'Perbaiki login.php, register.php, dan checkout.php agar menggunakan prepared statements penuh serta password_verify().',
+          guidingQuestions: 'Mengapa md5() tidak aman untuk menyimpan kata sandi di database modern, dan bagaimana serangan SQL Injection terjadi pada register.php?'
+        },
+        {
+          topic: 'Pembukaan Storefront Publik & Kelengkapan Modul ERP yang Kurang',
+          description: 'Izinkan tamu melihat katalog kunafa/brownies di halaman utama tanpa login, sediakan akun demo pelanggan, serta tambahkan modul Manajemen Kategori, RMA Retur, dan Pengaturan Website Admin.',
+          guidingQuestions: 'Mengapa toko e-commerce sebaiknya menampilkan katalog produk kepada pengunjung sebelum meminta login?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Proyek "UMKM ChocoLush" karya Kelompok 3 Kelas R5C meraih nilai 68 / 100 (Grade B — 10 Tuntas, 27 Sebagian, 3 Belum Ada). Dashboard Admin di https://tokochocolush.rf.gd/coco_dengan_promo/coco/admin/dashboard.php aktif dengan data pesanan & stok, dan folder user/ memuat banyak halaman pendukung, namun skor tertahan karena storefront terkunci tembok login, tidak diserahkannya akun demo user, kelemahan keamanan MD5 + raw SQL, serta tidak adanya modul Kategori, Pengaturan Website, & RMA Retur.',
+      businessModelEvaluation: 'Fokus produk dessert kekinian (Choco Kunafa, Brownis) dengan promo dan poin ulasan sudah menarik, tetapi pengunjung baru tidak dapat melihat menu apapun sebelum mendaftar akun.',
+      technicalArchitectureEvaluation: 'PHP Native + MySQL berjalan stabil di InfinityFree rf.gd tanpa error PHP. Secara rekayasa perangkat lunak, terdapat kelemahan serius pada login.php & register.php (hash MD5, raw SQL interpolation, tanpa CSRF token) serta penempatan file proyek masih bersarang dalam sub-folder /coco_dengan_promo/coco/.',
+      strengths: [
+        'Dashboard Admin (admin@chocolush.com / admin123) aktif live menampilkan 30 pesanan, grafik 7 hari, menu terlaris, & alert stok menipis',
+        'Modul Blog & Berita, Promo, Laporan, serta CS tersedia dalam navigasi Admin maupun folder user/',
+        'Repositori GitHub publik tersedia lengkap dengan file SQL chocolush.sql'
+      ],
+      weaknesses: [
+        'Kelemahan keamanan: masih memakai MD5 password & mysqli_query string mentah tanpa prepared statements di beberapa file inti',
+        'Storefront langsung memaksa redirect ke login.php dan tidak menyertakan akun demo Customer',
+        'Belum tersedia modul Manajemen Kategori, Manajemen Pengguna/RBAC admin, Pengaturan Website, dan RMA Pengembalian/Penukaran'
+      ],
+      finalVerdict: 'DITERIMA BERSYARAT — GRADE B (WAJIB PERBAIKI KEAMANAN MD5/SQLI & BUKA HALAMAN DEPAN PUBLIK)',
+      recommendations: 'Segera ganti hash MD5 ke password_hash(), terapkan prepared statements di seluruh file PHP, buka halaman etalase publik agar tamu bisa melihat katalog sebelum login, dan tambahkan modul Kategori serta Retur.'
+    }
+  },
+
+  // 6e. Kelas R5C - Kelompok 5 (NERF Toko Bangunan)
+  {
+    id: 'project-r5c-kelompok-5',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 5',
+    studentName: 'Kelas R5C - Kelompok 5 (NERF Toko Bangunan: Uswatun, Fahri, Elang, Rio)',
+    studentNim: '202433500151 / 152 / 154 / 157',
+    teamMembers: [
+      { nim: '202433500151', name: 'Uswatun Nazwa' },
+      { nim: '202433500152', name: 'Ahmad Fahri Husaeni' },
+      { nim: '202433500154', name: 'Elang Amanulloh Krisamudra' },
+      { nim: '202433500157', name: 'Muhammad Rio Ferdiyanto' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'NERF Toko Bangunan (Sistem Informasi E-Commerce Material Konstruksi Model ERP)',
+    targetUrl: 'https://nerf.xo.je/',
+    adminUrl: 'https://nerf.xo.je/masuk.php',
+    orderUrl: 'https://nerf.xo.je/beranda.php',
+    portals: [
+      { title: 'Portal Masuk NERF', url: 'https://nerf.xo.je/masuk.php', badge: 'InfinityFree SSL' },
+      { title: 'Beranda Pelanggan NERF', url: 'https://nerf.xo.je/beranda.php', badge: 'Customer Portal' }
+    ],
+    demoCredentials: {
+      admin: { username: 'Admin', password: 'Admin123 (gagal: "Password salah." saat audit)' },
+      user: { username: 'ahmad@mail.com', password: 'ahmad1234' }
+    },
+    githubRepoUrl: 'https://github.com/uswtnzwa/NERF_Toko_Bangunann.git',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native (HTML, CSS, JavaScript) & MySQL',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-5', 'NERF Toko Bangunan'),
+    lecturerNotes: 'Audit Live & Repo 5 Desember 2026: Secara rancangan repositori GitHub (uswtnzwa/NERF_Toko_Bangunann), struktur aplikasinya sangat lengkap (19 tabel SQL termasuk CRM leads/interaksi, keuangan/pengeluaran, analitik kunjungan, retur, tracking, artikel SEO, FAQ, S&K, password_hash, prepared statements, & begin_transaction di checkout). NAMUN pada pengujian LIVE di https://nerf.xo.je/ ditemukan 3 kegagalan deploy kritis: (1) Kredensial Admin "Admin / Admin123" gagal masuk ("Password salah."); (2) Setelah login user (ahmad@mail.com / ahmad1234) ke beranda.php, muncul teks HTML rusak (\';">) dan error "Database belum terhubung. Nyalakan MySQL di XAMPP..." sehingga Data Kategori & Produk GAGAL tampil karena file config/fungsi/db.php (db_opsional) lupa diperbarui dari 127.0.0.1/root ke kredensial InfinityFree; (3) Root index.php memaksa redirect ke masuk.php dan belum ada halaman Promo maupun Kebijakan Privasi terpisah.',
+    vulnerabilities: [
+      {
+        id: 'vuln-nerf-db-config-leak',
+        title: 'Kegagalan Konfigurasi Koneksi Database Live (db_opsional Mengarah ke 127.0.0.1 XAMPP)',
+        severity: 'HIGH',
+        description: 'File config/fungsi/db.php di server produksi nerf.xo.je masih mengarah ke $host="127.0.0.1", $user="root", $pass="", sehingga setelah user login beranda.php menampilkan error "Database belum terhubung" dan gagal memuat katalog.',
+        remediation: 'Samakan kredensial database pada config/fungsi/db.php dengan config/koneksi.php (atau satu sumber koneksi terpusat) di hosting InfinityFree dan perbaiki atribut HTML \';"> yang rusak di beranda.php.'
+      }
+    ],
+    aiAudit: {
+      overallPercentage: 77,
+      classification: 'Dibantu AI Terstruktur pada Repo namun Terkendala Sinkronisasi Deploy (77%)',
+      summaryAnalysis: 'Repositori NERF Toko Bangunan memiliki arsitektur PHP Native yang rapi (pemisahan folder config/, migrations/ 8 file SQL, assets/css modular, password_hash bcrypt, mysqli prepared statements, & begin_transaction saat checkout). Namun proses deployment manual ke InfinityFree menyisakan ketidaksinkronan antara config/koneksi.php dengan config/fungsi/db.php serta akun Admin di database produksi.',
+      featureBreakdown: [
+        {
+          feature: 'Arsitektur Backend, 19 Tabel SQL & Keamanan Repo (config/fungsi/)',
+          aiPercentage: 76,
+          indicator: 'Terdapat 8 skrip migrasi bertahap (keuangan, analitik, crm, tracking_pengiriman), password_hash(), & begin_transaction().',
+          whatAiDid: 'Membantu merancang fungsi-fungsi helper db_opsional, checkout atomik, CRM leads/interaksi, & modul analitik.'
+        },
+        {
+          feature: 'Storefront Pelanggan & Katalog Material Konstruksi',
+          aiPercentage: 78,
+          indicator: 'Desain biru navy profesional di masuk.php & beranda.php, tetapi broken HTML \';"> & gagal koneksi db_opsional di server live.',
+          whatAiDid: 'Menghasilkan styling CSS modular (hero.css, katalog.css, checkout.css) serta halaman FAQ, Artikel, S&K, & CS.'
+        }
+      ],
+      dosenAdvice: 'Potensi aplikasi NERF ini sebenarnya sangat tinggi (bahkan hampir mendekati Grade A di level source code GitHub!), namun kualitas diukur dari aplikasi LIVE yang bisa dipakai pengguna. Segera perbaiki 2 kesalahan fatal saat deploy ke InfinityFree: satukan koneksi DB di config/fungsi/db.php agar beranda tidak memunculkan error XAMPP, dan periksa password akun Admin di tabel `admin` database InfinityFree supaya kami bisa mengaudit panel ERP-nya.',
+      homeworkScope: [
+        {
+          topic: 'Konsolidasi Konfigurasi Koneksi Database (koneksi.php vs db.php)',
+          description: 'Hapus duplikasi kredensial MySQL di config/fungsi/db.php agar seluruh halaman publik memakai satu konfigurasi koneksi hosting yang valid.',
+          guidingQuestions: 'Mengapa halaman masuk.php berhasil login memakai ahmad@mail.com sementara beranda.php menampilkan pesan "Database belum terhubung"?'
+        },
+        {
+          topic: 'Verifikasi Akun Admin, Storefront Publik & Penambahan Promo/Privasi',
+          description: 'Pastikan akun Admin/Admin123 sesuai dengan hash bcrypt di tabel admin InfinityFree, hapus markup rusak \';">, dan lengkapi halaman Promo & Kebijakan Privasi.',
+          guidingQuestions: 'Bagaimana menguji ulang sinkronisasi stok dan alur checkout di nerf.xo.je setelah database terhubung penuh?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "NERF Toko Bangunan" karya Kelompok 5 Kelas R5C memperoleh skor 63 / 100 (Grade C — 7 Tuntas, 31 Sebagian, 2 Belum Ada — Wajib Perbaiki Deployment Live Sebelum Sidang). Meskipun repositori GitHub memiliki kode & 19 tabel ERP yang sangat menjanjikan, audit langsung pada https://nerf.xo.je/ menemukan kegagalan koneksi database pada beranda live ("Database belum terhubung / XAMPP", kategori & produk tidak termuat), artefak HTML rusak \';">, serta penolakan kredensial Admin ("Password salah.").',
+      businessModelEvaluation: 'Konsep e-commerce toko bahan bangunan (semen, besi/baja, kayu, cat, keramik) dengan CRM leads proyek, multi-alamat, & ongkir material sangat relevan, namun saat ini belum dapat beroperasi di hosting live karena katalog gagal dimuat.',
+      technicalArchitectureEvaluation: 'Di GitHub, kode PHP Native sudah baik (bcrypt, prepared statements, SQL transaction, 8 migrasi SQL). Kelemahan terletak pada praktik deployment di InfinityFree: file config/fungsi/db.php masih berisi $host="127.0.0.1" (XAMPP lokal) dan root index.php langsung memaksa redirect ke masuk.php.',
+      strengths: [
+        'Struktur repositori GitHub rapi dengan 19 tabel database ERP lengkap (CRM, Keuangan, Analitik, Retur, Tracking, FAQ, Artikel SEO, & S&K)',
+        'Kode sudah menerapkan password_hash (bcrypt), prepared statements, dan begin_transaction() pada alur checkout',
+        'Login akun pelanggan (ahmad@mail.com / ahmad1234) berhasil diverifikasi masuk ke beranda.php'
+      ],
+      weaknesses: [
+        'Error live pada beranda.php: menampilkan tag rusak (\';">) dan pesan "Database belum terhubung... Nyalakan MySQL di XAMPP" sehingga seluruh kategori & produk gagal dimuat',
+        'Kredensial demo Admin (Admin / Admin123) ditolak ("Password salah.") sehingga panel Admin ERP tidak dapat diaudit live',
+        'Pengunjung publik dipaksa ke halaman masuk.php tanpa tampilan etalase publik; halaman Promo & Kebijakan Privasi belum tersedia'
+      ],
+      finalVerdict: 'PERLU PERBAIKAN DEPLOYMENT (GRADE C — WAJIB PERBAIKI KONEKSI DB LIVE & LOGIN ADMIN)',
+      recommendations: 'Segera perbaiki config/fungsi/db.php di hosting InfinityFree agar terhubung ke database produksi, perbaiki markup \';"> di beranda.php, perbarui kredensial Admin yang valid, serta ajukan audit ulang agar nilai dapat naik signifikan.'
+    }
+  },
+
+  // 6f. Kelas R5C - Kelompok 8 (UD Sri Tani Rejeki)
+  {
+    id: 'project-r5c-kelompok-8',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 8',
+    studentName: 'Kelas R5C - Kelompok 8 (UD Sri Tani Rejeki: Kurnia, Syifa, Eqk Anna, Adelia)',
+    studentNim: '202433500170 / 171 / 173 / 174',
+    teamMembers: [
+      { nim: '202433500170', name: 'Kurnia Eka Pratiwi' },
+      { nim: '202433500171', name: 'Syifa Qathrunnada' },
+      { nim: '202433500173', name: 'Eqk Anna Meylansa Puspita' },
+      { nim: '202433500174', name: 'Adelia Fernanda Saputri' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2024 / Semester 5',
+    projectName: 'Perancangan Sistem Informasi E-Commerce Model ERP pada UD Sri Tani Rejeki',
+    targetUrl: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/',
+    adminUrl: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/admin/index.php',
+    orderUrl: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/products.php',
+    portals: [
+      { title: 'Storefront UD Sri Tani Rejeki', url: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/', badge: 'InfinityFree SSL' },
+      { title: 'Login Multi-Role', url: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/login.php', badge: 'User & Admin Auth' },
+      { title: 'Dashboard Admin ERP', url: 'https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/admin/index.php', badge: 'Admin ERP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@sritani.com', password: 'admin123' },
+      user: { username: 'adel@gmail.com', password: 'adel123' }
+    },
+    githubRepoUrl: 'https://github.com/callmenada/SriTaniRejeki.git',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native (PDO), MySQL, HTML, CSS, JavaScript',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-8', 'UD Sri Tani Rejeki'),
+    lecturerNotes: 'Audit Live 5 Desember 2026: Website UD Sri Tani Rejeki (2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/) tampil sangat bersih dan berjalan stabil dengan 0 gambar rusak (10/10 aset normal). Baik akun pelanggan (adel@gmail.com / adel123) maupun Admin (admin@sritani.com / admin123) berhasil login live. Versi live sudah dilengkapi Katalog Produk (12 item Benih/Pupuk/Polybag), Promo & Diskon, Blog & Berita, FAQ, Ulasan & Rating, Keranjang, Pesanan Saya (7 order live, Rp 430.000), Supplier Barang Masuk, Manajemen Stok, Laporan Penjualan, dan CMS Landing Page. Catatan perbaikan penting: (1) Repositori GitHub SriTaniRejeki hanya berisi arsip .zip versi lama (tidak di-commit sebagai source code terurai dan database.sql masih memuat MD5); (2) Modul Syarat & Ketentuan, Kebijakan Privasi, Wishlist, CRM, Analitik Pengunjung, dan RMA Retur belum tersedia.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 73,
+      classification: 'Kombinasi AI & Pengembangan Inkremental Produk (73%)',
+      summaryAnalysis: 'Website live UD Sri Tani Rejeki menunjukkan pengembangan lanjutan yang jauh lebih lengkap dibanding arsip .zip di repositori GitHub (penambahan modul Blog, FAQ, Promo, Ulasan, Supplier Barang Masuk, dan CMS Landing Page). PDO prepared statements dan transaksi SELECT ... FOR UPDATE diterapkan pada checkout. Namun kebiasaan mengunggah proyek ke GitHub dalam bentuk file .zip perlu diperbaiki agar riwayat kode versi terbaru dapat diaudit.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Toko Pertanian Hijau Bersih (0 Broken Images)',
+          aiPercentage: 75,
+          indicator: 'Layout sidebar navigasi pelanggan yang rapi dengan 5 kategori produk pertanian dan banner promosi.',
+          whatAiDid: 'Membantu menyusun stylesheet customer.css/products.css responsif serta struktur menu pelanggan.'
+        },
+        {
+          feature: 'Checkout PDO Transaction & Dashboard Admin Live',
+          aiPercentage: 71,
+          indicator: 'Pemakaian PDO::beginTransaction() + SELECT stock FOR UPDATE di checkout.php dan ringkasan 7 pesanan nyata di Admin.',
+          whatAiDid: 'Menghasilkan query PDO laporan dashboard, pengelolaan pesanan/stok, serta modul supplier barang masuk.'
+        }
+      ],
+      dosenAdvice: 'Secara fungsionalitas inti di server live, toko pertanian kalian sudah bersih, gambar semua tampil, dan transaksi pelanggan benar-benar berjalan. Untuk naik ke Grade A pada sidang nanti: (1) Ekstrak dan push source code VERSI TERBARU ke GitHub (jangan upload file .zip, pastikan password admin sudah memakai password_hash bukan MD5); (2) Lengkapi halaman Syarat & Ketentuan, Kebijakan Privasi, Wishlist, serta modul CRM, Analitik, & Retur di panel Admin.',
+      homeworkScope: [
+        {
+          topic: 'Praktik Git Proper (Source Code Terurai Tanpa .zip) & Keamanan Hashing',
+          description: 'Commit langsung folder source code versi live + export SQL terbaru (tanpa MD5) ke GitHub agar version control & keamanan kode terverifikasi.',
+          guidingQuestions: 'Mengapa repository GitHub sebaiknya berisi file source code langsung dibandingkan arsip .zip?'
+        },
+        {
+          topic: 'Kelengkapan Slide 1 & Slide 4 (S&K, Privasi, Wishlist, CRM, Analitik, Retur)',
+          description: 'Tambahkan halaman Wishlist pelanggan, Syarat & Ketentuan, Kebijakan Privasi, serta fitur CRM Leads & Grafik Analitik Pengunjung pada admin sidebar.',
+          guidingQuestions: 'Bagaimana menambahkan tabel visitor_logs dan crm_interactions agar melengkapi panel laporan penjualan yang sudah ada?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "UD Sri Tani Rejeki" karya Kelompok 8 Kelas R5C meraih nilai 74 / 100 (Grade B — 27 Tuntas, 7 Sebagian, 6 Belum Ada). Penampilan live di https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/ sangat bersih dan bebas gambar rusak (10/10 normal), dengan login User & Admin aktif serta data transaksi nyata. Nilai tertahan karena repositori GitHub hanya mengunggah arsip .zip versi lama (yang SQL-nya masih memakai MD5) serta belum adanya Wishlist, S&K, Kebijakan Privasi, CRM, Analitik, dan RMA Retur.',
+      businessModelEvaluation: 'Sangat sesuai untuk retail sarana produksi pertanian (benih, pupuk, pestisida, polybag) dengan opsi Pick Up di toko maupun pengiriman kurir JNE, ulasan pelanggan, dan pencatatan supplier barang masuk.',
+      technicalArchitectureEvaluation: 'PHP Native PDO + MySQL berjalan lancar di InfinityFree dengan beginTransaction() & row locking FOR UPDATE pada checkout. Kekurangan utama terletak pada manajemen repositori GitHub (file .zip usang vs live server terbaru) dan masih adanya MD5 pada seed admin di archive SQL.',
+      strengths: [
+        'Tampilan antarmuka hijau pertanian sangat bersih, konsisten, dan 0 gambar rusak pada beranda live',
+        'Kredensial demo Pelanggan (adel@gmail.com / adel123) dan Admin (admin@sritani.com / admin123) keduanya aktif dengan data order nyata',
+        'Fitur live mencakup Promo, Blog & Berita, FAQ, Ulasan, Supplier Barang Masuk, Stok, & Laporan Penjualan'
+      ],
+      weaknesses: [
+        'Repositori GitHub masih berisi file .zip versi lama (tidak terurai dalam commit Git) dan dump SQL di dalamnya memuat MD5',
+        'Belum tersedia halaman Syarat & Ketentuan, Kebijakan Privasi, Wishlist pelanggan, maupun modul CRM, Analitik Pengunjung, & Retur Admin'
+      ],
+      finalVerdict: 'DITERIMA — GRADE B (BAIK, RAPIIKAN REPO GIT TANPA ZIP & LENGKAPI CRM/RMA)',
+      recommendations: 'Unggah source code versi terbaru (hasil live InfinityFree) secara langsung ke GitHub tanpa kompresi .zip, pastikan seluruh password admin di DB memakai password_hash(), dan tambahkan Wishlist, S&K, Privasi, serta modul CRM & Analitik.'
+    }
+  },
+
+  // 6g. Kelas R5C - Kelompok 9 (Apotek Premysis Medika)
+  {
+    id: 'project-r5c-kelompok-9',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 9',
+    studentName: 'Kelas R5C - Kelompok 9 (Apotek Premysis Medika: Dion, Laksamana, Ficrie, Davin)',
+    studentNim: '202433500175 / 176 / 177 / 178',
+    teamMembers: [
+      { nim: '202433500175', name: 'Dion Tulus Fredo Marbun' },
+      { nim: '202433500176', name: 'Laksamana Tan Malaka' },
+      { nim: '202433500177', name: 'Muhammad Ficrie El Ghaznavy' },
+      { nim: '202433500178', name: 'Davin Putra Subekti' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'Perancangan Sistem Informasi E-Commerce Model ERP pada Apotek Premysis Medika',
+    targetUrl: 'https://yon.page.gd/',
+    adminUrl: 'https://yon.page.gd/admin',
+    orderUrl: 'https://yon.page.gd/produk',
+    portals: [
+      { title: 'Storefront Apotek Premysis Medika', url: 'https://yon.page.gd/', badge: 'Laravel + React Live' },
+      { title: 'Panel Admin ERP Apotek', url: 'https://yon.page.gd/admin', badge: 'Admin KPI' },
+      { title: 'Panel Apoteker (Resep & Order)', url: 'https://yon.page.gd/admin/pesanan', badge: 'Pharmacist RBAC' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@apotek.test (Apoteker: apoteker@apotek.test / password)', password: 'password' },
+      user: { username: 'percobaan@gmail.com', password: 'percobaan' }
+    },
+    githubRepoUrl: 'https://github.com/DionTulus/apotek',
+    hostingPlatform: 'InfinityFree',
+    framework: 'Laravel 12, React 19 + Inertia.js, TailwindCSS, MySQL, Biteship API, Midtrans Snap',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-9', 'Apotek Premysis Medika'),
+    lecturerNotes: 'Audit Live & Repo 5 Desember 2026: Apotek Premysis Medika merupakan salah satu proyek paling matang secara arsitektur perangkat lunak di angkatan ini (Laravel 12 + React 19 + Inertia.js + MySQL + Midtrans Snap + Biteship API + 81 Pest Feature Tests). Ketiga role RBAC terverifikasi aktif LIVE di InfinityFree (https://yon.page.gd/): Customer (percobaan@gmail.com), Apoteker (apoteker@apotek.test -> /admin/pesanan + 135 order, terblokir 403 di /admin), dan Admin (admin@apotek.test -> /admin KPI, antrean 42 pesanan, grafik Recharts). Seluruh 40 kriteria silabus plus domain khusus farmasi (Verifikasi Resep Dokter, Stok Batch/FEFO kedaluwarsa, Purchase Order Supplier, Retur & Refund, Jurnal Keuangan CSV, CRM Leads) terimplementasi. Satu-satunya temuan minor di hosting live InfinityFree adalah 10 gambar homepage (/logo_klinik2.png & /storage/products/...) gagal muat akibat symlink public/storage di shared hosting.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 65,
+      classification: 'Arsitektur Enterprise Berbantuan AI & Uji Terotomatisasi Tinggi (65%)',
+      summaryAnalysis: 'Repositori DionTulus/apotek memperlihatkan disiplin rekayasa modern: 30+ Model Eloquent, 12 Enum terketik (DrugClass, PrescriptionStatus, Role, PaymentStatus), Service Layer (CheckoutService, FinanceService, BiteshipService, PaymentService), Middleware RBAC ketat, 2FA + WebAuthn Passkeys, serta 81 automated feature tests (Pest PHP). AI berperan dalam akselerasi komponen UI React/Tailwind serta boilerplate webhook, namun integrasi domain apotek (resep & FEFO batch) dan coverage test menunjukkan penguasaan sistem yang sangat kuat.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront React 19 + Inertia.js, Upload Resep & Biteship',
+          aiPercentage: 68,
+          indicator: 'Antarmuka SPA React modern untuk katalog klasifikasi obat BPOM, multi-alamat ongkir Biteship, & Midtrans Snap.',
+          whatAiDid: 'Membantu merangkai halaman TSX storefront (home, catalog, checkout, tracking, blog, faq, privacy).'
+        },
+        {
+          feature: 'Service Layer Transaksional, FEFO Batch & RBAC 3 Role',
+          aiPercentage: 62,
+          indicator: 'Pemakaian DB::transaction + lockForUpdate di controller Purchase/Stock/Prescription/Webhook serta EnsureRole middleware.',
+          whatAiDid: 'Membantu menyusun integrasi BiteshipWebhookController, MidtransWebhookController, & FinanceService.'
+        },
+        {
+          feature: 'Automated Feature Testing Suite (tests/Feature/)',
+          aiPercentage: 65,
+          indicator: 'Terdapat suite uji CheckoutAndPaymentTest, BiteshipWebhookTest, AuthAndRoleTest, & StorefrontPagesTest.',
+          whatAiDid: 'Membantu menghasilkan skenario test Pest/PHPUnit untuk menguji alur kritikal.'
+        }
+      ],
+      dosenAdvice: 'Arsitektur Laravel + React Inertia + Biteship + Midtrans + 81 test ini luar biasa dan layak jadi standar rujukan. Sebelum sidang, pastikan kalian memperbaiki satu kekurangan visual di InfinityFree (symlink /storage/products & path /logo_klinik2.png agar gambar obat & logo tampil 100%) serta pelajari baik-baik cara kerja lockForUpdate di FEFO batch, Verifikasi Resep Apoteker, dan Service Layer karena penguji pasti mendalami alur kompleks tersebut.',
+      homeworkScope: [
+        {
+          topic: 'Perbaikan Aset Gambar /storage Symlink di Shared Hosting InfinityFree',
+          description: 'Salin atau serve file public/storage/products & logo_klinik2.png agar tidak broken di shared hosting yang membatasi symlink.',
+          guidingQuestions: 'Mengapa php artisan storage:link sering bermasalah di shared hosting InfinityFree dan bagaimana fallback serving gambarnya?'
+        },
+        {
+          topic: 'Alur Verifikasi Resep Apoteker, FEFO Batch & Pemulihan Stok Otomatis',
+          description: 'Kuasai kode PrescriptionVerificationController dan CheckoutService untuk pemotongan batch kedaluwarsa serta rollback stok bila resep ditolak.',
+          guidingQuestions: 'Bagaimana sistem mengembalikan stok batch obat bila Apoteker menekan tombol Reject pada resep pasien?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi "Apotek Premysis Medika" karya Kelompok 9 Kelas R5C meraih skor sangat tinggi 96 / 100 (Grade A — 37 Tuntas, 3 Sebagian, 0 Belum Ada). Dibangun dengan stack enterprise Laravel 12 + React 19 + Inertia.js + Midtrans Snap + Biteship + Pest Feature Tests, sistem ini terverifikasi aktif live untuk 3 peran berbeda (Customer, Apoteker, & Admin) pada https://yon.page.gd/. Satu-satunya pengurangan nilai adalah 10 gambar produk/logo di hosting InfinityFree yang perlu perbaikan symlink/path aset.',
+      businessModelEvaluation: 'Pemodelan ERP Farmasi sangat komprehensif: memisahkan obat bebas vs obat wajib resep dokter (verifikasi Apoteker), pelacakan nomor batch & kedaluwarsa (FEFO), Purchase Order ke supplier PBF, pengiriman kurir Biteship, COD/Midtrans, retur & refund, hingga jurnal keuangan CSV.',
+      technicalArchitectureEvaluation: 'Pola arsitektur Clean Service Layer + Enums + Policies + Fortify Auth (2FA & Passkeys) + DB::transaction with lockForUpdate + 81 Feature Tests merupakan kualitas terbaik di kelasnya. Di hosting InfinityFree (shared hosting), aset /storage/products/* dan /logo_klinik2.png belum terbaca (404/broken) sehingga perlu penyesuaian konfigurasi path publik.',
+      strengths: [
+        'Arsitektur teknologi modern & kokoh: Laravel 12, React 19 Inertia.js, TailwindCSS 4, Recharts, Fortify, Biteship API, Midtrans Snap, & 81 Feature Tests',
+        'Integrasi RBAC 3 role teruji live di produksi: Customer, Apoteker (/admin/pesanan + 403 block pada /admin), dan Admin (/admin KPI)',
+        'Kedalaman domain ERP farmasi tinggi: verifikasi resep apoteker, inventori FEFO per batch/expired, PO supplier, RMA, CRM leads, dan ekspor jurnal CSV',
+        'Cakupan lengkap seluruh 40 kriteria Slide 1–6 tanpa satupun fitur missing'
+      ],
+      weaknesses: [
+        'Pada deployment InfinityFree (https://yon.page.gd/), 10 gambar produk (/storage/products/...) dan /logo_klinik2.png gagal dimuat karena kendala path/symlink storage di shared hosting',
+        'Tampilan admin KPI bulan berjalan menampilkan Rp 0 karena dataset order terbanyak tercatat pada akhir November 2026'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN — DITERIMA DENGAN GRADE A (ENTERPRISE ARCHITECTURE ERP)',
+      recommendations: 'Kelompok 9 Kelas R5C dinyatakan lulus dengan Grade A (96/100). Segera salin aset gambar ke direktori publik yang dapat dibaca InfinityFree agar 100% thumbnail obat tampil saat presentasi sidang KP.'
     }
   }
 ];

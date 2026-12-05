@@ -134,6 +134,33 @@
     "note": "Tangkapan layar repositori GitHub (aplikasi belum memiliki live hosting web).",
     "capturedAt": "2026-12-01"
   },
+  "project-r5b-kelompok-1": {
+    "id": "project-r5b-kelompok-1",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5b-kelompok-1.jpg",
+    "finalUrl": "https://aromehouse.up.railway.app/",
+    "pageTitle": "ARÔME HOUSE",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5b-kelompok-2": {
+    "id": "project-r5b-kelompok-2",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5b-kelompok-2.jpg",
+    "finalUrl": "https://web-production-5ca5ea6c.up.railway.app/",
+    "pageTitle": "Ekimochi - Sensasi Mochi Lembut, Kenyal, & Meleleh",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5b-kelompok-7": {
+    "id": "project-r5b-kelompok-7",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5b-kelompok-7.jpg",
+    "finalUrl": "https://bgbhshop.infinityfreeapp.com/?i=1",
+    "pageTitle": "BGBH - Bebek Goreng Bumbu Hitam Madura",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
   "project-s5a-kelompok-5": {
     "id": "project-s5a-kelompok-5",
     "status": "CAPTURED",
@@ -376,5 +403,50 @@
     "pageTitle": "SweetBites - Dessert Premium",
     "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
     "capturedAt": "2026-12-01"
+  },
+  "project-r5c-kelompok-2": {
+    "id": "project-r5c-kelompok-2",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-2.jpg",
+    "finalUrl": "https://agenaya.rf.gd/customer/index.php",
+    "pageTitle": "Beranda - Agen AYA",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5c-kelompok-3": {
+    "id": "project-r5c-kelompok-3",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-3.jpg",
+    "finalUrl": "https://tokochocolush.rf.gd/coco_dengan_promo/coco/login.php",
+    "pageTitle": "Login - ChocoLush",
+    "note": "Tangkapan layar halaman masuk (storefront ChocoLush mengarahkan pengunjung publik ke login.php).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5c-kelompok-5": {
+    "id": "project-r5c-kelompok-5",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-5.jpg",
+    "finalUrl": "https://nerf.xo.je/masuk.php",
+    "pageTitle": "Masuk - NERF Toko Bangunan",
+    "note": "Tangkapan layar halaman masuk (entry URL NERF Toko Bangunan mengarahkan pengunjung ke masuk.php).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5c-kelompok-8": {
+    "id": "project-r5c-kelompok-8",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-8.jpg",
+    "finalUrl": "https://2015sritanirejeki.rf.gd/str/ud_sri_tani_rejeki/?i=1",
+    "pageTitle": "UD Sri Tani Rejeki - Toko Pertanian",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
+  "project-r5c-kelompok-9": {
+    "id": "project-r5c-kelompok-9",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-9.jpg",
+    "finalUrl": "https://yon.page.gd/?i=1",
+    "pageTitle": "Beranda - Apotek Premysis Medika - Apotek ERP",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
   }
 }
