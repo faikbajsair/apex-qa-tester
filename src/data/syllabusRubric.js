@@ -1848,6 +1848,52 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
+  if (projectId === 'project-r5c-kelompok-7') {
+    // Kelas R5C - Kelompok 7 (UMKM ATK & Alat Jahit Ranita Jaya): 83 / 100 - Grade B+
+    const res = createBase(86, 'Audit Live & Repo Ranita Jaya (anita-aya-ahit-ab701b.subhub.tr): Enterprise PHP Native ERP + Xendit QRIS Webhook + Multi-Rack & PO Supplier.');
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Beranda storefront Ranita Jaya rapi (4/4 gambar OK) dengan carousel banner toko, CTA katalog, dan shortcut login.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 88, note: 'Halaman pelanggan/pages/tentang.php menjelaskan profil usaha UMKM ATK & alat jahit.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 86, note: 'Tersedia pelanggan/pages/lokasi.php (alamat Kramat Jati, jam buka, WhatsApp, & Google Maps) serta Pusat Bantuan live chat.' };
+    res.fe_faq = { status: 'PARTIAL', score: 75, note: 'Bantuan interaktif berbasis asisten toko & 4 kategori topik tersedia di pusat_bantuan.php, belum berbentuk halaman FAQ statis.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum ditemukan halaman Syarat dan Ketentuan.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum ditemukan halaman Kebijakan Privasi.' };
+    res.fe_testimoni = { status: 'PASSED', score: 88, note: 'Fitur rating & ulasan di detail_produk.php memvalidasi hanya pembeli produk yang dapat memberi ulasan.' };
+    res.fe_blog = { status: 'MISSING', score: 0, note: 'Modul Blog/Artikel berita tidak tersedia.' };
+    res.fe_promo = { status: 'PARTIAL', score: 78, note: 'Sistem Voucher & Promo dikelola Admin (/admin/voucher/) dan dapat diklaim saat checkout, belum ada halaman daftar Promo publik.' };
+    res.fe_wishlist = { status: 'PASSED', score: 90, note: 'Halaman pelanggan/user/favorit.php aktif (4 produk favorit tersimpan, Tambah Keranjang, Hapus Favorit).' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 94, note: 'Profil + upload foto (CSRF token), ubah_password.php, lupa_password.php, dan reset_password.php dengan SQL transaction.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 94, note: 'Halaman pesanan.php & detail_pesanan.php menampilkan histori order lengkap (mis. PS-20261201200057-33).' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 92, note: 'Pembayaran QRIS terintegrasi Xendit API (config/xendit_gateway.php) serta halaman status & simulasi sandbox.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 74, note: 'Mengadopsi model Pickup di Toko & lokasi rak toko, belum menyediakan kalkulator ongkir multi-kurir.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 88, note: 'Katalog ATK & Alat Jahit mendukung pencarian, pilihan varian stok per SKU; catatan minor 10 gambar katalog awal lambat muat di subhub.tr.' };
+    res.fe_keranjang = { status: 'PASSED', score: 92, note: 'Keranjang mendukung produk tunggal & varian produk (keranjang & keranjang_varian) plus update jumlah.' };
+    res.fe_payment_action = { status: 'PASSED', score: 95, note: 'Integrasi nyata Xendit QRIS + webhook xendit-webhook.php dengan hash_equals X-CALLBACK-TOKEN & FOR UPDATE.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 74, note: 'Berfokus pada skema Pickup di Toko tanpa opsi COD/kurir antarkota.' };
+    res.fe_checkout = { status: 'PASSED', score: 94, note: 'Checkout 3 langkah terverifikasi: mendukung mode Beli Sekarang & Keranjang serta validasi voucher.' };
+    res.erp_produk = { status: 'PASSED', score: 96, note: 'CRUD admin/produk/ sangat lengkap: multi-varian, multi-gambar varian, satuan, berat, dan gambar.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 90, note: 'Modul manajemen data pelanggan aktif di admin/pelanggan/index.php.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 72, note: 'Pengelolaan pengambilan pesanan (Pickup) & lokasi rak gudang aktif di admin/lokasi/, tanpa modul kurir pihak ketiga.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 94, note: 'Tabel pembayaran_xendit & webhook otomatis mencatat status SUCCEEDED/FAILED/EXPIRED/CANCELED dan waktu bayar.' };
+    res.erp_stok = { status: 'PASSED', score: 96, note: 'Manajemen stok per rak (lokasi_rak), batas stok_minimum (alert), transaksi adjustment, Purchase Order, & supplier lengkap.' };
+    res.erp_kategori = { status: 'PASSED', score: 92, note: 'Modul CRUD kategori ATK & Alat Jahit aktif di admin/kategori/.' };
+    res.erp_pesanan = { status: 'PASSED', score: 94, note: 'Panel admin/pesanan/ menampilkan daftar pesanan live (PS-20261201200057-33) dengan update status terlog.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Xendit webhook mengembalikan stok saat gagal/expired, namun belum ada modul pengajuan retur barang (RMA).' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 90, note: 'Pelanggan memantau status pesanan & pengambilan real-time di pesanan.php dan detail_pesanan.php.' };
+    res.erp_users_admin = { status: 'PASSED', score: 96, note: 'RBAC hak_akses.php multi-role (Owner/Admin), password_hash, manajemen admin, & jejak audit admin_log_aktivitas lengkap.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 92, note: 'Halaman admin/pengaturan.php + admin/banner/ mengelola profil toko & banner carousel dari DB pengaturan_toko.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 95, note: 'Laporan Penjualan, Pembelian, Stok, Produk Terlaris lengkap serta ekspor PDF profesional via DomPDF (export_pdf.php).' };
+    res.erp_crm = { status: 'PASSED', score: 88, note: 'Sistem antrean & chat Customer Service live (admin/cs/, cs_chat, cs_message, & chat_pesanan).' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 92, note: 'Dashboard menampilkan KPI (12 produk, 691 stok, omzet Rp 125.000), grafik omzet 6 rentang waktu, & laporan produk terlaris.' };
+    res.ux_responsif = { status: 'PASSED', score: 88, note: 'Tampilan storefront minimalis bersih dan admin panel ERP terstruktur dengan meta viewport responsif.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 86, note: 'Tata letak konsisten; catatan minor sempat terjadi blip 502 sesaat di subhub.tr & 10 gambar katalog awal lambat muat.' };
+    res.ux_intuitif = { status: 'PASSED', score: 90, note: 'Alur pemilihan varian sebelum keranjang, step checkout 3 langkah, & sidebar ERP sangat jelas.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 90, note: 'Notifikasi validasi ulasan pembeli, stok tersinkron, & status pembayaran QRIS informatif.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 96, note: 'Stok varian/induk dikelola transaksional (mysqli_begin_transaction) pada PO Pembelian, Checkout, Update Stok, & rollback Webhook Xendit.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 80, note: 'Status Pickup di Toko dan penempatan Lokasi/Rak gudang tersinkron rapi dari admin ke halaman pesanan pelanggan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 95, note: 'Penjualan (pesanan & Xendit) dan Pembelian (admin/pembelian) otomatis teragregasi ke laporan omzet & PDF.' };
+    return res;
+  }
+
   if (projectId === 'project-r5c-kelompok-8') {
     // Kelas R5C - Kelompok 8 (UD Sri Tani Rejeki): 77 / 100 - Grade B+
     const res = createBase(86, 'Audit Live UD Sri Tani Rejeki (2015sritanirejeki.rf.gd): Live berjalan rapi & 0 broken image, namun repo GitHub masih berupa arsip .zip versi lama.');
@@ -6370,6 +6416,105 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'PERLU PERBAIKAN DEPLOYMENT (GRADE C — WAJIB PERBAIKI KONEKSI DB LIVE & LOGIN ADMIN)',
       recommendations: 'Segera perbaiki config/fungsi/db.php di hosting InfinityFree agar terhubung ke database produksi, perbaiki markup \';"> di beranda.php, perbarui kredensial Admin yang valid, serta ajukan audit ulang agar nilai dapat naik signifikan.'
+    }
+  },
+
+  // 6e-2. Kelas R5C - Kelompok 7 (UMKM ATK & Alat Jahit Ranita Jaya)
+  {
+    id: 'project-r5c-kelompok-7',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 7',
+    studentName: 'Kelas R5C - Kelompok 7 (Ranita Jaya: Reva, Cahya, Mazhida, Nanda)',
+    studentNim: '202433500166 / 167 / 168 / 169',
+    teamMembers: [
+      { nim: '202433500166', name: 'Muhammad Reva Caneza Irawan', role: 'Ketua / Lead Developer' },
+      { nim: '202433500167', name: 'Cahya Puspita Sari', role: 'Anggota Pengembang' },
+      { nim: '202433500168', name: 'Mazhida Al Muzaaqy', role: 'Anggota Pengembang' },
+      { nim: '202433500169', name: 'Nanda Cantika Kenzabrina', role: 'Anggota Pengembang' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'Perancangan Sistem Informasi E-Commerce Model ERP pada UMKM ATK & Alat Jahit Ranita Jaya',
+    targetUrl: 'https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/',
+    adminUrl: 'https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/admin/',
+    orderUrl: 'https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/pelanggan/pages/katalog.php',
+    portals: [
+      { title: 'Storefront Pelanggan', url: 'https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/pelanggan/index.php', badge: 'Hokas Live' },
+      { title: 'Admin ERP Ranita Jaya', url: 'https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/admin/', badge: 'Enterprise ERP' },
+      { title: 'Repositori GitHub', url: 'https://github.com/almuzaaqym-afk/project_atk_jahit.git', badge: 'Source Code' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@gmail.com', password: 'admin123' },
+      user: { username: 'pelanggan@gmail.com', password: 'pelanggan123' }
+    },
+    githubRepoUrl: 'https://github.com/almuzaaqym-afk/project_atk_jahit.git',
+    hostingPlatform: 'Hokas',
+    framework: 'PHP Native, MySQL (25 Tabel), Xendit QRIS, DomPDF',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-7', 'UMKM Ranita Jaya'),
+    lecturerNotes: 'Audit Live & Repo 5 Desember 2026: Ranita Jaya menampilkan arsitektur PHP Native ERP yang sangat matang: 25 tabel MySQL (termasuk lokasi_rak, produk_varian_gambar, pembelian, supplier, voucher, admin_log_aktivitas, cs_chat/cs_message, pembayaran_xendit), integrasi Xendit QRIS lengkap dengan webhook transaksi ACID (hash_equals X-CALLBACK-TOKEN + SELECT FOR UPDATE + rollback stok otomatis saat gagal/expired), ekspor PDF DomPDF, serta kontrol akses multi-role Owner/Admin. Kedua akun (pelanggan@gmail.com & admin@gmail.com) terverifikasi aktif di Hokas dengan data nyata (12 produk, 691 total stok, omzet Rp 125.000). Catatan pengurangan minor: belum tersedianya halaman Syarat & Ketentuan, Kebijakan Privasi, Blog, & modul RMA Retur; skema pengiriman baru mendukung Pickup di Toko; serta sempat terjadi blip 502 sesaat di server subhub.tr.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 68,
+      classification: 'Rekayasa ERP Matang Berbantuan AI (68%)',
+      summaryAnalysis: 'Repositori almuzaaqym-afk/project_atk_jahit menunjukkan rekayasa sistem ERP retail yang serius: 25 tabel ternormalisasi, penggunaan konsisten mysqli_prepare + mysqli_begin_transaction, proteksi CSRF token (hash_equals), Composer DomPDF, serta integrasi nyata Payment Gateway Xendit QRIS lengkap dengan PANDUAN_XENDIT_SANDBOX.md dan skema rollback stok idempoten.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Pelanggan, Varian SKU & Live CS Queue',
+          aiPercentage: 70,
+          indicator: 'Pemisahan pelanggan/guest vs pelanggan/user, ulasan khusus pembeli produk, Wishlist favorit, serta Pusat Bantuan live queue CS.',
+          whatAiDid: 'Membantu menyusun antarmuka katalog, varian stok dinamis JS, dan komponen widget live chat.'
+        },
+        {
+          feature: 'Integrasi Xendit QRIS Webhook & Checkout ACID',
+          aiPercentage: 65,
+          indicator: 'xendit-webhook.php memvalidasi callback token via hash_equals dan melakukan SELECT ... FOR UPDATE dalam mysqli_begin_transaction().',
+          whatAiDid: 'Membantu boilerplate Xendit HTTP request dan penanganan state SUCCEEDED/FAILED/EXPIRED/CANCELED.'
+        },
+        {
+          feature: 'Backoffice ERP: Rak Gudang, Supplier, PO, Laporan PDF & Log Audit',
+          aiPercentage: 68,
+          indicator: 'Modul lengkap mencakup admin/lokasi/, admin/supplier/, admin/pembelian/, admin/laporan/export_pdf.php, hak_akses.php, & admin_log_aktivitas.',
+          whatAiDid: 'Menyusun template tabel ERP, grafik omzet multi-periode, dan generator laporan DomPDF.'
+        }
+      ],
+      dosenAdvice: 'Kualitas rekayasa ERP kalian sangat mengesankan—mulai dari Xendit QRIS webhook dengan FOR UPDATE, Lokasi Rak gudang, PO Supplier, hingga Admin Log Aktivitas sudah bertaraf industri. Untuk menyempurnakan nilai menuju puncak saat sidang nanti: lengkapi halaman Syarat & Ketentuan, Kebijakan Privasi, Blog/Info ATK, modul pengajuan Retur (RMA), serta pastikan aset gambar katalog dimuat cepat di hosting subhub.tr.',
+      homeworkScope: [
+        {
+          topic: 'Webhook Xendit QRIS Idempoten & Rollback Stok Varian',
+          description: 'Kuasai alur xendit-webhook.php dari verifikasi HTTP_X_CALLBACK_TOKEN hingga pemulihan stok produk_varian ketika status FAILED/EXPIRED/CANCELED.',
+          guidingQuestions: 'Mengapa xendit-webhook.php mengunci baris pembayaran memakai SELECT ... FOR UPDATE dan mengecek $oldStatus === PENDING sebelum memulihkan stok?'
+        },
+        {
+          topic: 'Alur Purchase Order (PO), Lokasi Rak & Penambahan Slide 1 Legal',
+          description: 'Pahami sinkronisasi stok masuk dari admin/pembelian/tambah.php ke tabel produk/produk_varian dan tambahkan halaman Syarat & Ketentuan, Privasi, serta RMA Retur.',
+          guidingQuestions: 'Bagaimana sistem mencatat jejak aktivitas administrator pada tabel admin_log_aktivitas saat mengubah stok atau status pesanan?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi e-commerce ERP "UMKM ATK & Alat Jahit Ranita Jaya" karya Kelompok 7 Kelas R5C meraih nilai tinggi 83 / 100 (Grade B+ — 30 Tuntas, 6 Sebagian, 4 Belum Ada). Sistem ini menonjol lewat arsitektur 25 tabel MySQL yang sangat komprehensif: manajemen varian + lokasi rak gudang, Purchase Order ke supplier, integrasi Payment Gateway Xendit QRIS dengan webhook transaksi ACID (FOR UPDATE + rollback stok otomatis), ekspor laporan PDF (DomPDF), antrean Customer Service live, serta Audit Log Admin. Skor tertahan di batas atas B+ (83) semata karena ketiadaan halaman Blog, Syarat & Ketentuan, Kebijakan Privasi, modul RMA Retur, serta model pengambilan Pickup-only tanpa ongkir kurir.',
+      businessModelEvaluation: 'Sangat relevan untuk UMKM toko alat tulis & perlengkapan jahit dengan katalog ratusan variasi (mis. jarum/isi stapler per ukuran/tipe), penempatan rak fisik toko, serta model beli & ambil langsung di toko (Pickup) dengan bayar QRIS instan.',
+      technicalArchitectureEvaluation: 'Praktik rekayasa perangkat lunak PHP Native sangat baik: mysqli_prepare konsisten, password_hash, CSRF token hash_equals pada mutasi profil & pembelian, mysqli_begin_transaction di PO/Stok/Xendit Webhook, DomPDF via Composer, serta RBAC Owner/Admin & Audit Log. Catatan teknis kecil berupa stabilitas cold-start subhub.tr (sempat 502 sesaat) & pemuatan awal beberapa gambar katalog.',
+      strengths: [
+        'Arsitektur Enterprise PHP Native + 25 Tabel MySQL lengkap: Multi-Varian, Multi-Rak (lokasi_rak), PO Pembelian, Supplier, Voucher, & Admin Log Aktivitas',
+        'Integrasi pembayaran Xendit QRIS nyata lengkap dengan xendit-webhook.php (verifikasi token hash_equals, FOR UPDATE, idempotensi, & rollback stok otomatis)',
+        'Keamanan kode solid (prepared statements, CSRF token, password_hash, SQL transactions, RBAC Owner/Admin) & laporan DomPDF (Penjualan, Pembelian, Stok, Produk Terlaris)',
+        'Kedua akun uji (pelanggan@gmail.com & admin@gmail.com) terverifikasi aktif live beserta modul Live Chat CS & Pusat Bantuan'
+      ],
+      weaknesses: [
+        'Belum tersedia halaman Blog/Artikel, Syarat & Ketentuan, Kebijakan Privasi, dan modul pengajuan Retur/Penukaran (RMA)',
+        'Model pengiriman masih berfokus pada Pickup di Toko (belum memiliki kalkulator ongkir multi-ekspedisi & manajemen kurir)',
+        'Stabilitas server hosting Hokas (subhub.tr) sempat menampilkan 502 Bad Gateway sesaat pada permintaan awal & beberapa gambar katalog lambat dimuat'
+      ],
+      finalVerdict: 'SANGAT BAIK — DITERIMA DENGAN GRADE B+ (ENTERPRISE BACKEND ERP & XENDIT QRIS)',
+      recommendations: 'Kelompok 7 Kelas R5C dinyatakan lulus evaluasi KP dengan Grade B+ (83/100). Pertahankan kualitas arsitektur backend ERP ini; tambahkan halaman Syarat & Ketentuan, Kebijakan Privasi, Blog, & Retur (RMA) jika ingin menyempurnakan skor ke Grade A saat sidang.'
     }
   },
 

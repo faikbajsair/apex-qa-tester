@@ -440,6 +440,15 @@
     "note": "Tangkapan layar halaman masuk (entry URL NERF Toko Bangunan mengarahkan pengunjung ke masuk.php).",
     "capturedAt": "2026-12-05"
   },
+  "project-r5c-kelompok-7": {
+    "id": "project-r5c-kelompok-7",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-7.jpg",
+    "finalUrl": "https://anita-aya-ahit-ab701b.subhub.tr/project_atk_jahit/pelanggan/index.php",
+    "pageTitle": "Toko ATK & Alat Jahit",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
   "project-r5c-kelompok-8": {
     "id": "project-r5c-kelompok-8",
     "status": "CAPTURED",
