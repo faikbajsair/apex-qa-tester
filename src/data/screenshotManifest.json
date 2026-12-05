@@ -422,6 +422,15 @@
     "note": "Tangkapan layar halaman masuk (storefront ChocoLush mengarahkan pengunjung publik ke login.php).",
     "capturedAt": "2026-12-05"
   },
+  "project-r5c-kelompok-4": {
+    "id": "project-r5c-kelompok-4",
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5c-kelompok-4.jpg",
+    "finalUrl": "https://pizzaagazaa.xo.je/?i=1",
+    "pageTitle": "Pizza Gaza - Toko Pizza",
+    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
+    "capturedAt": "2026-12-05"
+  },
   "project-r5c-kelompok-5": {
     "id": "project-r5c-kelompok-5",
     "status": "CAPTURED",

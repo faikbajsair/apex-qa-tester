@@ -1756,6 +1756,52 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
+  if (projectId === 'project-r5c-kelompok-4') {
+    // Kelas R5C - Kelompok 4 (PizzaGaza Toko Pizza): 76 / 100 - Grade B+
+    const res = createBase(80, 'Audit Live & Repo PizzaGaza (pizzaagazaa.xo.je): Portal User & Admin aktif dengan CMS lengkap; catatan chat.php 403 di hosting & celah keamanan PHP Native.');
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Beranda live bersih (6/6 gambar OK, 0 broken) dengan hero pizza, menu favorit stok live, navigasi & footer lengkap.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 90, note: 'Halaman tentangkami.php lengkap memaparkan profil brand, cerita, & komitmen layanan.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 60, note: 'Tautan email (mailto:pizzagaza@gmail.com) ada di footer, namun rute chat.php Bantuan/CS mengembalikan 403 Forbidden di InfinityFree.' };
+    res.fe_faq = { status: 'PASSED', score: 85, note: 'Bagian FAQ interaktif (<details>/<summary>) tersedia di blog.php#faq.' };
+    res.fe_terms = { status: 'PASSED', score: 90, note: 'Halaman syaratketentuan.php lengkap tersedia di header dan footer.' };
+    res.fe_privacy = { status: 'PASSED', score: 90, note: 'Halaman kebijakanprivasi.php lengkap beserta rincian perlindungan data pengguna.' };
+    res.fe_testimoni = { status: 'PASSED', score: 88, note: 'Rating bintang (1-5) & ulasan tersimpan di tabel ulasan (detail.php) serta dimoderasi via admin/edit_ulasan.php.' };
+    res.fe_blog = { status: 'PASSED', score: 90, note: 'Halaman blog.php dinamis dikelola lewat CMS admin/kelola_artikel.php (upload gambar sampul & filter kategori).' };
+    res.fe_promo = { status: 'PASSED', score: 88, note: 'Halaman promo.php aktif menampilkan kode voucher (PIZZAGAZA20, HEMAT15K, dll.) siap pakai di checkout.' };
+    res.fe_wishlist = { status: 'PASSED', score: 88, note: 'Halaman wishlist.php berfungsi untuk menyimpan pizza favorit dan menghapusnya.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 85, note: 'Halaman profile.php & edit_profile.php aktif untuk kelola nama, HP, dan alamat pengiriman; belum tersedia form ganti password.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 92, note: 'Halaman pesanan.php aktif dengan daftar riwayat transaksi & kartu pelacakan order aktif (#62).' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 88, note: 'Pilihan COD serta Transfer Bank Mandiri, BCA, BRI, dan BNI tersedia pada halaman checkout.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 85, note: 'Pilihan kurir instan GoSend (+Rp 15.000) & GrabExpress (+Rp 12.000) terhitung dinamis ke total belanja.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 90, note: 'Katalog menu.php (14 gambar OK) mendukung pencarian, stok live, & varian ukuran (Small/Medium/Large) di detail.php.' };
+    res.fe_keranjang = { status: 'PASSED', score: 90, note: 'Alur keranjang (cart.php, add_cart.php, update_cart.php, remove_cart.php) berfungsi lengkap.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 70, note: 'Konfirmasi metode COD/Transfer berjalan, namun belum ada upload bukti bayar maupun payment gateway.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 88, note: 'Mendukung COD (Bayar di Tempat) serta kurir instan GoSend dan GrabExpress.' };
+    res.fe_checkout = { status: 'PARTIAL', score: 72, note: 'Form checkout lengkap (ongkir, promo, catatan), namun checkout.php masih mempercayai input POST total_final dari klien tanpa validasi promo server-side.' };
+    res.erp_produk = { status: 'PASSED', score: 86, note: 'CRUD menu di admin/menu.php, tambah_menu.php, edit_menu.php, & hapus_menu.php aktif dengan upload gambar pizza.' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 62, note: 'Dashboard menampilkan total pelanggan (2) dan data pemesan di admin/pesanan.php, tanpa halaman CRUD Pelanggan terpisah.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 58, note: 'Opsi ongkir kurir tersimpan pada checkout.php & kebijakanpengiriman.php, belum ada CRUD tarif kurir di admin.' };
+    res.erp_pembayaran = { status: 'PARTIAL', score: 62, note: 'Status pembayaran & status order dikelola admin, belum ada modul verifikasi bukti transfer khusus.' };
+    res.erp_stok = { status: 'PARTIAL', score: 72, note: 'Stok per produk dapat diubah di edit_menu dan otomatis berkurang saat checkout, belum ada tabel mutasi stok & peringatan stok habis.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 55, note: 'Kategori tersedia pada modul Blog (Tips & Kuliner, Cerita Menu, Berita Toko), belum ada CRUD kategori produk pizza.' };
+    res.erp_pesanan = { status: 'PASSED', score: 90, note: 'Halaman admin/pesanan.php terverifikasi live (16 pesanan, update status Pending/Diproses/Dikirim/Selesai/Batal memakai prepared statement).' };
+    res.erp_pengembalian = { status: 'PARTIAL', score: 40, note: 'Tersedia halaman kebijakanpembatalan.php & status Batal di admin, belum ada modul pengajuan retur/refund (RMA).' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 88, note: 'Halaman pesanan.php menyajikan pelacakan visual 4 tahap (Diterima -> Dipanggang -> Diantar -> Selesai).' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 68, note: 'RBAC memisahkan role admin & pelanggan, namun login.php masih menyertakan fallback MD5 lama & belum ada manajemen user di admin.' };
+    res.erp_pengaturan_website = { status: 'PARTIAL', score: 45, note: 'CMS Blog & Ulasan aktif di admin, belum ada panel pengaturan logo/favicon/identitas toko terpusat.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 86, note: 'Halaman admin/laporan_penjualan.php lengkap dengan filter tanggal/status, total pendapatan, ekspor Excel (.xls), & cetak PDF.' };
+    res.erp_crm = { status: 'MISSING', score: 0, note: 'Rute admin/chat.php mengembalikan 403 Forbidden di InfinityFree dan belum ada manajemen leads/segmentasi CRM.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 78, note: 'Dashboard Admin memiliki kartu KPI (Rp 553.000, 16 pesanan), grafik Chart.js 7 hari, menu populer, & statistik rating; tanpa analitik kunjungan web.' };
+    res.ux_responsif = { status: 'PASSED', score: 88, note: 'Tata letak storefront dan admin panel dengan sidebar gelap responsif dan modern.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 90, note: 'Estetika merah-putih kuliner konsisten, 0 gambar rusak di beranda, & kartu menu rapi.' };
+    res.ux_intuitif = { status: 'PASSED', score: 86, note: 'Navigasi katalog, varian ukuran pizza, promo voucher, dan pelacakan 4 tahap sangat jelas.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 86, note: 'Kalkulasi subtotal/ongkir/diskon real-time di checkout serta progres status di pesanan.php sangat informatif.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 82, note: 'Checkout mengurangi stok di tabel menu (stok >= $jumlah), walau belum memakai SQL transaction.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 78, note: 'Update status dari admin/pesanan.php langsung memperbarui tracker 4 tahap di pesanan.php pelanggan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 85, note: 'Setiap order otomatis teragregasi ke KPI pendapatan dashboard, grafik Chart.js 7 hari, dan ekspor laporan_penjualan.php.' };
+    return res;
+  }
+
   if (projectId === 'project-r5c-kelompok-5') {
     // Kelas R5C - Kelompok 5 (NERF Toko Bangunan): 62 / 100 - Grade C
     const res = createBase(78, 'Audit Live & Repo NERF (nerf.xo.je): Repo PHP/SQL lengkap, namun koneksi DB beranda live error ke localhost XAMPP & password Admin gagal.');
@@ -6125,6 +6171,106 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'DITERIMA BERSYARAT — GRADE B (WAJIB PERBAIKI KEAMANAN MD5/SQLI & BUKA HALAMAN DEPAN PUBLIK)',
       recommendations: 'Segera ganti hash MD5 ke password_hash(), terapkan prepared statements di seluruh file PHP, buka halaman etalase publik agar tamu bisa melihat katalog sebelum login, dan tambahkan modul Kategori serta Retur.'
+    }
+  },
+
+  // 6d-2. Kelas R5C - Kelompok 4 (PizzaGaza)
+  {
+    id: 'project-r5c-kelompok-4',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5C',
+    groupNumber: 'Kelompok 4',
+    studentName: 'Kelas R5C - Kelompok 4 (PizzaGaza: Nabila, Rizky, Zahra, Maura)',
+    studentNim: '202433500146 / 147 / 148 / 149',
+    teamMembers: [
+      { nim: '202433500146', name: 'Nabila Shouqi Anzamzami', role: 'Ketua / Lead Developer' },
+      { nim: '202433500147', name: 'Rizky Faturrachman', role: 'Anggota Pengembang' },
+      { nim: '202433500148', name: 'Zahra Salsabila', role: 'Anggota Pengembang' },
+      { nim: '202433500149', name: 'Maura Wilaudy Shaqina', role: 'Anggota Pengembang' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026 / Semester 5',
+    projectName: 'PizzaGaza (Sistem Informasi E-Commerce & Manajemen Pemesanan Toko Pizza)',
+    targetUrl: 'https://pizzaagazaa.xo.je/',
+    adminUrl: 'https://pizzaagazaa.xo.je/admin/index.php',
+    orderUrl: 'https://pizzaagazaa.xo.je/menu.php',
+    portals: [
+      { title: 'Storefront PizzaGaza', url: 'https://pizzaagazaa.xo.je/', badge: 'InfinityFree SSL' },
+      { title: 'Admin ERP Panel', url: 'https://pizzaagazaa.xo.je/admin/index.php', badge: 'Admin Dashboard' },
+      { title: 'Repositori GitHub', url: 'https://github.com/nabilashouqi21/PizzaGaza.git', badge: 'Source Code' }
+    ],
+    demoCredentials: {
+      admin: { username: 'admin@pizza.com', password: 'admin123' },
+      user: { username: 'nurul@gmail.com', password: '12345678' }
+    },
+    githubRepoUrl: 'https://github.com/nabilashouqi21/PizzaGaza.git',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native & MySQL',
+    evaluationDate: '2026-12-05',
+    scores: generateGroupSpecificScores('project-r5c-kelompok-4', 'PizzaGaza Toko Pizza'),
+    lecturerNotes: 'Audit Live & Repo 5 Desember 2026: Storefront PizzaGaza (pizzaagazaa.xo.je) & panel Admin terverifikasi aktif untuk kedua role (User nurul@gmail.com & Admin admin@pizza.com). Halaman Slide 1–2 terimplementasi rapi: Beranda (6/6 gambar OK), Menu (14/14 gambar OK), Detail ukuran Small/Medium/Large + Ulasan DB, Cart/Checkout (GoSend/GrabExpress, COD/Bank Transfer, voucher PIZZAGAZA20/HEMAT15K), Promo, Wishlist, Blog + FAQ accordion, Tentang Kami, Profil, Pelacakan 4 tahap, serta Syarat/Privasi/Pengiriman/Pembatalan. Di panel Admin tersedia Dashboard KPI (16 order, Rp 553.000, Chart.js 7 hari), Kelola Menu, Kelola Pesanan (prepared statements), Laporan Penjualan + ekspor Excel/PDF, Moderasi Ulasan, & CMS Artikel. Temuan utama yang perlu diperbaiki: (1) chat.php & admin/chat.php mengembalikan 403 Forbidden di InfinityFree; (2) checkout.php membaca $_POST["total_final"] dari hidden input klien tanpa validasi voucher server-side; (3) config.php repo masih localhost tanpa dump .sql; (4) masih ada fallback MD5 di login.php & query string mentah di sebagian file.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 73,
+      classification: 'Kolaborasi AI Terstruktur pada Storefront & Backoffice PHP (73%)',
+      summaryAnalysis: 'Repositori nabilashouqi21/PizzaGaza memiliki struktur fitur yang kaya untuk aplikasi PHP Native—meliputi CMS Blog/FAQ, moderasi ulasan di admin/edit_ulasan.php, ekspor Excel/PDF di admin/laporan_penjualan.php, dan UI admin sidebar gelap berbasis FontAwesome/Chart.js. Perbedaan gaya koding antara file baru (memakai SHOW COLUMNS + mysqli_prepare) dengan file inti lama (query mysqli langsung & hidden input total_final) menunjukkan pengembangan bertahap dibantu AI yang masih membutuhkan penyeragaman keamanan backend.',
+      featureBreakdown: [
+        {
+          feature: 'Storefront Kuliner, Halaman Kebijakan & CMS Blog/FAQ',
+          aiPercentage: 76,
+          indicator: 'Halaman blog.php, promo.php, wishlist.php, serta 4 halaman kebijakan layanan tersusun seragam dan responsif.',
+          whatAiDid: 'Membantu merancang UI storefront, akordeon FAQ, dan skrip salin voucher promo.'
+        },
+        {
+          feature: 'Admin Analytics, Laporan Excel/PDF & Moderasi Ulasan',
+          aiPercentage: 72,
+          indicator: 'admin/laporan_penjualan.php dan admin/edit_ulasan.php menggunakan mysqli_prepare & SHOW COLUMNS dinamis.',
+          whatAiDid: 'Membantu menyusun filter tanggal laporan, ekspor HTML-table ke .xls, dan grafik Chart.js.'
+        },
+        {
+          feature: 'Autentikasi, Checkout & Manajemen Stok/Order',
+          aiPercentage: 70,
+          indicator: 'login.php mendukung password_verify plus fallback md5(); checkout.php mempercayai input POST total_final.',
+          whatAiDid: 'Menyusun kalkulasi diskon/ongkir JS di checkout serta update status order 4 tahap.'
+        }
+      ],
+      dosenAdvice: 'Secara kelengkapan fitur dan tampilan, PizzaGaza sudah masuk kategori baik (Grade B+). Sebelum sidang KP, kalian wajib membenahi 3 hal krusial berikut: (1) Hitung ulang total harga & validasi kode promo murni di sisi server (PHP) pada checkout.php jangan mengambil nilai hidden input total_final dari browser; (2) Hilangkan fallback MD5 dan seragamkan seluruh query PHP memakai prepared statement + begin_transaction; (3) Perbaiki error 403 Forbidden pada chat.php/admin/chat.php di InfinityFree.',
+      homeworkScope: [
+        {
+          topic: 'Perbaikan Keamanan Checkout Server-Side & Hapus Fallback MD5',
+          description: 'Ubah checkout.php agar menghitung ulang subtotal + ongkir - diskon langsung dari database/server (abaikan $_POST[total_final]), tambahkan mysqli_begin_transaction, dan hapus cabang md5() pada login.php.',
+          guidingQuestions: 'Apa risiko keamanan jika checkout.php langsung menyimpan $_POST["total_final"] dari hidden input HTML ke tabel orders?'
+        },
+        {
+          topic: 'Audit Hosting InfinityFree (chat.php 403) & Export Skema SQL',
+          description: 'Sertakan berkas pizza_store.sql di GitHub tanpa kredensial produksi serta cari penyebab 403 Forbidden pada chat.php di InfinityFree (misalnya aturan WAF nama file atau permission).',
+          guidingQuestions: 'Mengapa file laporan_penjualan.php sudah aman dengan mysqli_prepare sementara edit_menu.php masih rawan?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi e-commerce toko pizza "PizzaGaza" karya Kelompok 4 Kelas R5C meraih nilai 76 / 100 (Grade B+ — 26 Tuntas, 13 Sebagian, 1 Belum Ada). Baik portal pelanggan (nurul@gmail.com) maupun panel admin (admin@pizza.com) aktif berjalan di InfinityFree (pizzaagazaa.xo.je) dengan fitur e-commerce Slide 1–2 lengkap, pelacakan pesanan 4 tahap, CMS Artikel/Blog, moderasi Ulasan, serta Laporan Penjualan ekspor Excel/PDF. Nilai belum menembus Grade A karena kendala 403 pada chat.php, celah security hidden input total_final di checkout.php, fallback MD5, serta belum tersedianya modul Pelanggan, Kategori Menu, RMA, dan Pengaturan Website di admin.',
+      businessModelEvaluation: 'Proses bisnis pemesanan pizza sudah natural dan sesuai UMKM F&B: varian ukuran Small/Medium/Large, stok per varian menu, catatan pesanan, kode promo, kurir instan GoSend/GrabExpress, serta halaman kebijakan pengiriman & pembatalan.',
+      technicalArchitectureEvaluation: 'PHP Native + MySQL berjalan mulus dengan 0 gambar rusak di beranda/menu. Repositori GitHub nabilashouqi21/PizzaGaza dapat diaudit dan menunjukkan penggunaan mysqli_prepare pada modul laporan/artikel/pesanan, namun masih terdapat campuran query langsung, ketiadaan CSRF token, fallback MD5 di login.php, kepercayaan input total_final di checkout.php, serta ketiadaan file dump .sql di repo.',
+      strengths: [
+        'Portal Storefront, Pelanggan (nurul@gmail.com), dan Admin (admin@pizza.com) seluruhnya aktif live dan terverifikasi penuh',
+        'Fitur Slide 1–2 sangat lengkap: Beranda, Menu (14/14 gambar OK), Detail Varian & Ulasan DB, Promo, Wishlist, Blog CMS, FAQ akordeon, 4 halaman Kebijakan, serta Tracker 4 tahap di pesanan.php',
+        'Admin Backoffice dilengkapi KPI Dashboard (Chart.js 7 hari), Kelola Menu CRUD, Status Pesanan 4 tahap, Moderasi Ulasan, CMS Blog, serta Laporan Penjualan dengan ekspor Excel (.xls) & cetak PDF',
+        'Repositori GitHub publik tersedia dan beberapa modul admin baru sudah menerapkan mysqli_prepare dengan baik'
+      ],
+      weaknesses: [
+        'Rute fitur Bantuan / Live Chat (chat.php dan admin/chat.php) mengembalikan 403 Forbidden di hosting live InfinityFree',
+        'Celah keamanan pada checkout.php: mengambil $_POST["total_final"] dari hidden field browser tanpa kalkulasi ulang server-side serta belum memakai SQL transaction',
+        'Keamanan campuran: login.php masih memiliki fallback md5(), sebagian file belum memakai prepared statement/CSRF, dan repo GitHub belum menyertakan file .sql database',
+        'Modul ERP backoffice khusus Pelanggan, Manajemen Kategori Menu, Manajemen Kurir, Pengaturan Toko, CRM Leads, dan RMA Pengembalian belum tersedia'
+      ],
+      finalVerdict: 'DITERIMA — GRADE B+ (SIAP SIDANG DENGAN REKOMENDASI PERBAIKAN KEAMANAN CHECKOUT & CHAT.PHP)',
+      recommendations: 'Kelompok 4 Kelas R5C dinyatakan lulus evaluasi KP dengan Grade B+ (76/100). Wajib memperbaiki validasi server-side total_final di checkout.php, mengatasi 403 pada chat.php di InfinityFree, menghapus fallback MD5, dan melampirkan dump SQL di GitHub sebelum sidang.'
     }
   },
 
