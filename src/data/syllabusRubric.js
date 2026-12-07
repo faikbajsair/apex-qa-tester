@@ -663,60 +663,60 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
-  if (projectId === 'project-s5a-kelompok-4') {
-    // Kelas S5A - Kelompok 4 (Pitu Pilates): 73 / 100 - Grade B
+  if (projectId === 'project-s5a-kelompok-9') {
+    // Kelas S5A - Kelompok 9 (Pitu Pilates): 76 / 100 - Grade B+ (Update dengan Repo GitHub richaaulia08-cpu/pitu)
     const res = createBase(0, 'Belum dapat diverifikasi langsung.');
     // Section 1: Frontend 1
-    res.fe_beranda = { status: 'PASSED', score: 94, note: 'Landing page PITU Studio aktif di https://pitu.site.je dengan jadwal besok live & indikator kuota 7 bed reformer (0 broken images).' };
+    res.fe_beranda = { status: 'PASSED', score: 94, note: 'Landing page PITU Studio aktif di https://pitu.site.je dengan jadwal real-time & indikator kuota 7 bed reformer (4/4 gambar OK).' };
     res.fe_tentang_kami = { status: 'PASSED', score: 88, note: 'Profil studio (Reformer & chair, Area private Cadillac, Lobi, Kranggan Bekasi) serta halaman Instruktur (coaches.php) tersaji rapi.' };
     res.fe_kontak_kami = { status: 'PARTIAL', score: 75, note: 'Halaman kontak (kontak.php) memuat alamat lengkap, jam buka, email, dan CTA WhatsApp, namun belum ada form pesan maupun Google Maps embed.' };
     res.fe_faq = { status: 'PASSED', score: 90, note: 'Halaman FAQ khusus (faq.php) aktif membahas aturan booking, studio, dan kelas pemula.' };
     res.fe_terms = { status: 'PASSED', score: 92, note: 'Halaman Syarat & Ketentuan (syarat_ketentuan.php) sangat lengkap mencakup reservasi, pindah jadwal H-24 jam, dan retur merchandise.' };
     res.fe_privacy = { status: 'PARTIAL', score: 70, note: 'Kebijakan privasi data member tercantum di butir 4 syarat_ketentuan.php, belum memiliki halaman privasi.php terpisah.' };
-    res.fe_testimoni = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman atau bagian testimoni pelanggan (testimoni.php 404).' };
-    res.fe_blog = { status: 'PASSED', score: 88, note: 'Halaman Edukasi (edukasi.php) aktif menyajikan artikel/bacaan seputar manfaat reformer pilates dan koreksi postur.' };
-    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Promo/Voucher terpisah (promo.php 404); diskon paket ditampilkan langsung di tabel harga.' };
+    res.fe_testimoni = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman atau bagian testimoni pelanggan.' };
+    res.fe_blog = { status: 'PASSED', score: 88, note: 'Halaman Edukasi (edukasi.php) aktif menyajikan artikel seputar manfaat reformer pilates dan koreksi postur.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Promo/Voucher terpisah; potongan harga paket ditampilkan langsung di tabel harga.' };
     res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur simpan kelas/merchandise favorit (Wishlist).' };
 
     // Section 2: Frontend 2
-    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 72, note: 'Registrasi member (daftar.php) & login (login.php) aktif memantau sisa sesi paket, namun akun demo user ("richa") gagal login karena input mewajibkan format email.' };
-    res.fe_riwayat_pesanan = { status: 'PASSED', score: 82, note: 'Portal member menyediakan daftar riwayat booking, status pembayaran, serta sisa sesi & masa berlaku paket.' };
-    res.fe_pembayaran_info = { status: 'PASSED', score: 84, note: 'Alur status pembayaran jelas (Menunggu Pembayaran → Menunggu Verifikasi → Lunas setelah diverifikasi admin).' };
-    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 75, note: 'Adaptasi layanan kelas studio + merchandise: jadwal pilih bed reformer real-time aktif, sementara aturan kirim merchandise 1×24 jam tercantum di S&K.' };
-    res.fe_katalog_produk = { status: 'PASSED', score: 94, note: 'Halaman Kelas & Harga (katalog.php) terstruktur sangat rapi: Reformer Group, Private Single, Private Duet dengan 4 paket sesi + jadwal instruktur.' };
-    res.fe_keranjang = { status: 'PASSED', score: 82, note: 'Alur booking langsung dari slot jam (booking.php?tipe=Reguler&tgl=...&jam=...) berjalan mulus.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 72, note: 'Mendukung upload bukti transfer & cek status pembayaran, namun masih verifikasi admin manual (belum gateway API otomatis).' };
-    res.fe_delivery_cod = { status: 'PARTIAL', score: 70, note: 'Adaptasi jasa kelas pilates (konfirmasi booking studio + pengiriman merchandise kurir/ambil di studio Kranggan).' };
-    res.fe_checkout = { status: 'PASSED', score: 85, note: 'Form reservasi tanggal, jam sesi, & paket sesi tersedia langsung dari jadwal beranda dan katalog.' };
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 70, note: 'Registrasi (proses_daftar.php memakai password_hash) & profil.php memantau sisa sesi, namun login live richa/richa@gmail.com ditolak ("Password salah!").' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 85, note: 'Kode riwayat.php di GitHub lengkap menghitung urutan sesi kuota paket (3/5/10 sesi) & badge status Lunas/Pending/Batal.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 88, note: 'Halaman bayar.php & upload_bukti.php menampilkan QRIS Studio, status Menunggu Pembayaran → Menunggu Verifikasi → Lunas.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 75, note: 'Adaptasi layanan studio + merchandise: slot jadwal 7 bed aktif serta status packing/pengiriman tersedia.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 94, note: 'Halaman Kelas & Harga (katalog.php) terstruktur sangat rapi: Reformer Group, Private Single, Private Duet + 4 paket sesi + jadwal 6 coach.' };
+    res.fe_keranjang = { status: 'PASSED', score: 82, note: 'Alur booking langsung dari slot jam (booking.php & form_booking_lanjutan.php) berjalan terstruktur.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 76, note: 'upload_bukti.php mendukung unggah JPG/PNG/PDF, namun verifikasi admin masih manual & mkdir 0777 tanpa cek MIME ketat.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 72, note: 'Adaptasi booking studio & pengiriman merchandise (packing.php + pengiriman.php terverifikasi di repo).' };
+    res.fe_checkout = { status: 'PASSED', score: 86, note: 'booking.php memvalidasi sisa kuota 7 bed per jam, menentukan Coach otomatis (tentukanCoachBooking), & memotong kuota paket_member.' };
 
-    // Section 3: Backend ERP 1 (Admin login credentials failed live check -> partial verification)
-    res.erp_produk = { status: 'PARTIAL', score: 70, note: 'Data paket & jadwal kelas tampil dinamis di frontend dari MySQL; panel admin terkunci (kredensial admin/rfqp4gDdpKpZ gagal saat diuji: Password salah).' };
-    res.erp_pelanggan = { status: 'PARTIAL', score: 68, note: 'Data member & paket sesi aktif di MySQL (daftar.php terhubung DB), detail modul admin belum dapat diakses karena password admin salah.' };
-    res.erp_pengiriman = { status: 'PARTIAL', score: 65, note: 'Aturan pengiriman merchandise & jadwal sesi ada di S&K, manajemen pengirimannya di admin belum dapat diverifikasi.' };
-    res.erp_pembayaran = { status: 'PARTIAL', score: 72, note: 'Alur verifikasi bukti transfer oleh admin didokumentasikan pada login.php & syarat_ketentuan.php, panel verifikasi belum bisa dibuka.' };
-    res.erp_stok = { status: 'PASSED', score: 86, note: 'Kuota 7 bed reformer per sesi jam (08.00–18.00) tampil dinamis ("sisa 7") dan otomatis menjaga kapasitas kelas.' };
-    res.erp_kategori = { status: 'PASSED', score: 84, note: 'Kategorisasi layanan terpisah rapi: Reformer Group, Private Single, Private Duet beserta 6 instruktur.' };
-    res.erp_pesanan = { status: 'PARTIAL', score: 70, note: 'Transaksi booking dengan 3 status berjalan di sisi member; daftar antrean order admin terkunci kredensial salah.' };
+    // Section 3: Backend ERP 1 (Terverifikasi di repo GitHub, namun login live admin gagal)
+    res.erp_produk = { status: 'PASSED', score: 82, note: 'CRUD admin/produk.php, tambah_produk.php, edit_produk.php, & hapus_produk.php lengkap di GitHub (catatan: query mysqli langsung tanpa prepared statement).' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 76, note: 'Halaman admin/pelanggan.php terverifikasi di GitHub (daftar + hapus member), namun login live admin masih gagal.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 80, note: 'Modul admin/packing.php & admin/pengiriman.php lengkap di GitHub mengelola status packing & penyerahan/pengiriman.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 82, note: 'Modul admin/pembayaran.php & edit_pembayaran.php di GitHub mengelola verifikasi Lunas + deduplikasi tagihan paket multi-sesi.' };
+    res.erp_stok = { status: 'PASSED', score: 88, note: 'admin/stok.php di GitHub memiliki generator jadwal_kelas & kapasitas 7 bed reformer per coach dan jam operasional.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 70, note: 'Kategorisasi layanan terstruktur (Reguler, Private Single, Private Duet, Coach), belum ada CRUD kategori dinamis.' };
+    res.erp_pesanan = { status: 'PASSED', score: 82, note: 'admin/pesanan.php & tabel booking_sesi terverifikasi lengkap di GitHub.' };
 
     // Section 4: Backend ERP 2
-    res.erp_pengembalian = { status: 'PARTIAL', score: 65, note: 'Kebijakan reschedule H-24 jam & retur merchandise cacat tersedia di S&K via WhatsApp admin, belum fitur pengajuan RMA mandiri di web.' };
-    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 65, note: 'Status pembayaran & booking dipantau di dashboard member setelah login; rute lacak.php publik belum tersedia.' };
-    res.erp_users_admin = { status: 'PASSED', score: 84, note: 'Portal https://pitu.site.je/admin/ terlindungi autentikasi sesi terpisah dan menolak password keliru dengan pesan aman.' };
-    res.erp_pengaturan_website = { status: 'PARTIAL', score: 65, note: 'Informasi studio konsisten di seluruh halaman, namun menu pengaturan web admin belum terverifikasi.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 60, note: 'Rekapitulasi transaksi keuangan admin belum dapat diverifikasi karena kredensial admin gagal login dan tanpa repo GitHub.' };
-    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Pencatatan nomor WhatsApp & sisa paket member tersimpan, belum ada modul CRM analitik yang terverifikasi.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 60, note: 'Analitik kunjungan/pendapatan di admin belum dapat diaudit akibat gagal login admin dan ketiadaan repo GitHub.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 80, note: 'Tersedia modul khusus admin/retur.php & tabel retur di GitHub untuk verifikasi pengajuan reschedule/pembatalan sesi.' };
+    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 74, note: 'Status booking & pembayaran dipantau di riwayat.php & upload_bukti.php, belum ada halaman lacak publik.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 66, note: 'admin/daftar_admin.php & login memakai password_hash/password_verify, tetapi kredensial live admin & richa gagal ("Password salah!") serta nihil prepared statement.' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Pengaturan Website terpusat di folder admin/.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 84, note: 'admin/laporan.php terverifikasi di GitHub dengan filter periode (Semua/Bulan Ini/Bulan Lalu/Range Tanggal), sorting, & rekap pendapatan Lunas.' };
+    res.erp_crm = { status: 'PARTIAL', score: 68, note: 'Label CRM di admin/pelanggan.php menampilkan data kontak member, belum ada modul leads/riwayat interaksi.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 74, note: 'admin/dashboard.php & laporan.php menyajikan KPI omset, total transaksi, & pesanan pending, belum dilengkapi grafik tren.' };
 
     // Section 5: UI/UX
-    res.ux_responsif = { status: 'PASSED', score: 90, note: 'Layout Bootstrap 5 sangat bersih dan responsif di desktop maupun perangkat mobile.' };
-    res.ux_ui_bersih = { status: 'PASSED', score: 94, note: 'Desain boutique studio (palet maroon #4A1C1C & cream hangat, kartu jadwal bed 7 lingkaran) sangat estetis dan menenangkan.' };
+    res.ux_responsif = { status: 'PASSED', score: 90, note: 'Layout Bootstrap 5 & CSS custom sangat bersih dan responsif di desktop maupun perangkat mobile.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 94, note: 'Desain boutique studio (maroon #421619 & cream hangat, kartu jadwal 7 bed) sangat estetis dan menenangkan.' };
     res.ux_intuitif = { status: 'PASSED', score: 92, note: 'Alur satu klik langsung dari jam kosong ("Ketuk jam untuk langsung booking") sangat intuitif bagi peserta.' };
     res.ux_informasi_jelas = { status: 'PASSED', score: 90, note: 'Harga per sesi, batas masa berlaku paket (30/45/60 hari), dan aturan studio dijelaskan sangat komunikatif.' };
 
     // Section 6: ERP Integrations
-    res.erp_sync_inventaris = { status: 'PASSED', score: 86, note: 'Kuota 7 bed reformer per slot jam dan sisa sesi paket member terhubung otomatis ke database.' };
-    res.erp_sync_logistik = { status: 'PARTIAL', score: 70, note: 'Adaptasi Digital Fulfillment studio + merchandise: jadwal sesi & cek status member ada, namun manajemen check-in/admin belum terverifikasi.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 68, note: 'Sinkronisasi status Lunas member → laporan keuangan admin belum dapat diverifikasi langsung.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 84, note: 'booking.php memeriksa kuota 7 bed per slot dan memotong sisa_sesi paket_member di database (catatan: perlu begin_transaction).' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 80, note: 'Integrasi jadwal shift coach otomatis + modul packing & pengiriman + reschedule retur terverifikasi di kode sumber.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 82, note: 'Status Lunas dari admin/pembayaran.php otomatis terakumulasi ke total omset dashboard & filter periode admin/laporan.php.' };
     return res;
   }
 
@@ -4127,14 +4127,14 @@ const RAW_PRESET_PROJECTS = [
     }
   },
 
-  // 1c-2. Kelas S5A - Kelompok 4 (Pitu Pilates)
+  // 1c-2. Kelas S5A - Kelompok 9 (Pitu Pilates)
   {
-    id: 'project-s5a-kelompok-4',
+    id: 'project-s5a-kelompok-9',
     isGroup: true,
     groupType: 'Kerja Praktik (KP)',
     classGroup: 'Kelas S5A',
-    groupNumber: 'Kelompok 4',
-    studentName: 'Kelas S5A - Kelompok 4 (Pitu Pilates: Kemas Rusydi, Richa, Dava)',
+    groupNumber: 'Kelompok 9',
+    studentName: 'Kelas S5A - Kelompok 9 (Pitu Pilates: Kemas Rusydi, Richa, Dava)',
     studentNim: '202433500117 / 143 / 122',
     teamMembers: [
       { nim: '202433500117', name: 'Kemas Rusydi Abdul Rauf' },
@@ -4143,31 +4143,32 @@ const RAW_PRESET_PROJECTS = [
     ],
     courseName: 'Kerja Praktik (KP)',
     prodi: 'Sistem Informasi',
-    academicYear: '2026/2027 / Semester 5',
+    academicYear: 'Semester 5 / 2026',
     projectName: 'Pitu Pilates (Sistem Informasi Booking & Paket Kelas Reformer Pilates Studio)',
-    targetUrl: 'https://pitu.site.je',
-    adminUrl: 'https://pitu.site.je/admin/',
-    orderUrl: 'https://pitu.site.je/katalog.php',
+    targetUrl: 'http://pitu.site.je',
+    adminUrl: 'http://pitu.site.je/admin/',
+    orderUrl: 'http://pitu.site.je/katalog.php',
     portals: [
-      { title: 'Storefront PITU Studio', url: 'https://pitu.site.je/', badge: 'InfinityFree SSL' },
-      { title: 'Login Member PITU', url: 'https://pitu.site.je/login.php', badge: 'User Portal' },
-      { title: 'Admin Panel Login', url: 'https://pitu.site.je/admin/', badge: 'Admin ERP' }
+      { title: 'Storefront PITU Studio', url: 'http://pitu.site.je', badge: 'InfinityFree Live' },
+      { title: 'Login Member PITU', url: 'http://pitu.site.je/login.php', badge: 'User Portal' },
+      { title: 'Admin Panel Login', url: 'http://pitu.site.je/admin/', badge: 'Admin ERP' },
+      { title: 'Repositori GitHub', url: 'https://github.com/richaaulia08-cpu/pitu', badge: 'Source Code' }
     ],
     demoCredentials: {
-      admin: { username: 'admin', password: 'rfqp4gDdpKpZ' },
-      user: { username: 'richa (form login butuh email)', password: 'dQbAvxZMkBnt' }
+      admin: { username: 'admin', password: 'rfqp4gDdpKpZ (ditolak live: Password salah)' },
+      user: { username: 'richa / richa@gmail.com', password: 'dQbAvxZMkBnt (ditolak live: Password salah)' }
     },
-    githubRepoUrl: '',
+    githubRepoUrl: 'https://github.com/richaaulia08-cpu/pitu',
     hostingPlatform: 'InfinityFree',
-    framework: 'PHP Native, Bootstrap 5, MySQL',
-    evaluationDate: '2026-12-01',
-    scores: generateGroupSpecificScores('project-s5a-kelompok-4', 'Pitu Pilates Studio'),
-    lecturerNotes: 'Audit Live 1 Desember 2026: Website frontend PITU Pilates Studio (https://pitu.site.je) memiliki desain UI/UX yang sangat bersih, manusiawi, dan kontekstual (jadwal real-time kapasitas 7 bed reformer, halaman Instruktur, Edukasi, FAQ, Katalog 3 jenis kelas × 4 paket, serta Syarat & Ketentuan yang rinci). Namun terdapat 3 catatan penting saat pengujian: (1) kredensial admin "admin / rfqp4gDdpKpZ" gagal login ("Password yang Anda masukkan salah!") dan akun user "richa" tidak berbentuk email padahal form login memakai input type="email", sehingga modul internal ERP admin belum dapat diaudit; (2) tidak ada repositori GitHub publik; dan (3) halaman Testimoni, Promo, serta Privasi terpisah belum tersedia.',
+    framework: 'PHP Native + Bootstrap 5, MySQL (11 Tabel)',
+    evaluationDate: '2026-12-08',
+    scores: generateGroupSpecificScores('project-s5a-kelompok-9', 'Pitu Pilates Studio'),
+    lecturerNotes: 'Audit Update 8 Desember 2026 (Kelompok 9 S5A): Selamat—repositori GitHub publik (richaaulia08-cpu/pitu) beserta skema MySQL 11 tabel (pitu_pilates.sql) kini sudah tersedia dan teraudit penuh! Seluruh modul ERP belakang layar (dashboard.php, produk.php, stok.php generator jadwal, pelanggan.php, pembayaran.php, packing.php, pengiriman.php, retur.php, & laporan.php) serta fitur member (booking 7 bed otomatis pilih coach, kuota paket_member 3/5/10 sesi, bayar.php QRIS + upload_bukti.php, profil.php, & riwayat.php) nyata terimplementasi menggunakan password_hash(). Catatan krusial tersisa sebelum sidang: (1) Kredensial demo live di InfinityFree (richa/richa@gmail.com -> dQbAvxZMkBnt dan admin -> rfqp4gDdpKpZ) masih mengembalikan "Password yang Anda masukkan salah!"; (2) Query SQL masih memakai string interpolation mysqli_query tanpa prepared statement/CSRF/begin_transaction; (3) Halaman Testimoni, Promo, Privasi terpisah, & Pengaturan Website Admin belum tersedia.',
     vulnerabilities: [],
     aiAudit: {
       overallPercentage: 70,
-      classification: 'Kombinasi AI & Kustomisasi Domain Studio yang Baik (High-Moderate AI-Assisted, 70%)',
-      summaryAnalysis: 'Aplikasi Pitu Pilates (PITU Studio Kranggan, Bekasi) menunjukkan kustomisasi domain bisnis pilates yang sangat natural—terlihat pada penamaan 6 instruktur (Coach Wiwi, Coach Sulis), visualisasi kuota 7 bed reformer, dan copywriting berbahasa Indonesia yang hangat serta tidak kaku. Generative AI terdeteksi membantu perancangan template PHP Native + Bootstrap 5, validasi pendaftaran member, dan struktur login terpisah user/admin. Ketiadaan repositori GitHub dan kegagalan login admin membatasi verifikasi kode sumber backend.',
+      classification: 'Kombinasi AI & Kustomisasi Domain Studio yang Matang (High-Moderate AI-Assisted, 70%)',
+      summaryAnalysis: 'Repositori richaaulia08-cpu/pitu memperlihatkan kustomisasi domain Reformer Pilates yang kuat: penentuan coach otomatis berdasarkan hari/jam (tentukanCoachBooking), generator jadwal 7 bed (admin/stok.php), deduplikasi tagihan paket multi-sesi (admin/pembayaran.php), serta modul reschedule admin/retur.php dengan 11 tabel MySQL. AI membantu mempercepat pembuatan panel ERP admin dan styling Bootstrap 5, sementara keamanan backend masih perlu diperketat dengan prepared statements dan CSRF token.',
       featureBreakdown: [
         {
           feature: 'Landing Page, Visualisasi 7 Bed & Katalog Paket (index.php, katalog.php)',
@@ -4176,34 +4177,29 @@ const RAW_PRESET_PROJECTS = [
           whatAiDid: 'Membantu menyusun layout responsif tabel paket (1, 3, 5, 10 sesi) dan tombol booking cepat per jam.'
         },
         {
-          feature: 'Halaman Instruktur, Edukasi, FAQ & Syarat Ketentuan',
+          feature: 'Logika Booking Kuota Bed, Coach Otomatis & Paket Member (booking.php, profil.php)',
           aiPercentage: 70,
-          indicator: 'Struktur multi-halaman PHP terpisah dengan konsistensi header/footer dan konten studio yang terperinci.',
-          whatAiDid: 'Menyusun struktur halaman edukasi pilates, accordion FAQ, dan S&K reservasi/merchandise.'
+          indicator: 'booking.php memiliki fallback dinamis SHOW COLUMNS, validasi maksimal 7 peserta, serta pengecekan sisa_sesi paket_member.',
+          whatAiDid: 'Membantu menyusun fungsi pemetaan jadwal instruktur dan penghitungan masa berlaku 30/45/60 hari.'
         },
         {
-          feature: 'Sistem Autentikasi User & Admin (/login.php, /admin/)',
+          feature: 'Backoffice ERP Admin Lengkap (/admin/* & pitu_pilates.sql)',
           aiPercentage: 72,
-          indicator: 'Form login email (type="email") untuk customer dan username untuk admin dengan pemisahan sesi standar PHP.',
-          whatAiDid: 'Menghasilkan modul registrasi/login user serta gerbang autentikasi panel admin.'
+          indicator: 'Mencakup produk, stok, pelanggan, pembayaran, packing, pengiriman, retur, daftar_admin, & laporan dengan password_hash.',
+          whatAiDid: 'Menghasilkan antarmuka tabel ERP maroon (#421619), filter periode laporan.php, dan auto-create table migrasi.'
         }
       ],
-      dosenAdvice: 'Secara tampilan dan perancangan bisnis studio pilates, karya kalian sudah sangat enak dilihat dan terasa realistis (bukan sekadar template generik). Namun agar nilai bisa naik ke A pada saat sidang: pastikan kredensial admin & user yang diserahkan benar-benar dapat dipakai masuk untuk menguji modul ERP di dalamnya, unggah kode program + struktur database ke GitHub publik, dan pahami penuh logika pengurangan kuota 7 bed serta masa aktif paket (30/45/60 hari) di kode PHP & MySQL tanpa bantuan AI.',
+      dosenAdvice: 'Selamat atas kelengkapan repositori GitHub kalian! Terlihat modul ERP di backend sebenarnya sudah lengkap (hingga Retur, Packing, & Generator Jadwal). Namun agar siap sidang dan bisa mendapat nilai A: (1) SEGERA reset/cocokkan password akun admin & richa@gmail.com di database InfinityFree agar dapat diverifikasi masuk secara live oleh penguji; (2) Ganti query mysqli_query langsung menjadi mysqli_prepare (prepared statements) serta tambahkan CSRF token; (3) Lengkapi Testimoni, Promo, & Pengaturan Website Admin.',
       homeworkScope: [
         {
-          topic: 'Validasi Kredensial Login & Sinkronisasi Kuota Bed Reformer',
-          description: 'Periksa kembali data akun admin/user di tabel database (pastikan hash password sesuai dan format login user memakai email lengkap) serta kuasai query pengecekan sisa 7 bed per slot jam.',
-          guidingQuestions: 'Bagaimana query SQL di backend memastikan satu jam kelas (misal 08.00) tidak menerima lebih dari 7 orang peserta?'
+          topic: 'Sinkronisasi Password Database Live & Keamanan Prepared Statements',
+          description: 'Pastikan hash bcrypt pada tabel admin & pelanggan di hosting sesuai dengan kredensial demo (dan periksa mengapa form login.php bertipe email sementara data tertulis username "richa"), lalu migrasikan query SQL ke mysqli_prepare + begin_transaction.',
+          guidingQuestions: 'Mengapa richa@gmail.com maupun admin ditolak "Password yang Anda masukkan salah!" saat login di hosting live, dan bagaimana cara aman melakukan query SQL tanpa SQL Injection?'
         },
         {
-          topic: 'Pelacakan Sisa Sesi Paket & Masa Berlaku (30 / 45 / 60 Hari)',
-          description: 'Pelajari bagaimana paket 3/5/10 sesi memotong saldo sesi member tiap kali booking Lunas dan otomatis menonaktifkan paket jika melewati tanggal kedaluwarsa.',
-          guidingQuestions: 'Tabel apa saja yang terhubung antara transaksi pembelian paket dan booking jadwal kelas?'
-        },
-        {
-          topic: 'Publikasi Repositori GitHub & Kelengkapan Modul Slide 1–4 ERP',
-          description: 'Unggah source code ke GitHub publik (dengan dump SQL tersanitasi) serta lengkapi halaman Testimoni, Promo, Kebijakan Privasi terpisah, dan modul Laporan Keuangan / CRM di Admin.',
-          guidingQuestions: 'Bagaimana memisahkan laporan pendapatan paket kelas dengan laporan keuangan operasional studio di panel admin?'
+          topic: 'Pelacakan Sisa Sesi Paket, Auto-Jadwal & Retur/Reschedule',
+          description: 'Kuasai alur sinkronisasi tabel booking_sesi, jadwal_kelas, paket_member, dan retur saat pelanggan melakukan reschedule atau admin memverifikasi pembayaran Lunas.',
+          guidingQuestions: 'Bagaimana admin/pembayaran.php mendeteksi booking paket multi-sesi agar tidak dihitung sebagai tagihan baru?'
         }
       ]
     },
@@ -4211,22 +4207,22 @@ const RAW_PRESET_PROJECTS = [
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Aplikasi "Pitu Pilates (PITU Studio)" karya Kelompok 4 Kelas S5A (Kemas Rusydi Abdul Rauf, Richa Aulia, Dava Al farizi) yang di-hosting di https://pitu.site.je meraih skor awal 73 / 100 (Grade B — 18 Tuntas, 19 Sebagian, 3 Belum Ada). Antarmuka publik storefront sangat kuat dan meyakinkan (jadwal 7 bed reformer real-time, 3 kategori kelas × 4 paket sesi, 6 instruktur, Edukasi, FAQ, S&K lengkap), namun skor tertahan karena gagalnya verifikasi login admin/user, ketiadaan repositori GitHub publik, serta belum adanya Testimoni & Promo.',
-      businessModelEvaluation: 'Pemodelan bisnis studio Reformer Pilates sangat matang: menggabungkan booking jadwal berbasis slot kapasitas terbatas (7 bed), sistem kuota paket sesi berbatas waktu (30/45/60 hari), sesi private Single/Duet, hingga aturan pengiriman merchandise studio.',
-      technicalArchitectureEvaluation: 'Aplikasi PHP Native + Bootstrap 5 + MySQL berjalan lancar di InfinityFree tanpa error PHP maupun gambar rusak. Sayangnya karena password admin yang dikumpulkan salah ("Password yang Anda masukkan salah!") dan tanpa repositori GitHub, verifikasi keamanan kode dan kelengkapan modul ERP internal admin belum dapat dilakukan secara penuh.',
+      executiveSummary: 'Setelah pembaruan Kelompok 9 Kelas S5A menyertakan repositori GitHub publik (https://github.com/richaaulia08-cpu/pitu), nilai "Pitu Pilates" meningkat menjadi 76 / 100 (Grade B+ — 24 Tuntas, 12 Sebagian, 4 Belum Ada). Audit kode sumber memverifikasi keberadaan lengkap modul member (booking 7 bed + auto-coach + paket_member + upload_bukti QRIS + profil/riwayat) maupun panel admin ERP (produk, stok jadwal, pelanggan, pembayaran, packing, pengiriman, retur, & laporan filter periode) dengan 11 tabel MySQL. Nilai belum menyentuh Grade A karena kredensial demo live (admin & richa) masih ditolak saat pengujian di pitu.site.je, masih absennya prepared statements/CSRF, serta belum tersedianya Testimoni, Promo, & Pengaturan Website Admin.',
+      businessModelEvaluation: 'Pemodelan bisnis studio Reformer Pilates sangat matang: menggabungkan booking jadwal berbasis slot kapasitas terbatas (7 bed), sistem kuota paket sesi berbatas waktu (30/45/60 hari), penentuan instruktur otomatis sesuai shift, hingga alur reschedule/retur.',
+      technicalArchitectureEvaluation: 'Storefront pitu.site.je berjalan bersih tanpa broken image dengan UI/UX boutique studio yang sangat rapi. Di GitHub, kode memakai password_hash/password_verify & 11 tabel SQL lengkap, namun masih memakai mysqli_query interpolasi string tanpa prepared statement maupun CSRF token, serta password pada database produksi InfinityFree belum sesuai dengan kredensial yang dilaporkan.',
       strengths: [
-        'Desain UI/UX boutique studio (maroon & cream hangat) sangat estetis, responsif, dan bebas dari gambar/link rusak di beranda',
-        'Model bisnis pilates sangat mendetail dengan indikator slot 7 bed reformer real-time dan 4 tingkatan paket sesi',
-        'Halaman Edukasi (edukasi.php), FAQ (faq.php), Instruktur (coaches.php), serta Syarat & Ketentuan sudah lengkap dan natural',
-        'Sudah live HTTPS di InfinityFree (https://pitu.site.je) dan gerbang login admin terlindungi autentikasi'
+        'Desain UI/UX boutique studio (maroon & cream hangat) sangat estetis, responsif, dan bebas gambar rusak (4/4 OK di beranda)',
+        'Repositori GitHub publik lengkap beserta 11 tabel pitu_pilates.sql, logika 7 bed reformer, penjadwalan instruktur otomatis, & saldo sesi paket member',
+        'Modul Admin ERP lengkap teraudit di source code mencakup Manajemen Produk, Stok/Jadwal, Pelanggan, Pembayaran, Packing, Pengiriman, Retur, & Laporan Keuangan berfilter',
+        'Halaman Edukasi, FAQ, Instruktur, serta Syarat & Ketentuan tertulis sangat lengkap dan kontekstual'
       ],
       weaknesses: [
-        'Kredensial demo bermasalah: password admin ("rfqp4gDdpKpZ") ditolak ("Password yang Anda masukkan salah!") dan akun user hanya tertulis "richa" padahal login memerlukan format email',
-        'Tidak ada repositori GitHub publik sehingga audit kode PHP & keamanan database (SQL Injection / CSRF / password_hash) belum dapat dijalankan',
-        'Halaman Testimoni, Promo/Voucher, dan Kebijakan Privasi terpisah belum tersedia; pembayaran masih menunggu konfirmasi admin manual'
+        'Kredensial demo live di InfinityFree (admin / rfqp4gDdpKpZ dan richa@gmail.com / dQbAvxZMkBnt) masih ditolak pesan "Password yang Anda masukkan salah!" saat diuji langsung',
+        'Keamanan backend PHP Native masih menggunakan mysqli_query dengan interpolasi variabel tanpa prepared statements, CSRF token, maupun SQL transaction',
+        'Halaman Testimoni, Promo/Voucher, Kebijakan Privasi terpisah, dan Pengaturan Website Admin belum tersedia'
       ],
-      finalVerdict: 'DITERIMA — GRADE B (BAIK, WAJIB PERBAIKI KREDENSIAL LOGIN ADMIN & UPLOAD REPO GITHUB)',
-      recommendations: 'Kelompok 4 dinyatakan memenuhi kelayakan awal (Nilai 73, Grade B). Agar dapat diaudit ulang menuju nilai A sebelum sidang: (1) kirimkan kredensial admin dan email+password user yang valid, (2) unggah source code + struktur database ke GitHub publik, dan (3) tambahkan modul Testimoni, Promo, serta verifikasi modul Laporan Keuangan & CRM Admin.'
+      finalVerdict: 'BAIK SEKALI — DITERIMA DENGAN GRADE B+ (REPO TERVERIFIKASI, SINKRONKAN PASSWORD LIVE & PREPARED STATEMENT)',
+      recommendations: 'Kelompok 9 Kelas S5A naik ke Nilai 76 (Grade B+) berkat publikasi repositori GitHub & kelengkapan modul ERP. Sebelum sidang KP: (1) pastikan password admin & member di database hosting pitu.site.je cocok dengan akun demo, (2) terapkan mysqli_prepare + CSRF, dan (3) tambahkan Testimoni & Promo jika ingin mengejar Grade A.'
     }
   },
 
