@@ -663,6 +663,63 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
+  if (projectId === 'project-s5a-kelompok-4') {
+    // Kelas S5A - Kelompok 4 (Palem58 Coffee & Resto): 60 / 100 - Grade C (15 Passed, 13 Partial, 12 Missing)
+    const res = createBase(0, 'Belum tersedia pada aplikasi.');
+    // Section 1: Frontend 1 (15%)
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Halaman menu digital QR (palem58cafe.fwh.is/cafe-menu) bersih bertema espresso #4b2e20 & cream, filter kategori aktif, 11 menu tampil (11/12 gambar OK; EsJeruk.jpeg gagal dimuat).' };
+    res.fe_tentang_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman atau bagian Tentang Kami / profil kafe.' };
+    res.fe_kontak_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kontak Kami, formulir pesan, ataupun Google Maps.' };
+    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat & Ketentuan.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi.' };
+    res.fe_testimoni = { status: 'MISSING', score: 0, note: 'Belum tersedia bagian ulasan atau testimoni pelanggan.' };
+    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman artikel atau promo berita.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Promo / kode voucher.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur Wishlist.' };
+
+    // Section 2: Frontend 2 (20%)
+    res.fe_pengaturan_akun = { status: 'MISSING', score: 0, note: 'Pemesanan QR bersifat guest self-service tanpa registrasi/akun pelanggan.' };
+    res.fe_riwayat_pesanan = { status: 'PARTIAL', score: 55, note: 'Tersedia halaman sukses pesanan (checkout.php?sukses=ID) & lacak status (status.php?id=ID), belum ada daftar riwayat transaksi akun member.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 82, note: 'checkout.php menampilkan pilihan pembayaran QRIS (scan Qris.jpeg) serta Bayar di Kasir.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 75, note: 'Adaptasi restoran/kafe: pemilihan mode Dine In (validasi nomor meja wajib) atau Take Away tanpa kurir eksternal.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 88, note: 'Katalog menu lengkap (Makanan, Coffee, Non-Coffee) dengan foto, deskripsi, harga, label Sold Out, dan filter kategori JS; catatan: foto EsJeruk.jpeg broken.' };
+    res.fe_keranjang = { status: 'PASSED', score: 92, note: 'Modal catatan khusus per item (bukaCatatan) serta halaman keranjang.php (tambah/kurangi/hapus via PHP session) berfungsi sangat baik.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 68, note: 'Menampilkan gambar QRIS statis untuk pembayaran mandiri; konfirmasi status Sudah Dibayar diverifikasi manual oleh kasir di admin.php.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 75, note: 'Mendukung opsi pembayaran langsung di Kasir (setara pay-at-counter) serta pengambilan Take Away / antar meja Dine In.' };
+    res.fe_checkout = { status: 'PASSED', score: 88, note: 'checkout.php memvalidasi input nama, jenis pesanan, meja kondisional, metode bayar, dan menyimpan ke pesanan & detail_pesanan memakai mysqli_prepare.' };
+
+    // Section 3: Backend ERP 1 (20%)
+    res.erp_produk = { status: 'PASSED', score: 92, note: 'CRUD kelola_menu.php lengkap dengan mysqli_prepare, validasi MIME gambar getimagesize (<=3MB), status Tersedia/Sold Out, & proteksi hapus jika menu sudah masuk detail_pesanan.' };
+    res.erp_pelanggan = { status: 'PARTIAL', score: 50, note: 'Data nama_pelanggan dan no_meja terekam di tabel pesanan (#1 s.d. #58 live), namun belum ada tabel master pelanggan maupun pencarian riwayat member.' };
+    res.erp_pengiriman = { status: 'PARTIAL', score: 65, note: 'Menangani alur pemenuhan Dine In / Take Away beserta progres Menunggu → Diproses → Selesai dan tiket dapur (struk_admin.php).' };
+    res.erp_pembayaran = { status: 'PASSED', score: 85, note: 'admin.php mengelola verifikasi Belum Dibayar → Sudah Dibayar yang menjadi syarat cetak struk pembeli resmi (bill.php).' };
+    res.erp_stok = { status: 'PARTIAL', score: 60, note: 'Menyediakan toggle status Tersedia / Sold Out (teruji aktif pada Americano ice/Hot), belum dilengkapi angka kuantitas stok maupun low-stock alert.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 60, note: 'Mendukung 3 kategori (Makanan, Coffee, Non-Coffee), namun daftar kategori masih hardcoded di HTML tanpa tabel CRUD kategori.' };
+    res.erp_pesanan = { status: 'PASSED', score: 90, note: 'admin.php menampilkan seluruh 58 pesanan live dengan update status bayar/progres, tiket dapur struk_admin.php (lengkap dengan catatan item), dan bill.php.' };
+
+    // Section 4: Backend ERP 2 (20%)
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum tersedia modul pembatalan pesanan atau retur/refund di panel admin.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 82, note: 'Halaman status.php?id=ID menampilkan stepper 3 tahap real-time (Menunggu → Diproses → Selesai) serta tautan struk.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 72, note: 'login.php (adminpalem58) berhasil masuk live dengan password_verify + mysqli_prepare + session_regenerate_id; catatan: setup_admin.php & config.php DB masih ada di repo publik dan belum ada multi-role.' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Pengaturan Website Admin (logo, QRIS, profil kafe).' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 62, note: 'admin.php menghitung Total Pendapatan Dibayar secara real-time (live Rp 586.000), belum ada laporan filter tanggal/periode maupun ekspor.' };
+    res.erp_crm = { status: 'PARTIAL', score: 45, note: 'Meski judul menonjolkan CRM, fitur baru mencakup pencatatan nama pelanggan, catatan preferensi item, & status pesanan; belum ada profil member, poin loyalitas, atau umpan balik pelanggan.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 58, note: 'Menyajikan 4 kartu KPI ringkasan (11 Menu, 58 Pesanan, 19 Diproses, Rp 586.000), belum ada grafik tren penjualan atau menu terlaris.' };
+
+    // Section 5: UI/UX (10%)
+    res.ux_responsif = { status: 'PASSED', score: 88, note: 'Responsif di layar ponsel & desktop dengan @media rules dan tabel admin scrollable.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 86, note: 'Palet espresso #4b2e20 & cream hangat sangat cocok untuk kafe (1 gambar rusak EsJeruk.jpeg perlu diperbaiki).' };
+    res.ux_intuitif = { status: 'PASSED', score: 88, note: 'Alur pesan QR meja (pilih kategori → + Tambah + catatan → Keranjang → Checkout → Status) sangat ringkas dan cepat dipahami.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 84, note: 'Harga, deskripsi, badge Sold Out, progres 3 langkah, dan output yang disanitasi htmlspecialchars() (payload XSS #57 aman) jelas.' };
+
+    // Section 6: ERP Integrations (15%)
+    res.erp_sync_inventaris = { status: 'PARTIAL', score: 65, note: 'Integritas referensial menu <-> detail_pesanan terjaga (cegah hapus menu terpakai & blokir item Sold Out), belum ada pemotongan angka stok otomatis.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 82, note: 'Pesanan checkout otomatis masuk ke dashboard kasir/dapur (admin.php + struk_admin.php) dan menyinkronkan status ke status.php pelanggan.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 84, note: 'Pelunasan status Sudah Dibayar di admin.php otomatis memperbarui total omset dashboard dan membuka cetak struk resmi bill.php.' };
+    return res;
+  }
+
   if (projectId === 'project-s5a-kelompok-9') {
     // Kelas S5A - Kelompok 9 (Pitu Pilates): 76 / 100 - Grade B+ (Update dengan Repo GitHub richaaulia08-cpu/pitu)
     const res = createBase(0, 'Belum dapat diverifikasi langsung.');
@@ -4124,6 +4181,104 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'DITERIMA DENGAN CATATAN WAJIB SERAHKAN REPOSITORI GITHUB',
       recommendations: 'Kelompok 3 dinyatakan lulus evaluasi fungsional (Nilai 77, Grade B+). Mahasiswa diwajibkan segera mengunggah source code ke GitHub sebelum pelaksanaan sidang.'
+    }
+  },
+
+  // 1c-1b. Kelas S5A - Kelompok 4 (Palém58 Caffe & Resto)
+  {
+    id: 'project-s5a-kelompok-4',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas S5A',
+    groupNumber: 'Kelompok 4',
+    studentName: 'Kelas S5A - Kelompok 4 (Palém58: Adinda, Mutiara, Aldilah, Rendi)',
+    studentNim: '202433500051 / 057 / 058 / 047',
+    teamMembers: [
+      { nim: '202433500051', name: 'Adinda Fasya Rahda' },
+      { nim: '202433500057', name: 'Mutiara Ramadhani' },
+      { nim: '202433500058', name: 'Aldilah Rizki yoga' },
+      { nim: '202433500047', name: 'Rendi Hadi Praja' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2026/2027 / Semester 5',
+    projectName: 'Perancangan Website Menu Digital Berbasis QR Code sebagai Media Pendukung CRM (Palém58 Coffee & Resto)',
+    targetUrl: 'https://palem58cafe.fwh.is/cafe-menu',
+    adminUrl: 'https://palem58cafe.fwh.is/cafe-menu/admin.php',
+    orderUrl: 'https://palem58cafe.fwh.is/cafe-menu',
+    portals: [
+      { title: 'Menu Digital QR (Pelanggan)', url: 'https://palem58cafe.fwh.is/cafe-menu', badge: 'Live Web' },
+      { title: 'Backoffice Kasir / Admin', url: 'https://palem58cafe.fwh.is/cafe-menu/admin.php', badge: 'Admin ERP' }
+    ],
+    demoCredentials: {
+      admin: { username: 'adminpalem58', password: 'palem585858' }
+    },
+    githubRepoUrl: 'https://github.com/dndafsyaa23-hub/website-palem58',
+    hostingPlatform: 'InfinityFree (fwh.is)',
+    framework: 'PHP Native & MySQL (phpMyAdmin)',
+    evaluationDate: '2026-12-08',
+    scores: generateGroupSpecificScores('project-s5a-kelompok-4', 'Palém58 Coffee & Resto'),
+    lecturerNotes: 'Audit langsung & source code GitHub (dndafsyaa23-hub/website-palem58) pada 8 Desember 2026: Website aktif di palem58cafe.fwh.is/cafe-menu dengan 11 menu, fitur keranjang catatan per item, checkout Dine In/Take Away (QRIS/Kasir), dan pelacakan status 3 tahap (status.php). Login adminpalem58 berhasil masuk live menampilkan 58 pesanan nyata (Rp 586.000 pendapatan terkonfirmasi), CRUD kelola_menu.php aman, serta proteksi XSS htmlspecialchars() bekerja. Kelemahan utama: minim halaman Frontend umum (Tentang Kami/Kontak/FAQ/Testimoni/Promo), modul CRM baru sekadar catatan nama meja (belum ada riwayat/poin member/ulasan), masih ada 1 gambar rusak (EsJeruk.jpeg), serta file setup_admin.php & config.php kredensial DB tersimpan terbuka di repo GitHub tanpa file .sql migrasi.',
+    vulnerabilities: [],
+    aiAudit: {
+      overallPercentage: 70,
+      classification: 'Kombinasi AI & Kustomisasi Operasional Kafe (High-Moderate AI-Assisted, 70%)',
+      summaryAnalysis: 'Repositori dndafsyaa23-hub/website-palem58 memadukan pola kode PHP Native yang cukup rapi (prepared statement pada login/checkout/kelola_menu, password_verify, sanitasi htmlspecialchars, dan MIME validation gambar) dengan penyesuaian alur kasir kafe Palém58 (tiket dapur struk_admin.php, struk lunas bill.php, dan status progres 3 tahap).',
+      featureBreakdown: [
+        {
+          feature: 'Menu Digital QR, Modal Catatan & Keranjang Session (index.php, keranjang.php)',
+          aiPercentage: 68,
+          indicator: 'Grid CSS bertema kopi espresso dan popup JS catatan khusus item yang tersimpan dalam PHP session.',
+          whatAiDid: 'Membantu menyusun struktur kartu menu responsif dan handler session keranjang.'
+        },
+        {
+          feature: 'Checkout, QRIS, Status Real-Time & Struk (checkout.php, status.php, bill.php)',
+          aiPercentage: 70,
+          indicator: 'Prepared statement INSERT pesanan + detail_pesanan, gating bill.php berdasarkan status Sudah Dibayar, serta stepper progress.',
+          whatAiDid: 'Membantu membuat templat halaman sukses, stepper status, dan tampilan cetak struk.'
+        },
+        {
+          feature: 'Panel Admin Kasir & CRUD Menu Aman (admin.php, kelola_menu.php)',
+          aiPercentage: 72,
+          indicator: 'Dashboard 4 KPI (Total Menu, Pesanan, Diproses, Pendapatan), update status dual-dropdown, & validasi getimagesize upload gambar.',
+          whatAiDid: 'Menghasilkan layout tabel pesanan admin dengan Google Fonts Playfair Display / DM Sans dan validasi upload gambar.'
+        }
+      ],
+      dosenAdvice: 'Secara fungsional inti kasir, QR ordering, dan praktik keamanan dasar PHP (password_verify, prepared statements di CRUD/login/checkout, & htmlspecialchars), aplikasi kalian sudah berjalan sangat baik secara live! Namun karena judul penelitian menonjolkan CRM (Customer Relationship Management), kalian wajib melengkapi sisi relasi pelanggan (seperti form testimoni/ulasan pelanggan, profil member/riwayat kunjungan, atau promo loyalitas) serta segera hapus tes.php, setup_admin.php, dan pisahkan kredensial config.php (.env) dari GitHub publik sebelum sidang.',
+      homeworkScope: [
+        {
+          topic: 'Penguatan Fitur CRM Sesuai Judul Tugas Akhir / KP',
+          description: 'Jelaskan bagaimana menu digital QR mendukung CRM lebih dari sekadar mencatat nama dan nomor meja (misalnya data repeat order pelanggan, preferensi rasa, feedback kepuasan, dan promo pelanggan).',
+          guidingQuestions: 'Jika penguji bertanya di mana letak modul CRM yang tertulis pada judul proyek, fitur nyata apa yang bisa ditunjukkan dan apa rencana pengembangannya?'
+        },
+        {
+          topic: 'Keamanan Kredensial & Hardening PHP Native',
+          description: 'Pahami risiko mengunggah password database InfinityFree di config.php ke GitHub publik, membiarkan setup_admin.php aktif, serta pentingnya mengekspor skema database .sql ke repositori.',
+          guidingQuestions: 'Mengapa config.php tidak boleh di-push mentah ke GitHub publik dan mengapa file detail_pesanan.php/checkout.php sebaiknya membungkus dua INSERT dalam mysqli_begin_transaction?'
+        }
+      ]
+    },
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Hasil evaluasi langsung di https://palem58cafe.fwh.is/cafe-menu serta audit repositori GitHub https://github.com/dndafsyaa23-hub/website-palem58 menempatkan "Palém58 Coffee & Resto" dari Kelompok 4 Kelas S5A pada skor 60 / 100 (Grade C — 15 Tuntas, 13 Sebagian, 12 Belum Ada). Alur operasional QR ordering (menu kategori, catatan item, keranjang session, checkout Dine In/Take Away, pembayaran QRIS/Kasir, tiket dapur struk_admin.php, struk pembeli bill.php, serta status.php) berfungsi nyata secara live bersama panel adminpalem58 (tercatat 58 pesanan & Rp 586.000 pendapatan) dengan praktik koding yang cukup aman (mysqli_prepare, password_verify, htmlspecialchars). Namun skor tertahan di Grade C karena 9 halaman Frontend informasional (Tentang Kami, Kontak, FAQ, S&K, Privasi, Testimoni, Blog, Promo, Wishlist) sama sekali belum ada, modul CRM sesuai judul baru sebatas nama pelanggan & catatan pesanan, 1 foto menu (EsJeruk.jpeg) gagal dimuat, serta config.php berisi kredensial DB dan setup_admin.php ikut terbuka di GitHub tanpa file .sql.',
+      businessModelEvaluation: 'Alur digital menu berbasis QR Code untuk kafe/resto Palém58 sangat praktis dipakai operasional nyata: pelanggan pesan dari meja (Dine In / Take Away) beserta catatan khusus, kasir mengonfirmasi pembayaran (QRIS/Kasir) & progres dapur, lalu struk lunas otomatis terbuka. Namun cakupan CRM sesuai judul masih sangat minimal.',
+      technicalArchitectureEvaluation: 'Dari sisi keamanan dasar, login.php, checkout.php, admin.php, dan kelola_menu.php sudah memakai mysqli_prepare, password_verify, dan htmlspecialchars() yang efektif mencegah SQLi/XSS pada form utama (dibuktikan data uji XSS #57 tampil aman). Kekurangannya ada pada 1 gambar rusak (EsJeruk.jpeg), ketiadaan file .sql di repo GitHub, serta ekspos kredensial config.php dan setup_admin.php di repo publik.',
+      strengths: [
+        'Alur pemesanan QR live aktif penuh di palem58cafe.fwh.is/cafe-menu serta login adminpalem58 berhasil masuk memantau 58 pesanan nyata',
+        'Praktik keamanan koding sudah baik: password_hash/verify, session_regenerate_id, mysqli_prepare pada CRUD & transaksi, serta sanitasi XSS htmlspecialchars()',
+        'Pemisahan tiket dapur (struk_admin.php) dengan struk pembeli resmi (bill.php yang terkunci hingga status Sudah Dibayar) sangat realistis untuk operasional kafe',
+        'Validasi upload foto menu pada kelola_menu.php memeriksa getimagesize MIME type dan memproteksi menu yang sudah berelasi dengan detail_pesanan'
+      ],
+      weaknesses: [
+        'Aspek CRM pada judul belum terealisasi optimal: belum ada daftar pelanggan, riwayat/poin loyalitas, testimoni/feedback, maupun halaman promo',
+        'Halaman informasi Frontend standar (Tentang Kami, Kontak, FAQ, Syarat & Ketentuan, Kebijakan Privasi, Testimoni, Promo) belum dibuat',
+        'Satu foto menu (EsJeruk.jpeg) gagal dimuat di beranda (11/12 gambar OK) dan belum tersedia manajemen stok kuantitas/laporan filter tanggal',
+        'File config.php berisi kredensial DB InfinityFree, setup_admin.php, dan tes.php ikut terunggah ke repositori GitHub publik tanpa menyertakan skema database (.sql)'
+      ],
+      finalVerdict: 'CUKUP — PERLU PENAMBAHAN HALAMAN FRONTEND & MODUL CRM SEBELUM SIDANG (GRADE C)',
+      recommendations: 'Kelompok 4 Kelas S5A memperoleh Nilai 60 (Grade C). Kelebihan inti POS/QR ordering dan keamanan prepared statement/XSS sudah baik; sebelum sidang KP wajib: (1) tambahkan halaman Frontend standar & fitur nyata pendukung CRM (testimoni/ulasan pelanggan, profil member/riwayat order, promo/poin loyalitas), (2) perbaiki gambar rusak EsJeruk.jpeg, dan (3) hapus tes.php & setup_admin.php serta amankan kredensial config.php dengan .env dan tambahkan file skema .sql ke GitHub.'
     }
   },
 
