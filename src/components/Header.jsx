@@ -11,13 +11,15 @@ import {
   CheckCircle2,
   Lock,
   LogOut,
-  BrainCircuit
+  BrainCircuit,
+  RefreshCw
 } from 'lucide-react';
 
 export default function Header({ 
   currentProject, 
   onNewProject, 
   onOpenReport, 
+  onSyncPresets,
   activeTab, 
   setActiveTab,
   onLockSession
@@ -60,6 +62,17 @@ export default function Header({
 
           {/* Quick Actions */}
           <div className="flex items-center gap-2.5">
+            {onSyncPresets && (
+              <button
+                onClick={onSyncPresets}
+                title="Sinkronkan nilai resmi terbaru dari server (menimpa cache lokal browser)"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/60 transition-colors shadow-sm"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="hidden lg:inline">Sync Nilai Terbaru</span>
+              </button>
+            )}
+
             <button
               onClick={onNewProject}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors shadow-sm"

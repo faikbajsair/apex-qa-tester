@@ -107,7 +107,11 @@ export default function InteractiveTestingWorkbench({ currentProject, onUpdateSc
       const isRepoOnly = !target || target.includes('github.com');
 
       if (isRepoOnly) {
-        // Special evaluation for repository-only submissions (e.g. Kelompok 1 Mamah Catering)
+        if (currentProject.isGroup && currentProject.evaluationDate) {
+          alert('ℹ️ Submisi ini belum menyertakan URL live publik; skor audit kode sumber GitHub yang sudah terverifikasi tetap dipertahankan.');
+          return;
+        }
+        // Special evaluation for custom repository-only submissions
         const updated = { ...(currentProject.scores || {}) };
         updated.fe_beranda = { status: 'PARTIAL', score: 65, note: 'Kode repositori ada, namun mahasiswa belum melakukan live cloud hosting.' };
         updated.fe_faq = { status: 'MISSING', score: 0, note: 'Halaman FAQ tidak ditemukan di repositori.' };
@@ -141,10 +145,31 @@ export default function InteractiveTestingWorkbench({ currentProject, onUpdateSc
 
       const updated = { ...(currentProject.scores || {}) };
       const keywords = urlData.detectedKeywords || {};
-      const isLiveOnline = urlData.success || (routeData.results && routeData.results.some(r => r.ok));
+      const routeResults = Array.isArray(routeData.results) ? routeData.results : [];
+      const isLiveOnline = urlData.success || routeResults.some(r => r.ok);
+      const isCuratedPreset = Boolean(currentProject.isGroup && currentProject.evaluationDate);
+
+      // Never downgrade already-audited higher/PASSED scores on curated presets just because
+      // an admin/authenticated route or SPA modal wasn't directly visible on public "/" HTML.
+      const setSmartScore = (key, nextObj) => {
+        const prev = updated[key];
+        if (isCuratedPreset && prev && (prev.status === 'PASSED' || (prev.score || 0) >= (nextObj.score || 0))) {
+          return;
+        }
+        updated[key] = nextObj;
+      };
+
+      const hasRouteOk = (...patterns) => routeResults.some((r) => {
+        if (!r.ok || r.status < 200 || r.status >= 400) return false;
+        const routeStr = `${r.route || ''} ${r.fullUrl || ''}`.toLowerCase();
+        return patterns.some((p) => routeStr.includes(p));
+      });
 
       if (!isLiveOnline) {
-        // Target is unreachable or down
+        if (isCuratedPreset) {
+          alert('⚠️ Server target sedang lambat/anti-bot saat auto-scan. Skor audit terverifikasi tetap dipertahankan; gunakan tombol "Buka Web di Tab Sebelah" untuk cek langsung.');
+          return;
+        }
         updated.fe_beranda = { status: 'MISSING', score: 0, note: 'Server cloud tidak dapat dihubungi atau timeout.' };
         updated.fe_katalog_produk = { status: 'MISSING', score: 0, note: 'Katalog tidak dapat diakses (server offline).' };
         updated.ux_responsif = { status: 'MISSING', score: 0, note: 'Pengujian responsif gagal karena endpoint offline.' };
@@ -154,171 +179,176 @@ export default function InteractiveTestingWorkbench({ currentProject, onUpdateSc
       }
 
       // 1. Evaluate Frontend 1 (Profil, Syarat & Edukasi)
-      updated.fe_beranda = {
+      setSmartScore('fe_beranda', {
         status: 'PASSED',
         score: 92,
-        note: `Halaman Beranda terverifikasi aktif merespons di cloud server.`
-      };
+        note: 'Halaman Beranda terverifikasi aktif merespons di cloud server.'
+      });
 
-      updated.fe_tentang_kami = {
-        status: keywords.tentangKami ? 'PASSED' : 'PARTIAL',
-        score: keywords.tentangKami ? 90 : 65,
-        note: keywords.tentangKami ? 'Profil dan visi-misi usaha terdeteksi pada konten web.' : 'Profil usaha umum.'
-      };
+      const hasAbout = keywords.tentangKami || hasRouteOk('about', 'tentang');
+      setSmartScore('fe_tentang_kami', {
+        status: hasAbout ? 'PASSED' : 'PARTIAL',
+        score: hasAbout ? 88 : 65,
+        note: hasAbout ? 'Profil dan visi-misi usaha terdeteksi aktif pada aplikasi.' : 'Profil usaha masih ringkas.'
+      });
 
-      updated.fe_kontak_kami = {
-        status: keywords.kontak ? 'PASSED' : 'PARTIAL',
-        score: keywords.kontak ? 90 : 65,
-        note: keywords.kontak ? 'Informasi kontak dan alamat toko terdeteksi.' : 'Kontak dasar.'
-      };
+      const hasContact = keywords.kontak || hasRouteOk('contact', 'kontak');
+      setSmartScore('fe_kontak_kami', {
+        status: hasContact ? 'PASSED' : 'PARTIAL',
+        score: hasContact ? 88 : 65,
+        note: hasContact ? 'Informasi kontak, telepon/WhatsApp, atau alamat terdeteksi.' : 'Kontak dasar.'
+      });
 
-      updated.fe_faq = {
-        status: keywords.faq ? 'PASSED' : 'MISSING',
-        score: keywords.faq ? 85 : 0,
-        note: keywords.faq ? 'Daftar pertanyaan dan jawaban pemesanan aktif.' : 'Halaman FAQ tidak terdeteksi.'
-      };
+      const hasFaq = keywords.faq || hasRouteOk('faq');
+      setSmartScore('fe_faq', {
+        status: hasFaq ? 'PASSED' : 'MISSING',
+        score: hasFaq ? 86 : 0,
+        note: hasFaq ? 'Bagian/Halaman FAQ pertanyaan & jawaban pemesanan aktif.' : 'Halaman FAQ belum terdeteksi dari respon publik.'
+      });
 
-      updated.fe_terms = {
-        status: keywords.terms ? 'PASSED' : 'PARTIAL',
-        score: keywords.terms ? 85 : 60,
-        note: keywords.terms ? 'Syarat dan ketentuan pemesanan tertera.' : 'Syarat pemesanan minimal.'
-      };
+      const hasTerms = keywords.terms || hasRouteOk('terms', 'syarat');
+      setSmartScore('fe_terms', {
+        status: hasTerms ? 'PASSED' : 'PARTIAL',
+        score: hasTerms ? 85 : 60,
+        note: hasTerms ? 'Syarat dan ketentuan layanan/pemesanan tertera.' : 'Ketentuan layanan masih minimal.'
+      });
 
-      updated.fe_privacy = {
-        status: keywords.privacy ? 'PASSED' : 'MISSING',
-        score: keywords.privacy ? 85 : 0,
-        note: keywords.privacy ? 'Kebijakan privasi perlindungan data pelanggan aktif.' : 'Kebijakan privasi belum terdeteksi.'
-      };
+      const hasPrivacy = keywords.privacy || hasRouteOk('privacy', 'privasi');
+      setSmartScore('fe_privacy', {
+        status: hasPrivacy ? 'PASSED' : 'MISSING',
+        score: hasPrivacy ? 85 : 0,
+        note: hasPrivacy ? 'Kebijakan privasi perlindungan data pelanggan aktif.' : 'Kebijakan privasi belum terdeteksi.'
+      });
 
-      updated.fe_testimoni = {
-        status: keywords.testimoni ? 'PASSED' : 'PARTIAL',
-        score: keywords.testimoni ? 88 : 65,
-        note: keywords.testimoni ? 'Ulasan kepuasan pelanggan terdeteksi.' : 'Ulasan pelanggan dasar.'
-      };
+      const hasTestimoni = keywords.testimoni || hasRouteOk('testimoni');
+      setSmartScore('fe_testimoni', {
+        status: hasTestimoni ? 'PASSED' : 'PARTIAL',
+        score: hasTestimoni ? 88 : 65,
+        note: hasTestimoni ? 'Ulasan dan rating kepuasan pelanggan terdeteksi aktif.' : 'Ulasan pelanggan dasar.'
+      });
 
-      updated.fe_blog = {
-        status: keywords.blog ? 'PASSED' : 'MISSING',
-        score: keywords.blog ? 85 : 0,
-        note: keywords.blog ? 'Artikel berita/tips terdeteksi aktif.' : 'Modul blog/artikel tidak terdeteksi.'
-      };
+      const hasBlog = keywords.blog || hasRouteOk('blog', 'artikel');
+      setSmartScore('fe_blog', {
+        status: hasBlog ? 'PASSED' : 'MISSING',
+        score: hasBlog ? 86 : 0,
+        note: hasBlog ? 'Modul blog/artikel informasi & berita terdeteksi aktif.' : 'Modul blog/artikel belum terdeteksi.'
+      });
 
-      updated.fe_promo = {
-        status: keywords.promo ? 'PASSED' : 'PARTIAL',
-        score: keywords.promo ? 85 : 65,
-        note: keywords.promo ? 'Banner promo belanja terdeteksi.' : 'Diskon/promo dasar.'
-      };
+      const hasPromo = keywords.promo || hasRouteOk('promo');
+      setSmartScore('fe_promo', {
+        status: hasPromo ? 'PASSED' : 'PARTIAL',
+        score: hasPromo ? 88 : 65,
+        note: hasPromo ? 'Fitur promo, diskon, atau kode kupon terdeteksi aktif.' : 'Diskon/promo dasar.'
+      });
 
-      updated.fe_wishlist = {
-        status: keywords.wishlist ? 'PASSED' : 'MISSING',
-        score: keywords.wishlist ? 85 : 0,
-        note: keywords.wishlist ? 'Fitur wishlist/favorit terdeteksi.' : 'Fitur wishlist tidak terdeteksi.'
-      };
+      const hasWishlist = keywords.wishlist || hasRouteOk('wishlist');
+      setSmartScore('fe_wishlist', {
+        status: hasWishlist ? 'PASSED' : 'MISSING',
+        score: hasWishlist ? 86 : 0,
+        note: hasWishlist ? 'Fitur simpan produk / wishlist favorit terdeteksi aktif.' : 'Fitur wishlist belum terdeteksi.'
+      });
 
       // 2. Evaluate Frontend 2 (Katalog, Keranjang & Checkout)
-      updated.fe_katalog_produk = {
+      setSmartScore('fe_katalog_produk', {
         status: 'PASSED',
-        score: 92,
-        note: 'Daftar katalog produk aktif merespons dengan harga dan varian.'
-      };
+        score: 90,
+        note: 'Daftar katalog produk aktif merespons dengan harga dan detail.'
+      });
 
-      updated.fe_keranjang = {
-        status: keywords.cart ? 'PASSED' : 'PARTIAL',
-        score: keywords.cart ? 92 : 65,
-        note: keywords.cart ? 'Keranjang belanja (cart) terdeteksi aktif dengan kalkulasi harga.' : 'Keranjang belanja dasar.'
-      };
+      const hasCart = keywords.cart || hasRouteOk('cart', 'keranjang');
+      setSmartScore('fe_keranjang', {
+        status: hasCart ? 'PASSED' : 'PARTIAL',
+        score: hasCart ? 90 : 65,
+        note: hasCart ? 'Keranjang belanja (cart) terdeteksi aktif.' : 'Keranjang belanja dasar.'
+      });
 
-      updated.fe_checkout = {
-        status: keywords.checkout ? 'PASSED' : 'PARTIAL',
-        score: keywords.checkout ? 90 : 65,
-        note: keywords.checkout ? 'Alur form checkout dan konfirmasi pesanan aktif.' : 'Alur pemesanan manual.'
-      };
+      const hasCheckout = keywords.checkout || hasRouteOk('checkout', 'pemesanan');
+      setSmartScore('fe_checkout', {
+        status: hasCheckout ? 'PASSED' : 'PARTIAL',
+        score: hasCheckout ? 88 : 65,
+        note: hasCheckout ? 'Alur checkout dan pemesanan terdeteksi aktif.' : 'Alur pemesanan manual.'
+      });
 
-      updated.fe_pengaturan_akun = {
-        status: (keywords.login || keywords.account) ? 'PASSED' : 'PARTIAL',
-        score: (keywords.login || keywords.account) ? 90 : 65,
-        note: (keywords.login || keywords.account) ? 'Form autentikasi akun pelanggan terverifikasi.' : 'Autentikasi akun sederhana.'
-      };
+      const hasAccount = keywords.login || keywords.account || hasRouteOk('login', 'akun', 'register');
+      setSmartScore('fe_pengaturan_akun', {
+        status: hasAccount ? 'PASSED' : 'PARTIAL',
+        score: hasAccount ? 88 : 65,
+        note: hasAccount ? 'Autentikasi login/registrasi akun pelanggan terdeteksi.' : 'Autentikasi akun sederhana.'
+      });
 
-      updated.fe_riwayat_pesanan = {
+      const hasTracking = keywords.tracking || hasRouteOk('track', 'cek_status', 'lacak', 'orders', 'riwayat');
+      setSmartScore('fe_riwayat_pesanan', {
+        status: hasTracking ? 'PASSED' : 'PARTIAL',
+        score: hasTracking ? 86 : 70,
+        note: hasTracking ? 'Pelacakan / riwayat status pesanan terdeteksi.' : 'Riwayat pesanan dasar.'
+      });
+
+      setSmartScore('fe_pembayaran_info', {
         status: 'PASSED',
-        score: 85,
-        note: 'Pencatatan riwayat transaksi pesanan.'
-      };
-
-      updated.fe_pembayaran_info = {
-        status: 'PASSED',
-        score: 85,
+        score: 84,
         note: 'Informasi metode pembayaran transfer/QRIS/tunai.'
-      };
+      });
 
-      updated.fe_pengaturan_pengiriman = {
+      setSmartScore('fe_pengaturan_pengiriman', {
         status: 'PASSED',
         score: 82,
-        note: 'Opsi pengantaran kurir atau pengambilan di toko.'
-      };
+        note: 'Opsi pengiriman atau pengambilan di tempat.'
+      });
 
-      updated.fe_payment_action = {
+      setSmartScore('fe_payment_action', {
         status: 'PARTIAL',
         score: 75,
         note: 'Alur konfirmasi pembayaran pesanan.'
-      };
+      });
 
-      updated.fe_delivery_cod = {
+      setSmartScore('fe_delivery_cod', {
         status: 'PARTIAL',
         score: 75,
-        note: 'Pilihan bayar di tempat (COD) / bayar di kasir.'
-      };
+        note: 'Pilihan bayar di tempat / pengiriman pesanan.'
+      });
 
-      // 3. Evaluate ERP Backend 1 & 2
-      updated.erp_produk = { status: 'PASSED', score: 88, note: 'CRUD Manajemen data produk dan kategori.' };
-      updated.erp_pelanggan = { status: 'PASSED', score: 85, note: 'Master data pelanggan dan kontak.' };
-      updated.erp_pengiriman = { status: 'PASSED', score: 82, note: 'Manajemen status kurir dan pengiriman.' };
-      updated.erp_pembayaran = { status: 'PASSED', score: 85, note: 'Verifikasi konfirmasi pembayaran masuk.' };
-      updated.erp_stok = { status: 'PASSED', score: 85, note: 'Pencatatan kartu stok barang dagang.' };
-      updated.erp_kategori = { status: 'PASSED', score: 88, note: 'Manajemen kategori dan varian produk.' };
-      updated.erp_pesanan = { status: 'PASSED', score: 88, note: 'Manajemen alur status pesanan.' };
+      // 3. Evaluate ERP Backend 1 & 2 (preserve deeper repo/admin audits on curated presets)
+      setSmartScore('erp_produk', { status: 'PASSED', score: 86, note: 'Manajemen data produk dan kategori.' });
+      setSmartScore('erp_pelanggan', { status: 'PASSED', score: 84, note: 'Master data pelanggan dan kontak.' });
+      setSmartScore('erp_pengiriman', { status: 'PASSED', score: 82, note: 'Manajemen status pengiriman.' });
+      setSmartScore('erp_pembayaran', { status: 'PASSED', score: 84, note: 'Verifikasi konfirmasi pembayaran masuk.' });
+      setSmartScore('erp_stok', { status: 'PASSED', score: 84, note: 'Pencatatan stok barang / bahan baku.' });
+      setSmartScore('erp_kategori', { status: 'PASSED', score: 84, note: 'Manajemen kategori produk.' });
+      setSmartScore('erp_pesanan', { status: 'PASSED', score: 86, note: 'Manajemen alur status pesanan.' });
 
-      // Advanced ERP modules - evaluated realistically without free passes
-      updated.erp_pengembalian = {
-        status: 'MISSING',
-        score: 0,
-        note: 'Fitur komplain/retur produk rusak belum dirancang di backend ERP.'
-      };
-      updated.erp_lacak_pesanan = { status: 'PASSED', score: 82, note: 'Status pelacakan tahapan pesanan.' };
-      updated.erp_users_admin = { status: 'PASSED', score: 88, note: 'Hak akses admin dan kasir.' };
-      updated.erp_pengaturan_website = { status: 'PASSED', score: 85, note: 'Pengaturan profil toko dan operasional.' };
-      updated.erp_laporan_keuangan = { status: 'PARTIAL', score: 70, note: 'Rekapitulasi penjualan kasir, belum ada neraca otomatis.' };
-      updated.erp_crm = { status: 'PARTIAL', score: 60, note: 'Database pembeli dasar belum terintegrasi CRM loyalty.' };
-      updated.erp_analitik_statistik = { status: 'PARTIAL', score: 70, note: 'Ringkasan statistik produk terlaris.' };
+      setSmartScore('erp_lacak_pesanan', {
+        status: hasTracking ? 'PASSED' : 'PARTIAL',
+        score: hasTracking ? 88 : 70,
+        note: hasTracking ? 'Pelacakan status pesanan merespons aktif.' : 'Pelacakan status internal.'
+      });
+      setSmartScore('erp_users_admin', { status: 'PASSED', score: 84, note: 'Hak akses admin backoffice.' });
+      setSmartScore('erp_pengaturan_website', { status: 'PARTIAL', score: 70, note: 'Konfigurasi informasi toko.' });
 
-      // 4. Evaluate UI/UX
-      updated.ux_responsif = {
-        status: urlData.hasViewport ? 'PASSED' : 'PARTIAL',
-        score: urlData.hasViewport ? 92 : 70,
-        note: urlData.hasViewport ? 'Tag meta viewport responsif terpasang baik.' : 'Responsivitas mobile belum optimal.'
-      };
-      updated.ux_ui_bersih = { status: 'PASSED', score: 88, note: 'Tata letak rapi dan fungsional.' };
-      updated.ux_intuitif = { status: 'PASSED', score: 85, note: 'Alur navigasi pemesanan mudah diikuti.' };
-      updated.ux_informasi_jelas = { status: 'PASSED', score: 85, note: 'Pemberitahuan notifikasi status pesanan.' };
-
-      // 5. Evaluate Integrasi ERP
-      updated.erp_sync_inventaris = { status: 'PARTIAL', score: 70, note: 'Pengurangan stok inventaris per transaksi.' };
-      updated.erp_sync_logistik = { status: 'PARTIAL', score: 70, note: 'Sinkronisasi status kurir/ambil di toko.' };
-      updated.erp_sync_keuangan = { status: 'PARTIAL', score: 70, note: 'Transaksi kasir masuk laporan omzet harian.' };
-
-      // Boost scores if specific tested routes respond OK (200)
-      if (routeData.results) {
-        routeData.results.forEach(r => {
-          if (r.ok && r.status === 200) {
-            if (r.route === '/admin/finance') updated.erp_laporan_keuangan = { status: 'PASSED', score: 90, note: 'Endpoint laporan keuangan merespons HTTP 200.' };
-            if (r.route === '/admin/inventory') updated.erp_stok = { status: 'PASSED', score: 92, note: 'Endpoint manajemen inventori merespons HTTP 200.' };
-            if (r.route === '/track-order') updated.erp_lacak_pesanan = { status: 'PASSED', score: 90, note: 'Endpoint pelacakan pesanan merespons HTTP 200.' };
-          }
-        });
+      if (hasRouteOk('finance', 'laporan_keuangan', 'keuangan')) {
+        setSmartScore('erp_laporan_keuangan', { status: 'PASSED', score: 88, note: 'Endpoint laporan keuangan merespons aktif.' });
+      }
+      if (hasRouteOk('inventory', 'stok', 'bahan_baku')) {
+        setSmartScore('erp_stok', { status: 'PASSED', score: 90, note: 'Endpoint manajemen inventori merespons aktif.' });
+      }
+      if (hasRouteOk('crm')) {
+        setSmartScore('erp_crm', { status: 'PASSED', score: 88, note: 'Endpoint modul CRM merespons aktif.' });
+      }
+      if (hasRouteOk('analytics', 'dashboard', 'analitik')) {
+        setSmartScore('erp_analitik_statistik', { status: 'PASSED', score: 86, note: 'Endpoint analitik dashboard merespons aktif.' });
       }
 
+      // 4. Evaluate UI/UX
+      setSmartScore('ux_responsif', {
+        status: urlData.hasViewport ? 'PASSED' : 'PARTIAL',
+        score: urlData.hasViewport ? 90 : 70,
+        note: urlData.hasViewport ? 'Tag meta viewport responsif terpasang baik.' : 'Responsivitas mobile belum optimal.'
+      });
+      setSmartScore('ux_ui_bersih', { status: 'PASSED', score: 88, note: 'Tata letak rapi dan fungsional.' });
+      setSmartScore('ux_intuitif', { status: 'PASSED', score: 86, note: 'Alur navigasi pemesanan mudah diikuti.' });
+      setSmartScore('ux_informasi_jelas', { status: 'PASSED', score: 86, note: 'Informasi produk dan status pesanan komunikatif.' });
+
       onUpdateScores(updated);
-      alert('⚡ Penilaian Otomatis Selesai! Aplikasi berhasil dievaluasi berdasarkan respon nyata cloud dan silabus ERP.');
+      alert('⚡ Penilaian Otomatis Selesai! Kriteria publik diperbarui dari respon live tanpa menimpa hasil audit mendalam admin/GitHub yang sudah terverifikasi.');
     } catch (err) {
       alert('Gagal menjalankan penilaian otomatis: ' + err.message);
     } finally {

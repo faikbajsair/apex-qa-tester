@@ -14,6 +14,42 @@ import NewProjectModal from './components/NewProjectModal';
 import AuthGateModal from './components/AuthGateModal';
 import { encryptData, decryptData } from './utils/cryptoSecurity';
 
+const PRESET_DATA_VERSION = '2026-12-14-rev1-fix-v2';
+
+function reconcileProjectsWithPresets(rawList, forceSync = false) {
+  const list = Array.isArray(rawList) ? rawList : [];
+  const existingIds = new Set(list.map((p) => p.id));
+  const missingPresets = INITIAL_PRESET_PROJECTS
+    .filter((p) => !existingIds.has(p.id))
+    .map((p) => ({ ...p, _presetVersion: PRESET_DATA_VERSION, _hasUserManualEdits: false }));
+
+  const refreshed = list.map((p) => {
+    const fresh = INITIAL_PRESET_PROJECTS.find((ip) => ip.id === p.id);
+    if (!fresh) return p;
+
+    const isStaleVersion = p._presetVersion !== PRESET_DATA_VERSION;
+    const isNewerEvalDate = (fresh.evaluationDate || '') > (p.evaluationDate || '');
+    const keepUserEdits = !forceSync && !isStaleVersion && !isNewerEvalDate && p._hasUserManualEdits;
+
+    return {
+      ...p,
+      ...fresh,
+      _presetVersion: PRESET_DATA_VERSION,
+      _hasUserManualEdits: keepUserEdits,
+      scores: keepUserEdits ? p.scores : fresh.scores,
+      lecturerNotes: keepUserEdits ? (p.lecturerNotes || fresh.lecturerNotes) : fresh.lecturerNotes,
+      descriptiveEvaluation: keepUserEdits
+        ? (p.descriptiveEvaluation || fresh.descriptiveEvaluation)
+        : fresh.descriptiveEvaluation,
+      vulnerabilities: keepUserEdits && Array.isArray(p.vulnerabilities) && p.vulnerabilities.length > 0
+        ? p.vulnerabilities
+        : (fresh.vulnerabilities || []),
+    };
+  });
+
+  return [...missingPresets, ...refreshed];
+}
+
 export default function App() {
   const [isLocked, setIsLocked] = useState(() => {
     return sessionStorage.getItem('apex_unlocked') === 'true' ? false : true;
@@ -29,42 +65,13 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Ensure all official preset KP groups exist in list
-          const existingIds = new Set(parsed.map(p => p.id));
-          const missingPresets = INITIAL_PRESET_PROJECTS.filter(p => !existingIds.has(p.id));
-          
-          // Re-hydrate any preset with latest credentials, URLs, and team members
-          const refreshedParsed = parsed.map(p => {
-            const fresh = INITIAL_PRESET_PROJECTS.find(ip => ip.id === p.id);
-            if (!fresh) return p;
-            return {
-              ...fresh,
-              ...p,
-              scores: p._hasUserManualEdits ? p.scores : fresh.scores,
-              lecturerNotes: p._hasUserManualEdits ? p.lecturerNotes : (fresh.lecturerNotes || p.lecturerNotes),
-              evaluationDate: fresh.evaluationDate || p.evaluationDate,
-              framework: fresh.framework || p.framework,
-              _hasUserManualEdits: p._hasUserManualEdits || false,
-              classGroup: fresh.classGroup || p.classGroup,
-              studentName: fresh.studentName || p.studentName,
-              targetUrl: fresh.targetUrl || p.targetUrl,
-              adminUrl: fresh.adminUrl || p.adminUrl,
-              orderUrl: fresh.orderUrl || p.orderUrl,
-              portals: fresh.portals || p.portals,
-              teamMembers: fresh.teamMembers || p.teamMembers,
-              demoCredentials: fresh.demoCredentials || p.demoCredentials,
-              aiAudit: fresh.aiAudit || p.aiAudit,
-              descriptiveEvaluation: fresh.descriptiveEvaluation || p.descriptiveEvaluation
-            };
-          });
-
-          return [...missingPresets, ...refreshedParsed];
+          return reconcileProjectsWithPresets(parsed, false);
         }
       }
     } catch (e) {
       console.warn('Failed to load saved projects from localStorage:', e);
     }
-    return INITIAL_PRESET_PROJECTS;
+    return INITIAL_PRESET_PROJECTS.map((p) => ({ ...p, _presetVersion: PRESET_DATA_VERSION, _hasUserManualEdits: false }));
   });
 
   const [currentProjectId, setCurrentProjectId] = useState(() => {
@@ -113,17 +120,17 @@ export default function App() {
       if (encryptedVault) {
         const decrypted = await decryptData(JSON.parse(encryptedVault), passphrase);
         if (decrypted && Array.isArray(decrypted) && decrypted.length > 0) {
-          // Merge without ever overwriting newly added local projects
+          // Merge without ever overwriting newly added local projects, and always re-sync presets
           const localIds = new Set(localProjects.map(p => p.id));
           const additionsFromVault = decrypted.filter(p => !localIds.has(p.id));
-          const merged = [...localProjects, ...additionsFromVault];
+          const merged = reconcileProjectsWithPresets([...localProjects, ...additionsFromVault], false);
           setProjects(merged);
           localStorage.setItem('apex_qa_projects_data', JSON.stringify(merged));
         } else if (localProjects.length > 0) {
-          setProjects(localProjects);
+          setProjects(reconcileProjectsWithPresets(localProjects, false));
         }
       } else if (localProjects.length > 0) {
-        setProjects(localProjects);
+        setProjects(reconcileProjectsWithPresets(localProjects, false));
       }
     } catch (e) {
       console.warn('Vault decryption fallback:', e);
@@ -155,9 +162,19 @@ export default function App() {
 
   const currentProject = projects.find((p) => p.id === currentProjectId) || projects[0];
 
+  const handleForceSyncPresets = () => {
+    setProjects((prev) => {
+      const synced = reconcileProjectsWithPresets(prev, true);
+      try {
+        localStorage.setItem('apex_qa_projects_data', JSON.stringify(synced));
+      } catch (e) {}
+      return synced;
+    });
+  };
+
   const handleUpdateScores = (updatedScores) => {
     setProjects((prev) => {
-      const updated = prev.map((p) => (p.id === currentProject.id ? { ...p, scores: updatedScores, _hasUserManualEdits: true } : p));
+      const updated = prev.map((p) => (p.id === currentProject.id ? { ...p, scores: updatedScores, _hasUserManualEdits: true, _presetVersion: PRESET_DATA_VERSION } : p));
       try {
         localStorage.setItem('apex_qa_projects_data', JSON.stringify(updated));
       } catch (e) {}
@@ -167,7 +184,7 @@ export default function App() {
 
   const handleUpdateProject = (updatedProject) => {
     setProjects((prev) => {
-      const updated = prev.map((p) => (p.id === updatedProject.id ? { ...updatedProject, _hasUserManualEdits: true } : p));
+      const updated = prev.map((p) => (p.id === updatedProject.id ? { ...updatedProject, _hasUserManualEdits: true, _presetVersion: PRESET_DATA_VERSION } : p));
       try {
         localStorage.setItem('apex_qa_projects_data', JSON.stringify(updated));
       } catch (e) {}
@@ -229,6 +246,7 @@ export default function App() {
             currentProject={currentProject}
             onNewProject={() => setIsNewProjectOpen(true)}
             onOpenReport={() => setIsReportOpen(true)}
+            onSyncPresets={handleForceSyncPresets}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             onLockSession={handleLockSession}

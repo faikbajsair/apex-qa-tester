@@ -332,21 +332,22 @@ app.post('/api/scan-url', async (req, res) => {
     });
 
     const detectedKeywords = {
-      beranda: /beranda|home|chicken|food|resto/i.test(html),
-      tentangKami: /tentang kami|about us|visi.*misi|profil/i.test(html),
-      kontak: /kontak|contact|hubungi|telepon|alamat/i.test(html),
-      faq: /faq|frequently asked|tanya jawab/i.test(html),
-      terms: /syarat.*ketentuan|terms.*condition|aturan/i.test(html),
-      privacy: /kebijakan privasi|privacy policy/i.test(html),
-      testimoni: /testimoni|review|ulasan|kata pelanggan/i.test(html),
-      blog: /blog|artikel|berita|news/i.test(html),
-      promo: /promo|diskon|voucher|coupon|hemat/i.test(html),
-      wishlist: /wishlist|favorit|simpan/i.test(html),
+      beranda: /beranda|home|hero|katalog|produk|menu|chicken|food|resto|toko/i.test(html),
+      tentangKami: /tentang kami|tentang\b|about us|\babout\b|visi.*misi|profil usaha|profil kami/i.test(html),
+      kontak: /kontak|contact|hubungi|telepon|whatsapp|alamat|email/i.test(html),
+      faq: /\bfaq\b|frequently asked|tanya jawab|pertanyaan umum/i.test(html),
+      terms: /syarat.*ketentuan|terms.*condition|ketentuan.*(layanan|po|order)|aturan/i.test(html),
+      privacy: /kebijakan privasi|privacy policy|privasi/i.test(html),
+      testimoni: /testimoni|review|ulasan|rating|kata pelanggan/i.test(html),
+      blog: /blog|artikel|berita|news|tips & trik|inspirasi/i.test(html),
+      promo: /promo|diskon|voucher|coupon|hemat|cashback/i.test(html),
+      wishlist: /wishlist|favorit|simpan menu|simpan produk/i.test(html),
       cart: /keranjang|cart|troli|pesanan/i.test(html),
-      checkout: /checkout|bayar sekarang|pesan sekarang/i.test(html),
-      account: /akun|profile|profil|pengaturan/i.test(html),
+      checkout: /checkout|bayar sekarang|pesan sekarang|proses pesanan/i.test(html),
+      account: /akun|profile|profil|pengaturan|register|daftar/i.test(html),
       login: /login|masuk|sign in/i.test(html),
       admin: /admin|dashboard|kelola|manajemen/i.test(html),
+      tracking: /lacak|tracking|cek status|status pesanan|resi/i.test(html),
     };
 
     res.json({
@@ -387,57 +388,69 @@ app.post('/api/scan-all-routes', async (req, res) => {
 
   let base = baseUrl.trim().replace(/\/+$/, '');
 
-  const routesToTest = routes || [
-    { route: '/', name: 'Halaman Beranda', section: 'Frontend 1' },
-    { route: '/about', name: 'Halaman Tentang Kami', section: 'Frontend 1' },
-    { route: '/contact', name: 'Halaman Kontak Kami', section: 'Frontend 1' },
-    { route: '/faq', name: 'Halaman FAQ', section: 'Frontend 1' },
-    { route: '/terms', name: 'Halaman Syarat & Ketentuan', section: 'Frontend 1' },
-    { route: '/privacy', name: 'Halaman Kebijakan Privasi', section: 'Frontend 1' },
-    { route: '/testimonials', name: 'Halaman Testimoni Pelanggan', section: 'Frontend 1' },
-    { route: '/blog', name: 'Halaman Blog / Berita', section: 'Frontend 1' },
-    { route: '/promo', name: 'Halaman Promo & Diskon', section: 'Frontend 1' },
-    { route: '/wishlist', name: 'Halaman Wishlist', section: 'Frontend 1' },
-    { route: '/products', name: 'Halaman Katalog Produk', section: 'Frontend 2' },
-    { route: '/cart', name: 'Halaman Keranjang (Cart)', section: 'Frontend 2' },
-    { route: '/checkout', name: 'Halaman Checkout', section: 'Frontend 2' },
-    { route: '/account/orders', name: 'Halaman Riwayat Pesanan', section: 'Frontend 2' },
-    { route: '/track-order', name: 'Halaman Lacak Pesanan', section: 'ERP Backend 2' },
-    { route: '/admin/products', name: 'Manajemen Produk (CRUD)', section: 'ERP Backend 1' },
-    { route: '/admin/customers', name: 'Manajemen Pelanggan', section: 'ERP Backend 1' },
-    { route: '/admin/inventory', name: 'Manajemen Stok & Alert', section: 'ERP Backend 1' },
-    { route: '/admin/orders', name: 'Manajemen Pesanan', section: 'ERP Backend 1' },
-    { route: '/admin/finance', name: 'Laporan Keuangan', section: 'ERP Backend 2' },
-    { route: '/admin/crm', name: 'Modul CRM & Leads', section: 'ERP Backend 2' },
-    { route: '/admin/analytics', name: 'Analitik & Statistik', section: 'ERP Backend 2' }
-  ];
+    const routesToTest = routes || [
+      { route: '/', name: 'Halaman Beranda', section: 'Frontend 1' },
+      { route: '/about', altRoutes: ['/tentang.php', '/tentang.html', '/about.php', '/about.html'], name: 'Halaman Tentang Kami', section: 'Frontend 1' },
+      { route: '/contact', altRoutes: ['/kontak.php', '/kontak.html', '/contact.php', '/contact.html'], name: 'Halaman Kontak Kami', section: 'Frontend 1' },
+      { route: '/faq', altRoutes: ['/faq.php', '/faq.html'], name: 'Halaman FAQ', section: 'Frontend 1' },
+      { route: '/terms', altRoutes: ['/syarat.php', '/syarat-ketentuan.php', '/terms.php', '/terms.html'], name: 'Halaman Syarat & Ketentuan', section: 'Frontend 1' },
+      { route: '/privacy', altRoutes: ['/privasi.php', '/privacy.php', '/privacy.html'], name: 'Halaman Kebijakan Privasi', section: 'Frontend 1' },
+      { route: '/testimonials', altRoutes: ['/testimoni.php', '/testimoni.html'], name: 'Halaman Testimoni Pelanggan', section: 'Frontend 1' },
+      { route: '/blog', altRoutes: ['/blog.php', '/blog.html', '/artikel.php'], name: 'Halaman Blog / Berita', section: 'Frontend 1' },
+      { route: '/promo', altRoutes: ['/promo.php', '/promo.html'], name: 'Halaman Promo & Diskon', section: 'Frontend 1' },
+      { route: '/wishlist', altRoutes: ['/wishlist.php', '/wishlist.html'], name: 'Halaman Wishlist', section: 'Frontend 1' },
+      { route: '/products', altRoutes: ['/produk.php', '/menu.php', '/katalog.php', '/shop.php'], name: 'Halaman Katalog Produk', section: 'Frontend 2' },
+      { route: '/cart', altRoutes: ['/keranjang.php', '/cart.php'], name: 'Halaman Keranjang (Cart)', section: 'Frontend 2' },
+      { route: '/checkout', altRoutes: ['/checkout.php', '/pemesanan.php'], name: 'Halaman Checkout', section: 'Frontend 2' },
+      { route: '/login.php', altRoutes: ['/login', '/login.html', '/akun.php'], name: 'Halaman Login / Akun', section: 'Frontend 2' },
+      { route: '/account/orders', altRoutes: ['/riwayat.php', '/orders.php', '/pesanan.php'], name: 'Halaman Riwayat Pesanan', section: 'Frontend 2' },
+      { route: '/track-order', altRoutes: ['/cek_status.php', '/lacak.php', '/lacak.html', '/status.php'], name: 'Halaman Lacak Pesanan', section: 'ERP Backend 2' },
+      { route: '/admin/products', altRoutes: ['/admin/', '/admin.php', '/login_admin.php'], name: 'Manajemen Produk (CRUD)', section: 'ERP Backend 1' },
+      { route: '/admin/customers', altRoutes: ['/admin/pelanggan.php', '/admin/crm_pelanggan.php'], name: 'Manajemen Pelanggan', section: 'ERP Backend 1' },
+      { route: '/admin/inventory', altRoutes: ['/admin/stok.php', '/admin/bahan_baku.php'], name: 'Manajemen Stok & Alert', section: 'ERP Backend 1' },
+      { route: '/admin/orders', altRoutes: ['/admin/pesanan.php', '/admin/orders.php'], name: 'Manajemen Pesanan', section: 'ERP Backend 1' },
+      { route: '/admin/finance', altRoutes: ['/admin/laporan_keuangan.php', '/admin/keuangan.php', '/admin/laporan.php'], name: 'Laporan Keuangan', section: 'ERP Backend 2' },
+      { route: '/admin/crm', altRoutes: ['/admin/crm_pelanggan.php', '/admin/crm.php'], name: 'Modul CRM & Leads', section: 'ERP Backend 2' },
+      { route: '/admin/analytics', altRoutes: ['/admin/analitik.php', '/admin/dashboard.php'], name: 'Analitik & Statistik', section: 'ERP Backend 2' }
+    ];
 
   const promises = routesToTest.map(async (item) => {
-    const fullUrl = `${base}${item.route}`;
+    const candidates = [item.route, ...(item.altRoutes || [])];
     const start = Date.now();
-    try {
-      const fetchRes = await fetchWithBypass(fullUrl, { timeoutMs: 5000 });
-      const htmlText = fetchRes.html;
-      return {
-        ...item,
-        fullUrl: fetchRes.workingUrl,
-        status: fetchRes.status,
-        statusText: fetchRes.status === 200 ? 'OK' : 'Active',
-        ok: fetchRes.status >= 200 && fetchRes.status < 400,
-        duration: `${Date.now() - start} ms`,
-        sizeKb: (Buffer.byteLength(htmlText, 'utf8') / 1024).toFixed(1)
-      };
-    } catch (e) {
-      return {
-        ...item,
-        fullUrl,
-        status: 0,
-        statusText: e.name === 'AbortError' ? 'Timeout' : 'Unreachable',
-        ok: false,
-        duration: '>5000 ms',
-        sizeKb: '0'
-      };
+    let lastStatus = 0;
+    let lastUrl = `${base}${item.route}`;
+    for (const candidate of candidates) {
+      const fullUrl = `${base}${candidate}`;
+      lastUrl = fullUrl;
+      try {
+        const fetchRes = await fetchWithBypass(fullUrl, { timeoutMs: 3500 });
+        lastStatus = fetchRes.status;
+        if (fetchRes.status >= 200 && fetchRes.status < 400) {
+          const htmlText = fetchRes.html || '';
+          return {
+            ...item,
+            route: candidate,
+            fullUrl: fetchRes.workingUrl,
+            status: fetchRes.status,
+            statusText: fetchRes.status === 200 ? 'OK' : 'Active',
+            ok: true,
+            duration: `${Date.now() - start} ms`,
+            sizeKb: (Buffer.byteLength(htmlText, 'utf8') / 1024).toFixed(1)
+          };
+        }
+      } catch (e) {
+        lastStatus = 0;
+      }
     }
+    return {
+      ...item,
+      fullUrl: lastUrl,
+      status: lastStatus,
+      statusText: lastStatus === 404 ? '404 Not Found' : (lastStatus ? `HTTP ${lastStatus}` : 'Unreachable'),
+      ok: false,
+      duration: `${Date.now() - start} ms`,
+      sizeKb: '0'
+    };
   });
 
   const resolved = await Promise.all(promises);
@@ -630,6 +643,9 @@ app.get('/api/proxy-preview', async (req, res) => {
 (function() {
   window.onbeforeunload = null;
   const baseUrl = ${JSON.stringify(workingUrl)};
+  try {
+    document.cookie = 'apex_proxy_base=' + encodeURIComponent(baseUrl) + '; path=/api; SameSite=Lax';
+  } catch (e) {}
 
   // Intercept all link clicks so relative links don't hit /api/
   document.addEventListener('click', function(e) {
@@ -674,9 +690,10 @@ app.get('/api/proxy-preview', async (req, res) => {
       html = html.replace('<html>', `<html><head>${helperHeader}</head>`);
     }
 
-    // Strip frame-blocking and upgrade headers
+    // Strip frame-blocking and upgrade headers, and store proxy base cookie for relative JS navigations (e.g. window.location.href = 'login.php')
     res.removeHeader('X-Frame-Options');
     res.removeHeader('Content-Security-Policy');
+    res.setHeader('Set-Cookie', `apex_proxy_base=${encodeURIComponent(workingUrl)}; Path=/api; SameSite=Lax`);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   } catch (err) {
@@ -834,6 +851,16 @@ app.all('/api/*', async (req, res) => {
     } catch (e) {
       const match = referer.match(/[?&]url=([^&]+)/);
       if (match) targetBaseUrl = decodeURIComponent(match[1]);
+    }
+  }
+
+  // Stateless cookie fallback (crucial when <meta name="referrer" content="no-referrer"> strips Referer across Vercel lambdas)
+  if (!targetBaseUrl && req.headers.cookie) {
+    const cookieMatch = req.headers.cookie.match(/(?:^|;\s*)apex_proxy_base=([^;]+)/);
+    if (cookieMatch) {
+      try {
+        targetBaseUrl = decodeURIComponent(cookieMatch[1]);
+      } catch (e) {}
     }
   }
 

@@ -657,15 +657,15 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     // Kelompok 1 - Mamah Catering (Revisi 1 - 14 Des 2026)
     const res = createBase(86, 'Revisi 1 (14 Des 2026): Kini sudah live HTTPS di https://mamah--catering.free.nf/ (34/34 gambar OK) + repo baru MAMAHCATERING.git + login Admin berhasil live menampilkan CRM, BOM Bahan Baku, RMA, & Omset Rp 16.604.800.');
     res.fe_beranda = { status: 'PASSED', score: 92, note: 'Storefront mamah--catering.free.nf aktif penuh (34/34 gambar termuat bersih) dengan 5 kategori menu katering & jadwal PO.' };
-    res.fe_tentang_kami = { status: 'PASSED', score: 85, note: 'Bagian Tentang Kami (#tentang) & Cara Order (#cara-order) tampil jelas di halaman utama.' };
-    res.fe_kontak_kami = { status: 'PARTIAL', score: 75, note: 'Informasi kontak & layanan katering tersedia di footer/section, belum ada halaman/form kontak terpisah.' };
-    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ terpisah.' };
-    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat & Ketentuan terpisah.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi terpisah.' };
-    res.fe_testimoni = { status: 'PARTIAL', score: 65, note: 'Testimoni sederhana di template, belum menjadi modul ulasan terpisah.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Blog / artikel berita.' };
-    res.fe_promo = { status: 'PASSED', score: 84, note: 'Bagian Promo (#promo) terhubung ke modul admin/tambah_promo.php.' };
-    res.fe_wishlist = { status: 'PASSED', score: 84, note: 'Tombol & modal Wishlist aktif di header storefront.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 86, note: 'Bagian Tentang Kami (#tentang) lengkap dengan visi & komitmen PO, alamat Bekasi, dan Cara Order (#cara-order).' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 78, note: 'Alamat, telepon (+62 812-3456-7890), email (halo@mamahcatering.id), & ikon sosmed tampil di #tentang/footer, belum ada form kontak/peta.' };
+    res.fe_faq = { status: 'PASSED', score: 88, note: 'Bagian FAQ (#faq) aktif interaktif dengan kolom pencarian #faqSearchInput (filterFaq) & 4 accordion PO/pembayaran/status/wishlist.' };
+    res.fe_terms = { status: 'PARTIAL', score: 65, note: 'Aturan PO (200 porsi min. 3 hari, 500 porsi min. 7 hari), retur, & modal #legal-modal tersedia di index.php, namun tautan pemicu openLegalModal di footer belum terpasang.' };
+    res.fe_privacy = { status: 'PARTIAL', score: 60, note: 'Kerangka modal Kebijakan Privasi (#legal-modal) ada di index.php, namun pemicu tautannya di footer/script.js belum disambungkan.' };
+    res.fe_testimoni = { status: 'PASSED', score: 86, note: 'Bagian Testimoni (#testimoni) menampilkan 3 ulasan pelanggan nyata (5.0 & 4.0) lengkap dengan rating bintang.' };
+    res.fe_blog = { status: 'PASSED', score: 86, note: 'Bagian Blog & Berita Kuliner (#blog) menampilkan 3 artikel lengkap dengan modal baca detail (#article-modal / openArticleModal).' };
+    res.fe_promo = { status: 'PASSED', score: 88, note: 'Bagian Special Promo (#promo) terhubung ke modul admin/tambah_promo.php dengan kode diskon dinamis (20%/15%/10%/3%).' };
+    res.fe_wishlist = { status: 'PASSED', score: 86, note: 'Tombol & modal Wishlist (#wishlist-modal) aktif penuh dengan simpan localStorage, pindah ke keranjang, & hapus item.' };
     res.fe_pengaturan_akun = { status: 'PASSED', score: 82, note: 'Login/register pelanggan (login.php, register.php) dengan password_verify aktif.' };
     res.fe_riwayat_pesanan = { status: 'PASSED', score: 84, note: 'Modal Status Pesanan (cek_status.php) & kode MC-xxx aktif.' };
     res.fe_pembayaran_info = { status: 'PASSED', score: 84, note: 'Informasi QRIS & unggah bukti transfer (bukti_transfer.php) lengkap.' };
@@ -4846,27 +4846,27 @@ const RAW_PRESET_PROJECTS = [
     framework: 'PHP Native & MySQL',
     evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-1', 'Katering Mamah Catering'),
-    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 59/C → 78/B+): Peningkatan +19 poin! Mamah Catering kini aktif live di https://mamah--catering.free.nf/ (34/34 gambar OK) beserta repo baru MAMAHCATERING.git + db_catering.sql. Login Admin berhasil masuk ke admin.php menampilkan Omset Selesai Rp 16.604.800 (30 Baru, 15 Diproses, 6 Selesai), Stok Bahan Baku (BOM pemotongan resep otomatis dlm transaksi SQL), CRM Pelanggan (VIP/Tetap/Baru), Pengembalian/Penukaran, Promo, & Laporan Keuangan. Celah tersisa: login_admin.php masih memakai plain-text password comparison & SQL string interpolation tanpa CSRF token, serta halaman FAQ/Blog/S&K/Privasi belum tersedia.',
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 59/C → 83/B+): Peningkatan +24 poin! Mamah Catering kini aktif live di https://mamah--catering.free.nf/ (34/34 gambar OK) beserta repo baru MAMAHCATERING.git + db_catering.sql. Storefront kini memuat lengkap #promo (kode diskon DB), #wishlist-modal, #testimoni (3 ulasan bintang), #blog (#article-modal), #faq (accordion & cari), #tentang, & #cara-order. Admin berhasil login (admin/admin123) menampilkan Omset Selesai Rp 16.604.800 (30 Baru, 15 Diproses, 6 Selesai), Stok Bahan Baku (BOM), CRM Pelanggan (VIP/Tetap/Baru), Pengembalian/Penukaran, & Laporan Keuangan. Celah tersisa: login_admin.php masih memakai plain-text password comparison & SQL interpolasi tanpa CSRF token, pemicu modal #legal-modal (S&K/Privasi) belum ditautkan di footer, serta modul Pengaturan Website belum tersedia.',
     vulnerabilities: [],
     descriptiveEvaluation: {
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Mamah Catering" dari Kelompok 1 Kelas R5I meningkat tajam +19 poin dari 59 (Grade C) menjadi 78 / 100 (Grade B+ — 28 Tuntas, 7 Sebagian, 5 Belum Ada). Website kini live penuh di InfinityFree (https://mamah--catering.free.nf/, 34/34 gambar OK) dengan repositori MAMAHCATERING.git. Login admin (admin/admin123) berhasil mengakses dashboard ERP dengan integrasi BOM bahan baku, logistik pengiriman, jurnal pembukuan otomatis, RMA retur, & segmentasi CRM. Kelemahan utama: autentikasi admin belum memakai password_hash/prepared statement dan nihil CSRF token.',
-      businessModelEvaluation: 'Model bisnis katering Pre-Order 3 Hari (nasi kotak, prasmanan, snack, minuman) dengan pemotongan bahan baku per porsi & pencatatan modal otomatis sangat kuat secara operasional ERP.',
-      technicalArchitectureEvaluation: 'Admin.php memakai mysqli_begin_transaction untuk mengikat update status, catat logistik, dan potong stok bahan_baku. Namun login_admin.php masih memakai perbandingan password teks biasa + interpolasi SQL, belum ada proteksi CSRF, dan config koneksi.php InfinityFree ikut terbuka di GitHub.',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Mamah Catering" dari Kelompok 1 Kelas R5I meningkat pesat +24 poin dari 59 (Grade C) menjadi 83 / 100 (Grade B+ — 31 Tuntas, 8 Sebagian, 1 Belum Ada). Website kini live penuh di InfinityFree (https://mamah--catering.free.nf/, 34/34 gambar OK) dengan repositori MAMAHCATERING.git. Storefront kini lengkap dengan Promo DB, Wishlist, Testimoni, Blog (#article-modal), & FAQ interaktif; sementara panel admin (admin/admin123) mengintegrasikan BOM bahan baku, logistik, jurnal pembukuan, RMA retur, & CRM. Celah keamanan/kelengkapan utama yang masih perlu dibenahi: autentikasi admin tanpa password_hash/CSRF token, pemicu modal S&K/Privasi (#legal-modal) belum terhubung di footer, serta belum adanya halaman Pengaturan Website admin.',
+      businessModelEvaluation: 'Model bisnis katering Pre-Order 3 Hari / 7 Hari (200–500 porsi nasi kotak, prasmanan, snack, minuman) dengan pemotongan bahan baku per porsi & pencatatan modal otomatis sangat kuat secara operasional ERP.',
+      technicalArchitectureEvaluation: 'Admin.php memakai mysqli_begin_transaction untuk mengikat update status, catat logistik, dan potong stok bahan_baku, sementara index.php memiliki modal lengkap (#wishlist-modal, #article-modal, #faqSearchInput). Namun login_admin.php masih memakai perbandingan password teks biasa + interpolasi SQL tanpa CSRF token, dan config koneksi.php InfinityFree ikut terbuka di GitHub.',
       strengths: [
         'Berhasil deploy live HTTPS di InfinityFree (34/34 gambar OK) + menyertakan repo MAMAHCATERING.git dan db_catering (3).sql',
-        'Integrasi BOM stok bahan baku (ayam, beras, minyak, dll.), logistik tahap pesanan, RMA retur, & segmentasi CRM (VIP/Tetap/Baru) nyata terimplementasi',
-        'Dashboard Admin live memproses data nyata (51 transaksi, Omset Selesai Rp 16.604.800)'
+        'Fitur storefront lengkap: Katalog 5 kategori, Promo DB, Wishlist localStorage, Testimoni rating bintang, Blog & modal artikel (#blog), FAQ pencarian interaktif (#faq), & Cek Status Pesanan',
+        'Integrasi BOM stok bahan baku, logistik tahap pesanan, RMA retur, segmentasi CRM (VIP/Tetap/Baru), & 51 transaksi nyata (Omset Selesai Rp 16.604.800)'
       ],
       weaknesses: [
         'Keamanan login_admin.php masih membandingkan password plain-text dan memakai query interpolasi langsung tanpa prepared statement / CSRF token',
-        'Halaman informasi FAQ, Syarat & Ketentuan, Kebijakan Privasi, Blog, dan Pengaturan Website belum tersedia',
+        'Modal Syarat & Ketentuan / Kebijakan Privasi (#legal-modal) sudah disiapkan di index.php tetapi tautan pemicunya di footer / script.js belum tersambung, serta halaman Pengaturan Website admin belum tersedia',
         'Kredensial koneksi database InfinityFree (proses/koneksi.php) ikut terunggah ke repositori publik'
       ],
-      finalVerdict: 'BAIK SEKALI — MENINGKAT KE GRADE B+ PASCA REVISI 1 (PERKUAT KEAMANAN LOGIN ADMIN & CSRF)',
-      recommendations: 'Kelompok 1 Kelas R5I naik ke Nilai 78 (Grade B+). Sebelum sidang: (1) perbaiki login_admin.php memakai password_hash/verify + prepared statement + CSRF token, dan (2) tambahkan halaman FAQ/S&K/Privasi/Pengaturan Web.'
+      finalVerdict: 'BAIK SEKALI — MENINGKAT KE GRADE B+ (83/100) PASCA REVISI 1 (PERKUAT KEAMANAN LOGIN ADMIN & CSRF)',
+      recommendations: 'Kelompok 1 Kelas R5I naik ke Nilai 83 (Grade B+). Sebelum sidang: (1) perbaiki login_admin.php memakai password_hash/verify + prepared statement + CSRF token, (2) sambungkan tombol S&K/Kebijakan Privasi di footer ke #legal-modal, dan (3) tambahkan menu Pengaturan Website di admin.'
     }
   },
 
