@@ -226,12 +226,12 @@
   },
   "project-r5i-kelompok-1": {
     "id": "project-r5i-kelompok-1",
-    "status": "GITHUB_ONLY",
+    "status": "CAPTURED",
     "imagePath": "/screenshots/project-r5i-kelompok-1.jpg",
-    "finalUrl": "https://github.com/rizalzidanen-spec/Mamah_catering",
-    "pageTitle": "Page not found · GitHub · GitHub",
-    "note": "Tangkapan layar repositori GitHub (aplikasi belum memiliki live hosting web).",
-    "capturedAt": "2026-12-01"
+    "finalUrl": "https://mamah--catering.free.nf/?i=1",
+    "pageTitle": "MAMAH CATERING - Makanan Rumahan Enak",
+    "note": "Tangkapan layar halaman depan pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-s5a-kelompok-6": {
     "id": "project-s5a-kelompok-6",
@@ -246,19 +246,19 @@
     "id": "project-s5a-kelompok-7",
     "status": "CAPTURED",
     "imagePath": "/screenshots/project-s5a-kelompok-7.jpg",
-    "finalUrl": "https://bolang.infinityfreeapp.com/bolang/?i=1",
+    "finalUrl": "https://bolangbook.my.id/bolang/",
     "pageTitle": "Bolang.com - Sewa Lapangan Olahraga Premium",
-    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
-    "capturedAt": "2026-12-01"
+    "note": "Tangkapan layar halaman depan Rumahweb pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-r5i-kelompok-2": {
     "id": "project-r5i-kelompok-2",
     "status": "CAPTURED",
     "imagePath": "/screenshots/project-r5i-kelompok-2.jpg",
-    "finalUrl": "https://dico-community-web.vercel.app/",
+    "finalUrl": "https://dico-community.gt.tc/web/?i=1",
     "pageTitle": "DICO | Digital Creative Community",
-    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
-    "capturedAt": "2026-12-01"
+    "note": "Tangkapan layar halaman depan InfinityFree PHP pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-r5i-kelompok-4": {
     "id": "project-r5i-kelompok-4",
@@ -271,12 +271,12 @@
   },
   "project-r5i-kelompok-5": {
     "id": "project-r5i-kelompok-5",
-    "status": "UNREACHABLE",
-    "imagePath": null,
-    "finalUrl": "http://chickencruncyroll.free.nf",
-    "pageTitle": "",
-    "note": "Server hosting tidak dapat dijangkau / sedang down saat pengambilan tangkapan layar.",
-    "capturedAt": "2026-12-01"
+    "status": "CAPTURED",
+    "imagePath": "/screenshots/project-r5i-kelompok-5.jpg",
+    "finalUrl": "https://chickencruncyroll.free.nf/?i=1",
+    "pageTitle": "Beranda | Chicken Crunchy Roll",
+    "note": "Tangkapan layar halaman depan HTTPS pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-r5i-kelompok-6": {
     "id": "project-r5i-kelompok-6",
@@ -285,7 +285,7 @@
     "finalUrl": "https://jangekkita.my.id/",
     "pageTitle": "Beranda - Cemilan Nusantara",
     "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
-    "capturedAt": "2026-12-01"
+    "capturedAt": "2026-12-14"
   },
   "project-r5i-kelompok-3": {
     "id": "project-r5i-kelompok-3",
@@ -300,10 +300,10 @@
     "id": "project-r5i-kelompok-7",
     "status": "CAPTURED",
     "imagePath": "/screenshots/project-r5i-kelompok-7.jpg",
-    "finalUrl": "https://tokomalaya.free.nf/?i=2",
+    "finalUrl": "https://tokomalaya.free.nf/?i=1",
     "pageTitle": "Toko Malaya - Belanja Kebutuhan Sehari-hari",
-    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
-    "capturedAt": "2026-12-01"
+    "note": "Tangkapan layar halaman depan HTTPS pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-r5i-kelompok-8": {
     "id": "project-r5i-kelompok-8",
@@ -311,8 +311,8 @@
     "imagePath": "/screenshots/project-r5i-kelompok-8.jpg",
     "finalUrl": "https://mampirkopi.free.nf/?i=1",
     "pageTitle": "Mampir Kopi — Selamat Datang",
-    "note": "Tangkapan layar tampilan halaman depan aplikasi live (viewport 1280×800).",
-    "capturedAt": "2026-12-01"
+    "note": "Tangkapan layar halaman depan HTTPS pasca Revisi 1 (viewport 1280×800).",
+    "capturedAt": "2026-12-14"
   },
   "project-r5d-kelompok-1": {
     "id": "project-r5d-kelompok-1",

@@ -463,21 +463,28 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-r5i-kelompok-5') {
-    // 3. Kelompok 5 - Chicken Crunchy Roll: 81 / 100 - Grade B+
-    const res = createBase(90, 'Modul kuliner chicken crunchy roll berjalan baik di hosting InfinityFree.');
-    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Hero banner kuliner ayam krispi aktif dengan palet warna merah-krem tematik.' };
-    res.fe_faq = { status: 'PARTIAL', score: 70, note: 'Daftar FAQ kuliner masih ringkas.' };
-    res.fe_terms = { status: 'PARTIAL', score: 70, note: 'Syarat pemesanan katering/dine-in dasar.' };
-    res.fe_privacy = { status: 'PARTIAL', score: 70, note: 'Kebijakan privasi perlindungan data konsumen dasar.' };
-    res.fe_blog = { status: 'PARTIAL', score: 65, note: 'Artikel resep/tips kuliner dasar.' };
-    res.fe_wishlist = { status: 'PARTIAL', score: 65, note: 'Belum ada penyimpanan menu favorit.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 75, note: 'Konfirmasi upload bukti transfer manual via form/WhatsApp.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur komplain atau retur pesanan rusak.' };
-    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Master data pelanggan sederhana tanpa program loyalty.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 70, note: 'Statistik grafik penjualan dasar belum multi-dimensi.' };
-    res.erp_sync_inventaris = { status: 'PARTIAL', score: 70, note: 'Stok ayam berkurang per order tanpa transaction locking ACID.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 70, note: 'Laporan kasir belum otomatis masuk buku besar neraca.' };
-    res.erp_sync_logistik = { status: 'PARTIAL', score: 70, note: 'Status pickup ambil di outlet kuliner.' };
+    // Kelompok 5 - Chicken Crunchy Roll (Revisi 1 - 14 Des 2026)
+    const res = createBase(90, 'Revisi 1 (14 Des 2026): HTTPS https://chickencruncyroll.free.nf/ aktif penuh (6/6 gambar OK) + backoffice ERP teraudit di chicken-crunchy-roll (131 prepared, 59 CSRF, 312 PDO).');
+    res.fe_beranda = { status: 'PASSED', score: 94, note: 'Hero banner merah-krem aktif HTTPS (6/6 gambar OK) dilengkapi indikator status jam operasional toko (10:00-22:00 WIB).' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 88, note: 'Halaman /user/about.php aktif memaparkan konsep racik saus/bubuk/filling.' };
+    res.fe_blog = { status: 'PASSED', score: 86, note: 'Halaman /user/blog.php aktif menyajikan artikel & berita kuliner.' };
+    res.fe_faq = { status: 'PASSED', score: 86, note: 'Halaman /user/faq.php aktif.' };
+    res.fe_terms = { status: 'PASSED', score: 85, note: 'Halaman /user/terms.php aktif memuat syarat & ketentuan.' };
+    res.fe_privacy = { status: 'PASSED', score: 85, note: 'Halaman /user/privacy.php aktif memuat kebijakan privasi.' };
+    res.fe_testimoni = { status: 'PASSED', score: 86, note: 'Halaman /user/testimonials.php aktif di footer & rute publik.' };
+    res.fe_wishlist = { status: 'PARTIAL', score: 65, note: 'Belum ditemukan rute Wishlist khusus di navigasi.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 78, note: 'Mendukung opsi bayar tunai, transfer, atau QRIS sesuai banner, namun tanpa payment gateway otomatis.' };
+    res.erp_produk = { status: 'PASSED', score: 92, note: 'admin/products.php & product_action.php CRUD + pengelolaan varian saus/bubuk/filling.' };
+    res.erp_stok = { status: 'PASSED', score: 92, note: 'admin/inventory.php, restocks.php, suppliers.php & kartu peringatan stok menipis (low_stock_items).' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 88, note: 'admin/reports.php & dashboard.php menampilkan Total Penjualan, pesanan lunas harian, dan seri daily/monthly.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 88, note: 'sales_series(daily/monthly) & top_products teraudit aktif di dashboard.php.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 86, note: 'admin/settings.php mengelola business_name dan konfigurasi toko/jam buka.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 78, note: 'Keamanan kode kuat (131 prepared statement, 59 CSRF, password_verify), namun kredensial demo uji admin belum disertakan pada revisi.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ditemukan modul admin/retur atau pengembalian dana di folder admin/.' };
+    res.erp_crm = { status: 'PARTIAL', score: 72, note: 'admin/customers.php mencatat akun pelanggan terdaftar, belum ada segmentasi/log interaksi CRM.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 88, note: 'PDO transaksi & restock_action.php teraudit rapi dengan pemantauan low_stock.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 85, note: 'Transaksi lunas langsung terakumulasi ke sales_total & grafik seri di dashboard/reports.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 78, note: 'Fokus pesanan ambil di toko (Ambil di Toko / pickup tanpa antre).' };
     return res;
   }
 
@@ -527,109 +534,168 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-r5i-kelompok-7') {
-    // 5. Kelompok 7 - Toko Malaya (Sembako): 75 / 100 - Grade B+
-    const res = createBase(86, 'Sistem informasi toko sembako aktif dengan pembagian peran Admin, Karyawan, dan Kasir.');
-    res.fe_beranda = { status: 'PASSED', score: 78, note: 'Antarmuka katalog sembako sederhana tanpa CSS framework modern.' };
-    res.fe_testimoni = { status: 'MISSING', score: 0, note: 'Belum ada modul ulasan pembeli sembako.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Tidak ada modul berita atau artikel toko.' };
-    res.fe_promo = { status: 'PARTIAL', score: 65, note: 'Potongan harga promo diinput manual di kasir.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur simpan barang belanjaan favorit belum ada.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 65, note: 'Pembayaran kasir fisik langsung / tunai.' };
-    res.ux_ui_bersih = { status: 'PARTIAL', score: 70, note: 'Tampilan antarmuka native fungsional namun belum tematik modern.' };
-    res.ux_responsif = { status: 'PARTIAL', score: 70, note: 'Tata letak tabel kurang responsif di layar smartphone.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada sistem retur barang kadaluarsa/cacat.' };
-    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Master data pelanggan grosir sembako sederhana.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'Pencatatan kasir harian belum rekonsiliasi neraca.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 65, note: 'Statistik kasir sembako terlaris sederhana.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 65, note: 'Jurnal kasir manual belum otomatis debit-kredit.' };
+    // Kelompok 7 - Toko Malaya (Revisi 1 - 14 Des 2026)
+    const res = createBase(98, 'Revisi 1 (14 Des 2026): Terverifikasi live HTTPS https://tokomalaya.free.nf/ (9/9 gambar OK), 3 role login live (Admin, Karyawan, Kasir), Midtrans Snap + ERP sangat lengkap (271 prepared, 315 CSRF) di repo GitHub punay05/tokomalayaa.');
+    res.fe_beranda = { status: 'PASSED', score: 98, note: 'Landing page toko sembako modern, bersih, dan responsif (9/9 gambar termuat tanpa error) dengan CTA keunggulan & katalog unggulan.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 96, note: 'Halaman tentang_kami.php aktif dan tertaut pada navbar & footer.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 96, note: 'Formulir kontak & pesan masuk terintegrasi ke admin/pesan_kontak.php serta info WhatsApp/alamat di Jakarta Timur.' };
+    res.fe_faq = { status: 'PASSED', score: 96, note: 'Halaman faq.php aktif tersedia.' };
+    res.fe_terms = { status: 'PASSED', score: 96, note: 'Halaman syarat_ketentuan.php aktif tersedia.' };
+    res.fe_privacy = { status: 'PASSED', score: 96, note: 'Halaman kebijakan_privasi.php aktif tersedia.' };
+    res.fe_testimoni = { status: 'PASSED', score: 96, note: 'Halaman testimoni.php & pelanggan/beri_ulasan.php terhubung ke database.' };
+    res.fe_blog = { status: 'PASSED', score: 96, note: 'Halaman blog.php, baca_blog.php & admin/blog.php CRUD artikel aktif.' };
+    res.fe_promo = { status: 'PASSED', score: 96, note: 'Modul pelanggan/voucher.php & admin/voucher.php dengan validasi minimal belanja otomatis saat checkout.' };
+    res.fe_wishlist = { status: 'PASSED', score: 96, note: 'Halaman pelanggan/wishlist.php & toggle_wishlist.php aktif.' };
+    res.fe_payment_action = { status: 'PASSED', score: 98, note: 'Istimewa: Mendukung Payment Gateway Midtrans Snap (config/midtrans.php + midtrans_helper.php + midtrans_callback.php dengan env vars) serta QRIS/Kasir.' };
+    res.fe_checkout = { status: 'PASSED', score: 98, note: 'Checkout terintegrasi voucher diskon, ongkir, validasi CSRF, & Midtrans Snap.' };
+    res.erp_users_admin = { status: 'PASSED', score: 99, note: 'Ketiga role (Admin admin@tokomalaya.com, Karyawan rika93@gmail.com, Kasir kasir@tokomalaya.com) teruji berhasil login live + 315 token CSRF + 271 prepared statements.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 96, note: 'Modul retur lengkap di admin/retur.php, kasir/retur.php, & pelanggan/retur.php.' };
+    res.erp_crm = { status: 'PASSED', score: 96, note: 'Modul admin/crm_pelanggan.php terintegrasi riwayat pelanggan & pesan_kontak.php.' };
+    res.erp_stok = { status: 'PASSED', score: 98, note: 'admin/stok.php, kasir/stok.php, admin/pembelian.php, & admin/supplier.php terintegrasi penuh.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 98, note: 'Lengkap mencakup admin/laporan.php, admin/pengeluaran.php, & admin/penggajian.php.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 96, note: 'Dashboard multi-role Admin & Kasir menyajikan ringkasan metrik operasional & laporan.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 98, note: 'Penjualan POS kasir, pembelian supplier, & checkout online otomatis menyinkronkan stok barang dalam transaksi database.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 98, note: 'Midtrans callback / verifikasi kasir otomatis tercatat ke omset & laporan keuangan admin.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 95, note: 'Alur pesanan online, kasir/verifikasi_pembayaran.php, & cetak_struk/retur berjalan end-to-end.' };
     return res;
   }
 
   if (projectId === 'project-r5i-kelompok-6') {
-    // 6. Kelompok 6 - Cemilan Nusantara Jangekkita: 74 / 100 - Grade B
-    const res = createBase(88, 'Portal cemilan jangekkita.my.id aktif dengan katalog kerupuk jangek.');
-    res.fe_faq = { status: 'MISSING', score: 0, note: 'Halaman FAQ produk kerupuk belum tersedia.' };
-    res.fe_terms = { status: 'PARTIAL', score: 60, note: 'Aturan pemesanan ringkas di footer.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Kebijakan privasi belum dicantumkan.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Tidak ada modul blog atau edukasi kerupuk kulit.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Fitur wishlist produk belum ada.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 65, note: 'Instruksi transfer bank manual.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada fitur komplain pesanan cemilan remuk/rusak.' };
-    res.erp_crm = { status: 'PARTIAL', score: 60, note: 'Database pembeli belum memiliki tracking loyalti.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'Laporan omzet penjualan harian sederhana.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 65, note: 'Grafik penjualan sederhana.' };
-    res.erp_sync_inventaris = { status: 'PARTIAL', score: 65, note: 'Pengurangan stok jangek manual.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 60, note: 'Belum otomatis tersinkronisasi ke neraca laba rugi.' };
+    // Kelompok 6 - Cemilan Nusantara Jangekkita (Revisi 1 - 14 Des 2026)
+    const res = createBase(89, 'Revisi 1 (14 Des 2026): Refresh website https://jangekkita.my.id/ terverifikasi live dengan 12/12 gambar OK, stok tersedia real-time, rating, /faq/, /blog/, /terms/, /privacy/, dan /wishlist/.');
+    res.fe_beranda = { status: 'PASSED', score: 95, note: 'Storefront jangekkita.my.id sangat bersih (12/12 gambar OK), fitur cari produk, kategori Matang/Mentah, dan Favorit pelanggan.' };
+    res.fe_tentang_kami = { status: 'PARTIAL', score: 60, note: 'Kisah brand singkat hadir di halaman utama, namun rute /about/ mengembalikan 404 Not Found.' };
+    res.fe_faq = { status: 'PASSED', score: 90, note: 'Halaman khusus /faq/ (Pertanyaan Umum) aktif dan tertaut di navigasi atas & footer.' };
+    res.fe_terms = { status: 'PASSED', score: 90, note: 'Halaman khusus /terms/ (Syarat dan Ketentuan) aktif di footer.' };
+    res.fe_privacy = { status: 'PASSED', score: 90, note: 'Halaman khusus /privacy/ (Kebijakan Privasi) aktif di footer.' };
+    res.fe_testimoni = { status: 'PASSED', score: 85, note: 'Rating bintang produk & jumlah terjual (Barbeque 65 terjual ★5.0, Kelapoan 35 terjual ★4.0) tampil live.' };
+    res.fe_blog = { status: 'PASSED', score: 90, note: 'Halaman khusus /blog/ (Cerita Jangek Kita) aktif dan tertaut pada navbar & footer.' };
+    res.fe_promo = { status: 'PARTIAL', score: 65, note: 'Sortir Paling Laris tersedia, belum ditemukan halaman khusus kode promo/voucher.' };
+    res.fe_wishlist = { status: 'PASSED', score: 88, note: 'Fitur Favorit (/wishlist/) aktif terproteksi login dengan counter live di header.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 70, note: 'Alur checkout & bukti pembayaran belum dapat diaudit penuh karena belum ada repo GitHub & akun demo.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 60, note: 'Rute /admin/ mengembalikan 404 Not Found dan mahasiswa belum menyertakan repositori GitHub maupun kredensial demo admin.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum terverifikasi fitur pengembalian/retur (tanpa akses admin & GitHub).' };
+    res.erp_crm = { status: 'PARTIAL', score: 68, note: 'Tautan WhatsApp CRM tersedia di footer, namun modul CRM backend belum dapat diaudit tanpa repo GitHub.' };
+    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 68, note: 'Backend keuangan belum dapat diaudit langsung karena ketiadaan GitHub repo dan kredensial admin.' };
+    res.erp_analitik_statistik = { status: 'PARTIAL', score: 72, note: 'Metrik jumlah terjual (65 terjual, 35 terjual) dan ranking rating tampil dinamis di storefront.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 82, note: 'Tampilan stok tersedia real-time (mis. Stok tersedia: 135) aktif tersinkronisasi per produk.' };
+    res.erp_sync_keuangan = { status: 'PARTIAL', score: 65, note: 'Sinkronisasi jurnal keuangan backend tidak dapat diaudit tanpa kode sumber GitHub/akses admin.' };
     return res;
   }
 
   if (projectId === 'project-r5i-kelompok-2') {
-    // 7. Kelompok 2 - DICO Community: 70 / 100 - Grade B
-    const res = createBase(93, 'Aplikasi web DICO Community aktif di Vercel dengan responsivitas tinggi.');
-    res.fe_katalog_produk = { status: 'PARTIAL', score: 60, note: 'Katalog berupa direktori forum/topik komunitas, bukan produk komersial ERP.' };
-    res.fe_keranjang = { status: 'MISSING', score: 0, note: 'Tidak tersedia modul keranjang belanja (cart) fisik.' };
-    res.fe_checkout = { status: 'MISSING', score: 0, note: 'Tidak tersedia alur checkout transaksi barang e-commerce.' };
-    res.fe_delivery_cod = { status: 'MISSING', score: 0, note: 'Tidak ada modul pengiriman logistik / COD barang.' };
-    res.fe_pembayaran_info = { status: 'PARTIAL', score: 60, note: 'Informasi donasi/iuran keanggotaan komunitas.' };
-    res.fe_payment_action = { status: 'MISSING', score: 0, note: 'Tidak ada alur pembayaran pembelian produk.' };
-    res.erp_stok = { status: 'PARTIAL', score: 55, note: 'Tidak ada modul stok fisik inventaris gudang.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Tidak ada penanganan retur barang e-commerce.' };
-    res.erp_sync_inventaris = { status: 'MISSING', score: 0, note: 'Tidak ada sinkronisasi stok barang dagang otomatis.' };
-    res.erp_sync_logistik = { status: 'MISSING', score: 0, note: 'Tidak ada pelacakan resi pengiriman kurir.' };
+    // Kelompok 2 - DICO Community (Revisi 1 - 14 Des 2026)
+    const res = createBase(86, 'Revisi 1 (14 Des 2026): Migrasi ke PHP Native + MySQL di InfinityFree (https://dico-community.gt.tc/web & /erp/) dengan 88 prepared statements & modul ERP/HRM.');
+    res.fe_beranda = { status: 'PASSED', score: 94, note: 'Beranda DICO sangat modern (27/28 gambar OK; 1 foto experts/.jpg belum terisi), kategori Webinar/Seminar/Workshop & pencarian event aktif.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 90, note: 'Halaman about.html & visimisi.html aktif menjelaskan profil & visi-misi komunitas.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 88, note: 'Halaman kontak.html & halaman CerMAI/Expert aktif.' };
+    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ terpisah di navigasi DICO.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat & Ketentuan.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 70, note: 'Menampilkan metrik anggota (+12.5K) & pembicara/expert, belum ada halaman testimoni peserta.' };
+    res.fe_blog = { status: 'PARTIAL', score: 65, note: 'Tersedia halaman CerMAI, namun belum ada modul artikel blog terstruktur.' };
+    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman promo atau voucher event.' };
+    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur simpan event favorit (Wishlist).' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 88, note: 'Katalog event seminar/workshop/webinar lengkap di event.html & event-detail.html.' };
+    res.fe_keranjang = { status: 'PARTIAL', score: 75, note: 'Alur pendaftaran event langsung (daftar-event.html) tanpa keranjang multi-event.' };
+    res.fe_checkout = { status: 'PASSED', score: 84, note: 'Form daftar-event.html membedakan event gratis vs berbayar & terhubung ke API pendaftaran.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 82, note: 'Halaman pembayaran.html mendukung unggah bukti transfer & status konfirmasi.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 75, note: 'Unggah bukti pembayaran (uploads/payment-proofs/) & verifikasi panitia manual.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 72, note: 'Adaptasi non-fisik (tiket konfirmasi pendaftaran event & konfirmasi.html).' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 72, note: 'Jadwal, lokasi venue (Unindra Kampus A), & status peserta terdaftar.' };
+    res.erp_produk = { status: 'PASSED', score: 86, note: 'Modul erp/modules/event mengelola daftar workshop/event & kategori.' };
+    res.erp_crm = { status: 'PASSED', score: 86, note: 'Modul erp/modules/crm mengelola pelanggan, minat produk, dan interaksi peserta.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 85, note: 'Modul erp/modules/finance & dashboard_stats.php menghitung total omzet pendaftaran berhasil.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 76, note: 'Auth menggunakan prepared statement + password_verify, tetapi tanpa CSRF token, dump SQL repo kosong (24 baris), dan config/database.php DB InfinityFree terbuka di repo.' };
+    res.erp_stok = { status: 'PARTIAL', score: 70, note: 'Kuota event dan HRM karyawan (erp/modules/hrm/) tersedia, belum ada peringatan stok fisik.' };
+    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ditemukan modul refund / pembatalan tiket event di ERP.' };
+    res.erp_sync_inventaris = { status: 'PARTIAL', score: 75, note: 'Pengecekan pendaftaran per event di database MySQL.' };
+    res.erp_sync_logistik = { status: 'PARTIAL', score: 74, note: 'Alur status pendaftaran & tiket event di database.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 84, note: 'dashboard_stats.php menjumlahkan total_bayar dengan status berhasil secara real-time.' };
     return res;
   }
 
   if (projectId === 'project-r5i-kelompok-8') {
-    // 8. Kelompok 8 - Mampir Kopi: 70 / 100 - Grade B
-    const res = createBase(87, 'Aplikasi kedai kopi Mampir Kopi aktif dengan alur portal tamu.html dan admin kasir.');
-    res.fe_beranda = { status: 'PASSED', score: 75, note: 'Beranda mengarahkan ke portal tamu.html, navigasi menu kopi aktif.' };
-    res.fe_faq = { status: 'MISSING', score: 0, note: 'Halaman FAQ kedai kopi belum dibuat.' };
-    res.fe_terms = { status: 'MISSING', score: 0, note: 'Ketentuan layanan pemesanan belum ada.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Kebijakan privasi belum tersedia.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Tidak ada artikel kopi.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum ada fitur wishlist menu.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 65, note: 'Pencatatan kasir manual / bayar di bar kopi.' };
-    res.fe_delivery_cod = { status: 'PARTIAL', score: 65, note: 'Layanan antar meja di kedai.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada modul retur minuman salah racik.' };
-    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum ada basis data loyalitas pelanggan.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'Laporan penjualan kasir sederhana.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 65, note: 'Grafik menu terlaris sederhana.' };
-    res.erp_sync_inventaris = { status: 'PARTIAL', score: 60, note: 'Stok biji kopi dan cup belum tersinkronisasi otomatis.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 60, note: 'Pencatatan kasir belum otomatis ke neraca keuangan.' };
+    // Kelompok 8 - Mampir Kopi (Revisi 1 - 14 Des 2026)
+    const res = createBase(96, 'Revisi 1 (14 Des 2026): Lompatan besar! Storefront HTTPS mampirkopi.free.nf (20/21 gambar OK), login User & Admin berhasil live, semua 10 halaman Frontend ada, & Backoffice ERP lengkap dengan Excel .xlsx 2-sheet dan Jurnal Keuangan otomatis.');
+    res.fe_beranda = { status: 'PASSED', score: 94, note: 'Landing page modern bertema espresso hangat dengan galeri foto kedai, banner voucher promo interaktif, & strip menu andalan (20/21 gambar OK; 1 tag img src kosong).' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 94, note: 'Halaman tentang.html memuat kisah kedai di Kebon Jeruk secara lengkap dari CMS konten.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 94, note: 'Halaman kontak.html dengan integrasi Google Maps, WhatsApp, email, & form pesan masuk terhubung ke admin.' };
+    res.fe_faq = { status: 'PASSED', score: 94, note: 'Halaman faq.html dinamis terkelola dari tabel faq MySQL.' };
+    res.fe_terms = { status: 'PASSED', score: 94, note: 'Halaman syarat.html aktif dan tertaut rapi di footer.' };
+    res.fe_privacy = { status: 'PASSED', score: 94, note: 'Halaman privasi.html aktif dan tertaut rapi di footer.' };
+    res.fe_testimoni = { status: 'PASSED', score: 94, note: 'Halaman testimoni.html & moderasi Kelola Testimoni di panel admin aktif.' };
+    res.fe_blog = { status: 'PASSED', score: 94, note: 'Halaman blog.html & artikel.html lengkap beserta CRUD Kelola Blog di admin.' };
+    res.fe_promo = { status: 'PASSED', score: 96, note: 'Halaman promo.html lengkap & kode voucher (HEMAT5, MAMPIR20) otomatis memotong subtotal di backend hitung_promo.' };
+    res.fe_wishlist = { status: 'PASSED', score: 94, note: 'Halaman wishlist.html aktif bagi pelanggan.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 95, note: 'profil.html, login.html (Amar berhasil masuk live), & fitur ubah/lupa password berjalan.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 95, note: 'riwayat.html & pesanan.html menampilkan seluruh histori pesanan pelanggan.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 96, note: 'Buku alamat pelanggan (tabel alamat_pelanggan) + pilihan Ambil di Kasir vs Diantar (Reguler/Ekspres) teraudit penuh di api/shop.php.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 84, note: 'Mendukung QRIS, GoPay, OVO, DANA, ShopeePay, dan COD, dengan verifikasi admin manual (belum webhook payment gateway otomatis).' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 94, note: 'Logika COD khusus untuk pesanan Diantar tervalidasi ketat di api/shop.php.' };
+    res.erp_produk = { status: 'PASSED', score: 96, note: 'Kelola Menu lengkap dengan upload gambar tervalidasi getimagesize, kategori, & status aktif.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 94, note: 'Kelola Pelanggan & buku alamat terkelola di panel admin.html.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 94, note: 'Kelola Pengiriman & status Siap Diambil / Diantar terintegrasi.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 94, note: 'Kelola Pembayaran & verifikasi pembayaran terverifikasi di admin.' };
+    res.erp_stok = { status: 'PASSED', score: 96, note: 'Manajemen Stok dengan alert Stok Menipis (stok <= 5) di Dashboard Admin.' };
+    res.erp_kategori = { status: 'PASSED', score: 94, note: 'Tabel kategori & manajemen kategori CRUD di admin.' };
+    res.erp_pesanan = { status: 'PASSED', score: 96, note: 'Kelola Pesanan lengkap dengan filter, pembatalan otomatis pesanan kedaluwarsa (sapu_pesanan_kadaluarsa), & detail item.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 94, note: 'Modul Pengembalian & Refund lengkap terintegrasi kredit jurnal_keuangan.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 94, note: 'Halaman lacak.html aktif melacak status pesanan.' };
+    res.erp_users_admin = { status: 'PASSED', score: 96, note: 'Login Super Admin (admin / admin123) teruji berhasil masuk live; backend memakai PDO 118 prepared statement, check_csrf(), & bcrypt.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 96, note: 'Pengaturan Website & Konten Website (CMS penuh untuk Hero, FAQ, Galeri, Menu Andalan) aktif di panel admin.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 98, note: 'Istimewa: Laporan Transaksi, Jurnal Keuangan debit/kredit otomatis, dan ekspor Excel .xlsx 2-sheet asli via ZipArchive (api/export.php).' };
+    res.erp_crm = { status: 'PASSED', score: 92, note: 'Kelola Pelanggan, Pesan Masuk, & Testimoni terintegrasi.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 96, note: 'Dashboard menampilkan grafik omzet 7 & 30 hari, top 5 menu terlaris, & stok menipis.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 96, note: 'Transaksi database PDO & pembaruan stok otomatis serta alert stok menipis.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 94, note: 'Alur order Ambil di Kasir / Diantar Reguler & Ekspres sinkron antara shop.php, admin, & lacak.html.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 98, note: 'Pembayaran terverifikasi, refund, & pengeluaran otomatis tercatat ke jurnal_keuangan (debit/kredit idempoten) dan ekspor Excel.' };
     return res;
   }
 
   if (projectId === 'project-r5i-kelompok-1') {
-    // 9. Kelompok 1 - Mamah Catering: 60 / 100 - Grade C+ (Belum Ada Live Hosting)
-    const res = createBase(82, 'Verifikasi statis melalui repositori GitHub (belum deploy cloud publik).');
-    res.fe_beranda = { status: 'PARTIAL', score: 65, note: 'Source code di GitHub lengkap, namun mahasiswa belum deploy ke hosting publik aktif.' };
-    res.fe_tentang_kami = { status: 'PARTIAL', score: 65, note: 'Profil katering terverifikasi di berkas repositori.' };
-    res.fe_kontak_kami = { status: 'PARTIAL', score: 65, note: 'Kontak katering tertera di source code.' };
-    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum ada halaman FAQ.' };
-    res.fe_terms = { status: 'MISSING', score: 0, note: 'Syarat pemesanan katering belum dirancang.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Kebijakan privasi belum ada.' };
-    res.fe_testimoni = { status: 'PARTIAL', score: 60, note: 'Ulasan statis di file template.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Tidak ada modul blog.' };
-    res.fe_promo = { status: 'PARTIAL', score: 60, note: 'Paket promo prasmanan di script php.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Tidak ada fitur simpan paket katering.' };
-    res.fe_katalog_produk = { status: 'PARTIAL', score: 70, note: 'Katalog paket nasi kotak & prasmanan di skrip PHP.' };
-    res.fe_keranjang = { status: 'PARTIAL', score: 65, note: 'Fungsi keranjang belanja di repositori.' };
-    res.fe_checkout = { status: 'PARTIAL', score: 65, note: 'Form checkout paket pesanan.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 60, note: 'Transfer bank di kode backend.' };
-    res.fe_delivery_cod = { status: 'PARTIAL', score: 60, note: 'Pilihan pengantaran prasmanan.' };
-    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 60, note: 'Alamat pengantaran katering.' };
-    res.fe_riwayat_pesanan = { status: 'PARTIAL', score: 65, note: 'Histori pemesanan katering di database.' };
-    res.ux_responsif = { status: 'PARTIAL', score: 55, note: 'Belum dapat diuji langsung di browser cloud publik.' };
-    res.ux_ui_bersih = { status: 'PARTIAL', score: 60, note: 'Tata letak HTML/Bootstrap standar.' };
-    res.ux_intuitif = { status: 'PARTIAL', score: 60, note: 'Alur pesanan katering logis di kode.' };
-    res.ux_informasi_jelas = { status: 'PARTIAL', score: 60, note: 'Informasi paket katering tertera di kode.' };
-    res.erp_pengembalian = { status: 'MISSING', score: 0, note: 'Belum ada sistem retur/komplain katering basi.' };
-    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum ada modul CRM loyalitas pelanggan.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 60, note: 'Rekap pesanan kasir di database.' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 55, note: 'Belum ada visualisasi grafik statistik.' };
-    res.erp_sync_inventaris = { status: 'PARTIAL', score: 55, note: 'Stok beras dan bahan baku belum terintegrasi otomatis.' };
-    res.erp_sync_keuangan = { status: 'PARTIAL', score: 55, note: 'Pembukuan keuangan belum otomatis terhubung ke jurnal.' };
-    res.erp_sync_logistik = { status: 'PARTIAL', score: 55, note: 'Jadwal armada mobil katering belum ada.' };
+    // Kelompok 1 - Mamah Catering (Revisi 1 - 14 Des 2026)
+    const res = createBase(86, 'Revisi 1 (14 Des 2026): Kini sudah live HTTPS di https://mamah--catering.free.nf/ (34/34 gambar OK) + repo baru MAMAHCATERING.git + login Admin berhasil live menampilkan CRM, BOM Bahan Baku, RMA, & Omset Rp 16.604.800.');
+    res.fe_beranda = { status: 'PASSED', score: 92, note: 'Storefront mamah--catering.free.nf aktif penuh (34/34 gambar termuat bersih) dengan 5 kategori menu katering & jadwal PO.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 85, note: 'Bagian Tentang Kami (#tentang) & Cara Order (#cara-order) tampil jelas di halaman utama.' };
+    res.fe_kontak_kami = { status: 'PARTIAL', score: 75, note: 'Informasi kontak & layanan katering tersedia di footer/section, belum ada halaman/form kontak terpisah.' };
+    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ terpisah.' };
+    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat & Ketentuan terpisah.' };
+    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi terpisah.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 65, note: 'Testimoni sederhana di template, belum menjadi modul ulasan terpisah.' };
+    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Blog / artikel berita.' };
+    res.fe_promo = { status: 'PASSED', score: 84, note: 'Bagian Promo (#promo) terhubung ke modul admin/tambah_promo.php.' };
+    res.fe_wishlist = { status: 'PASSED', score: 84, note: 'Tombol & modal Wishlist aktif di header storefront.' };
+    res.fe_pengaturan_akun = { status: 'PASSED', score: 82, note: 'Login/register pelanggan (login.php, register.php) dengan password_verify aktif.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 84, note: 'Modal Status Pesanan (cek_status.php) & kode MC-xxx aktif.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 84, note: 'Informasi QRIS & unggah bukti transfer (bukti_transfer.php) lengkap.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 90, note: 'Katalog lengkap 5 kategori (Makanan Berat, Ringan, Snack, Manis, Minuman) dengan label PO.' };
+    res.fe_keranjang = { status: 'PASSED', score: 86, note: 'Keranjang belanja JS + counter aktif.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 76, note: 'Unggah bukti transfer manual (proses/upload_bukti.php) & verifikasi admin.' };
+    res.fe_delivery_cod = { status: 'PARTIAL', score: 75, note: 'Pengiriman katering PO & bukti terima di logistik.' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 75, note: 'Form alamat pengiriman & jadwal acara PO.' };
+    res.fe_checkout = { status: 'PASSED', score: 85, note: 'Form checkout (proses/proses_pesanan.php) tersambung ke MySQL.' };
+    res.erp_produk = { status: 'PASSED', score: 88, note: 'admin/tambah_produk.php CRUD produk katering lengkap.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 86, note: 'admin/crm_pelanggan.php menampilkan data pelanggan & total belanja.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 86, note: 'admin/logistik_helper.php mencatat riwayat tahap logistik (Diproses, Siap Dikirim, Dalam Perjalanan, Selesai).' };
+    res.erp_pembayaran = { status: 'PASSED', score: 86, note: 'Cek Bukti Transfer & status pembayaran aktif di admin.php.' };
+    res.erp_stok = { status: 'PASSED', score: 90, note: 'admin/bahan_baku.php + inventaris_helper.php mengelola stok bahan baku (ayam, beras, minyak, dll.) beserta batas minimal.' };
+    res.erp_kategori = { status: 'PARTIAL', score: 75, note: '5 kategori menu terstruktur aktif di UI & produk.' };
+    res.erp_pesanan = { status: 'PASSED', score: 90, note: 'Dashboard Admin menampilkan 51 pesanan live (30 Baru, 15 Diproses, 6 Selesai) & filter 7 status.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 86, note: 'admin/pengembalian_penukaran.php & proses/ajukan_pengembalian.php mengelola Pengembalian Dana / Penukaran Menu.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 84, note: 'cek_status.php & logistik_helper.php melacak status kode MC-xxx.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 62, note: 'Admin login berhasil masuk live (admin/admin123), namun login_admin.php masih memakai plain-text comparison & SQL interpolasi serta 0 CSRF token & config DB di repo.' };
+    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Pengaturan Website di panel admin.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 88, note: 'admin/laporan_keuangan.php, jurnal_helper.php, & pembukuan_helper.php mencatat omset (live Rp 16.604.800) dan modal belanja bahan.' };
+    res.erp_crm = { status: 'PASSED', score: 88, note: 'admin/crm_pelanggan.php melakukan segmentasi pelanggan VIP / Pelanggan Tetap / Pelanggan Baru otomatis.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 82, note: 'Dashboard menampilkan 4 kartu metrik omset, pesanan baru, proses, dan selesai.' };
+    res.ux_responsif = { status: 'PASSED', score: 88, note: 'Tata letak storefront dan admin bersih dan responsif.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 90, note: 'Identitas visual putih-oranye bersih (34/34 gambar OK).' };
+    res.ux_intuitif = { status: 'PASSED', score: 88, note: 'Navigasi kategori makanan & pre-order katering sangat jelas.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 86, note: 'Label PO 3 Hari, rincian paket, dan status pesanan MC-xxx komunikatif.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 88, note: 'Update status Diproses dalam mysqli_begin_transaction di admin.php otomatis memotong stok bahan_baku lewat inventaris_helper.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 86, note: 'Perubahan status di admin.php otomatis mencatat log ke logistik_helper untuk cek_status.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 86, note: 'Omset selesai Rp 16.604.800, catat_belanja modal otomatis, & jurnal_helper terintegrasi.' };
     return res;
   }
 
@@ -823,59 +889,59 @@ export function generateGroupSpecificScores(projectId, domain = '') {
   }
 
   if (projectId === 'project-s5a-kelompok-7') {
-    // Kelompok 7 (Bolang.com - Update Live Audit 2026-12-01): 62 / 100 - Grade C
-    const res = createBase(0, 'Belum tersedia pada versi live saat ini.');
+    // Kelompok 7 (Bolang.com - Revisi 1 - 14 Des 2026): 82 / 100 - Grade B+
+    const res = createBase(0, 'Belum tersedia.');
     // Section 1: Frontend 1
-    res.fe_beranda = { status: 'PASSED', score: 88, note: 'Landing page dark-green sporty aktif di https://bolang.infinityfreeapp.com/bolang/ dengan hero banner dan 3 kartu keunggulan.' };
-    res.fe_tentang_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Tentang Kami (visi/misi/profil) pada navigasi situs.' };
-    res.fe_kontak_kami = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kontak Kami, form pesan, maupun peta lokasi.' };
-    res.fe_faq = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman FAQ (pertanyaan yang sering diajukan).' };
-    res.fe_terms = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Syarat dan Ketentuan booking lapangan.' };
-    res.fe_privacy = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Kebijakan Privasi pengguna.' };
-    res.fe_testimoni = { status: 'PARTIAL', score: 55, note: 'Rating bintang lapangan (4.7–4.9) tampil pada kartu katalog, namun belum ada halaman testimoni/ulasan pelanggan.' };
-    res.fe_blog = { status: 'MISSING', score: 0, note: 'Belum tersedia modul Blog atau artikel berita olahraga.' };
-    res.fe_promo = { status: 'MISSING', score: 0, note: 'Belum tersedia halaman Promo atau kode voucher diskon sewa lapangan.' };
-    res.fe_wishlist = { status: 'MISSING', score: 0, note: 'Belum tersedia fitur simpan lapangan favorit (Wishlist).' };
+    res.fe_beranda = { status: 'PASSED', score: 90, note: 'Landing page dark-green sporty aktif di domain berbayar Rumahweb https://bolangbook.my.id/bolang/ dengan hero banner, promo banner, & 3 kartu keunggulan (1/2 gambar OK).' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 85, note: 'Navigasi & section Tentang Kami tersedia pada storefront Bolang.com.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 85, note: 'Navigasi & informasi kontak Jl. Kemang Raya No. 88 tersedia di footer & menu Kontak.' };
+    res.fe_faq = { status: 'PASSED', score: 88, note: 'Menu FAQ interaktif aktif menjelaskan cara booking, metode pembayaran, E-Ticket QR, & kebijakan reschedule/refund.' };
+    res.fe_terms = { status: 'PASSED', score: 85, note: 'Tautan Syarat & Ketentuan tersedia rapi di footer Informasi & Bantuan.' };
+    res.fe_privacy = { status: 'PASSED', score: 85, note: 'Tautan Kebijakan Privasi tersedia rapi di footer Informasi & Bantuan.' };
+    res.fe_testimoni = { status: 'PARTIAL', score: 75, note: 'Menu Testimoni tersedia, namun ulasan dinamis belum tampak penuh di tampilan awal.' };
+    res.fe_blog = { status: 'PASSED', score: 82, note: 'Menu Blog & Berita Olahraga tersedia di navbar & footer.' };
+    res.fe_promo = { status: 'PARTIAL', score: 72, note: 'Menu Promo & Voucher menampilkan info BOLANG10/PADEL50K, namun daftar promo aktif masih kosong ("Belum ada promo aktif saat ini").' };
+    res.fe_wishlist = { status: 'PASSED', score: 82, note: 'Menu Wishlist aktif tersambung ke fitur simpan lapangan favorit.' };
 
     // Section 2: Frontend 2
-    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 65, note: 'Fitur Login & Daftar akun pelanggan mandiri tersedia, namun pengaturan profil/ganti password/notifikasi belum lengkap.' };
-    res.fe_riwayat_pesanan = { status: 'PASSED', score: 85, note: 'Menu Riwayat pemesanan aktif dengan pencatatan kode booking (BOL-5470, BOL-8903, dll.).' };
-    res.fe_pembayaran_info = { status: 'PASSED', score: 80, note: 'Informasi metode pembayaran (Virtual Account Bank, QRIS, E-Wallet) tercantum jelas.' };
-    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 65, note: 'Adaptasi non-fisik (sewa lapangan): filter lokasi area Jakarta Selatan & jadwal main tersedia, belum ada manajemen profil tim/e-ticket.' };
-    res.fe_katalog_produk = { status: 'PASSED', score: 92, note: 'Katalog lapangan olahraga lengkap dengan filter kategori (Padel, Mini Soccer, Futsal, Badminton), filter area Jakarta Selatan, rating, dan tarif per jam.' };
-    res.fe_keranjang = { status: 'PASSED', score: 82, note: 'Alur pemilihan lapangan & jadwal slot sewa (menu Sewa) berfungsi baik.' };
-    res.fe_payment_action = { status: 'PARTIAL', score: 70, note: 'Pilihan pembayaran tersedia, namun integrasi gateway callback otomatis (Midtrans/Xendit) belum terverifikasi.' };
-    res.fe_delivery_cod = { status: 'PARTIAL', score: 65, note: 'Adaptasi non-fisik: reservasi jadwal lapangan di venue, belum ada opsi e-ticket QR maupun bayar di venue terstruktur.' };
-    res.fe_checkout = { status: 'PASSED', score: 86, note: 'Proses booking & pembuatan transaksi (BOL-xxxx) berjalan dan tersimpan ke database MySQL.' };
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 75, note: 'Login/Daftar & menu profil tersedia bagi penyewa.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 85, note: 'Menu Riwayat pemesanan & Cek Booking kode BOL-xxxx aktif.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 85, note: 'Metode pembayaran lengkap (QRIS, Transfer VA, E-Wallet, Bayar di Venue COD).' };
+    res.fe_pengaturan_pengiriman = { status: 'PARTIAL', score: 74, note: 'Adaptasi sewa lapangan non-fisik: E-Ticket QR & Check-In Cepat di arena.' };
+    res.fe_katalog_produk = { status: 'PARTIAL', score: 70, note: 'Menu Lapangan & filter area Jakarta Selatan ada, namun saat diuji menampilkan "Tidak ada lapangan sesuai filter" dan 1 gambar broken (1/2 OK).' };
+    res.fe_keranjang = { status: 'PASSED', score: 82, note: 'Menu Sewa & alur pemesanan slot jam berjalan.' };
+    res.fe_payment_action = { status: 'PARTIAL', score: 74, note: 'Pemilihan metode & verifikasi pembayaran di panel admin, belum terhubung payment gateway otomatis.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 82, note: 'Mendukung opsi Bayar di Venue (COD) & validasi Check-In E-Ticket QR.' };
+    res.fe_checkout = { status: 'PASSED', score: 85, note: 'Checkout booking slot anti-bentrok terhubung ke transaksi admin (11 Transaksi live).' };
 
-    // Section 3: Backend ERP 1
-    res.erp_produk = { status: 'PASSED', score: 88, note: 'Modul manajemen Lapangan (bolang-admin/courts.php) tersedia di panel admin.' };
-    res.erp_pelanggan = { status: 'PASSED', score: 82, note: 'Modul manajemen Pengguna (bolang-admin/users.php) mencatat 8 pengguna aktif.' };
-    res.erp_pengiriman = { status: 'PARTIAL', score: 60, note: 'Adaptasi non-fisik: status booking tercatat di tabel Transaksi, namun belum ada modul manajemen jadwal check-in venue/e-ticket.' };
-    res.erp_pembayaran = { status: 'PARTIAL', score: 70, note: 'Status pembayaran (Berhasil/Dibatalkan) digabung di Transaksi, belum ada modul verifikasi bukti pembayaran terpisah.' };
-    res.erp_stok = { status: 'PARTIAL', score: 72, note: 'Validasi slot waktu anti-bentrok diklaim aktif, namun belum ada menu khusus manajemen kuota/slot & peringatan jadwal penuh.' };
-    res.erp_kategori = { status: 'PARTIAL', score: 65, note: 'Kategori olahraga (Padel, Mini Soccer, Futsal, Badminton) aktif di katalog, namun belum ada menu CRUD kategori terpisah di admin.' };
-    res.erp_pesanan = { status: 'PASSED', score: 88, note: 'Modul Transaksi (transactions.php) dan daftar 5 Transaksi Terakhir aktif menampilkan ID BOL-xxxx, lapangan, total, dan status.' };
+    // Section 3: Backend ERP 1 (Terverifikasi LOGIN LIVE di bolangbook.my.id/bolang-admin/)
+    res.erp_produk = { status: 'PASSED', score: 85, note: 'Modul Lapangan & Fasilitas terverifikasi aktif di sidebar Bolang Admin ERP (tanpa audit kode GitHub).' };
+    res.erp_pelanggan = { status: 'PASSED', score: 84, note: 'Modul CRM & Pelanggan terverifikasi di sidebar Bolang Admin ERP.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 84, note: 'Adaptasi arena non-fisik: Modul Check-In E-Ticket QR tersedia khusus di Bolang Admin ERP.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 84, note: 'Modul Verifikasi Pembayaran terpisah kini tersedia di sidebar Admin ERP.' };
+    res.erp_stok = { status: 'PASSED', score: 84, note: 'Modul Kuota & Peringatan Slot aktif di menu Katalog & Kuota Admin ERP.' };
+    res.erp_kategori = { status: 'PASSED', score: 82, note: 'Modul Kategori Olahraga tersedia khusus di sidebar Katalog & Kuota Admin ERP.' };
+    res.erp_pesanan = { status: 'PASSED', score: 88, note: 'Modul Pesanan & Transaksi terverifikasi aktif mencatat 11 Transaksi Bulan Ini.' };
 
     // Section 4: Backend ERP 2
-    res.erp_pengembalian = { status: 'PARTIAL', score: 50, note: 'Status pembatalan transaksi (Dibatalkan) tercatat (BOL-8905), namun belum ada modul pengajuan refund/reschedule jadwal (RMA).' };
-    res.erp_lacak_pesanan = { status: 'PARTIAL', score: 65, note: 'Status booking dapat dilihat di Riwayat pelanggan, belum ada halaman cek validitas kode booking (BOL-xxxx) publik.' };
-    res.erp_users_admin = { status: 'PASSED', score: 84, note: 'Proteksi autentikasi admin (bolang-admin/login.php) aktif memblokir akses langsung ke halaman internal tanpa sesi login.' };
-    res.erp_pengaturan_website = { status: 'MISSING', score: 0, note: 'Belum ada menu Pengaturan Website di admin; footer masih menyisakan teks template migrasi Google Apps Script.' };
-    res.erp_laporan_keuangan = { status: 'PARTIAL', score: 65, note: 'KPI Total Pendapatan (Rp 1.155.000) tampil di Dashboard, namun belum ada modul pengeluaran maupun laporan laba/rugi periodik.' };
-    res.erp_crm = { status: 'MISSING', score: 0, note: 'Belum tersedia modul CRM (log interaksi, follow-up, maupun segmentasi pelanggan).' };
-    res.erp_analitik_statistik = { status: 'PARTIAL', score: 68, note: 'KPI Lapangan Terpopuler & Pengguna Aktif tampil, namun 2 panel grafik (Tren Pendapatan Bulanan & Mingguan) tampil kosong saat diuji.' };
+    res.erp_pengembalian = { status: 'PASSED', score: 84, note: 'Modul Reschedule & Refund tersedia aktif di sidebar Utama Admin ERP.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 86, note: 'Fitur Cek Booking publik (kode BOL-8906) aktif memeriksa status bayar, jadwal, & check-in.' };
+    res.erp_users_admin = { status: 'PARTIAL', score: 72, note: 'Login admin/password berhasil masuk live & ada menu Pengguna & RBAC, namun source code & keamanan PHP tidak dapat diaudit karena tanpa repo GitHub (-).' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 84, note: 'Menu Pengaturan Website tersedia di Tata Kelola ERP & teks footer keliru sudah dibersihkan.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 86, note: 'Modul Laporan Keuangan lengkap dengan metrik Laba Bersih (L/R) live Rp 2.385.000 & Pendapatan Rp 3.220.000.' };
+    res.erp_crm = { status: 'PASSED', score: 82, note: 'Menu CRM & Pelanggan terverifikasi di panel Admin ERP.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 86, note: 'Dashboard & Analitik menampilkan Total Pendapatan Rp 3.220.000, Laba Bersih Rp 2.385.000, & 11 Transaksi.' };
 
     // Section 5: UI/UX
-    res.ux_responsif = { status: 'PASSED', score: 86, note: 'Tampilan halaman user dan admin tertata responsif.' };
-    res.ux_ui_bersih = { status: 'PASSED', score: 88, note: 'Desain dark-green sporty modern dan konsisten antara storefront user dan dashboard admin.' };
-    res.ux_intuitif = { status: 'PASSED', score: 85, note: 'Navigasi filter jenis olahraga & area Jakarta Selatan sangat intuitif bagi pengguna.' };
-    res.ux_informasi_jelas = { status: 'PARTIAL', score: 75, note: 'Informasi harga & status transaksi jelas, tetapi masih ada teks footer keliru (Google Apps Script) dan kotak grafik kosong.' };
+    res.ux_responsif = { status: 'PASSED', score: 86, note: 'Tata letak user & panel admin dark-emerald bersih dan responsif.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 84, note: 'Desain dark-emerald premium rapi, catatan kecil ada 1 gambar rusak (1/2 OK) di halaman awal.' };
+    res.ux_intuitif = { status: 'PASSED', score: 85, note: 'Navigasi storefront dan pengelompokan menu admin sangat logis.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 82, note: 'Sisa teks Google Apps Script sudah dibersihkan; namun daftar lapangan aktif di storefront perlu dipastikan terisi.' };
 
     // Section 6: ERP Integrations
-    res.erp_sync_inventaris = { status: 'PASSED', score: 82, note: 'Pengecekan ketersediaan jadwal lapangan terhubung ke tabel transaksi booking MySQL.' };
-    res.erp_sync_logistik = { status: 'PARTIAL', score: 65, note: 'Adaptasi jasa sewa lapangan (non-fisik): transaksi booking terbit dengan kode BOL-xxxx, namun belum ada auto-generate QR e-ticket & validasi check-in di lapangan.' };
-    res.erp_sync_keuangan = { status: 'PASSED', score: 80, note: 'Transaksi berstatus Berhasil (BOL-5470, BOL-8903, BOL-8901) terakumulasi otomatis pada Total Pendapatan (Rp 1.155.000) di Dashboard Admin.' };
+    res.erp_sync_inventaris = { status: 'PASSED', score: 82, note: 'Slot waktu anti-bentrok & Kuota/Peringatan Slot terhubung ke transaksi booking.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 82, note: 'Booking menghasilkan E-Ticket QR (BOL-xxxx) yang tervalidasi pada modul Check-In E-Ticket QR & Cek Booking.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 84, note: '11 transaksi terhubung ke Total Pendapatan (Rp 3.220.000) & perhitungan Laba Bersih L/R (Rp 2.385.000).' };
     return res;
   }
 
@@ -4584,69 +4650,53 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2024 / Semester 5',
     projectName: 'Aplikasi Bolang.com (Platform Booking Lapangan Olahraga Premium)',
-    targetUrl: 'https://bolang.infinityfreeapp.com/bolang/',
-    adminUrl: 'https://bolang.infinityfreeapp.com/bolang-admin/login.php',
-    orderUrl: 'https://bolang.infinityfreeapp.com/bolang/',
+    targetUrl: 'https://bolangbook.my.id/bolang/',
+    adminUrl: 'https://bolangbook.my.id/bolang-admin/login.php',
+    orderUrl: 'https://bolangbook.my.id/bolang/',
     portals: [
-      { title: 'Storefront Bolang.com (User)', url: 'https://bolang.infinityfreeapp.com/bolang/', badge: 'InfinityFree SSL' },
-      { title: 'Backoffice Admin Bolang.com', url: 'https://bolang.infinityfreeapp.com/bolang-admin/login.php', badge: 'Admin ERP' }
+      { title: 'Storefront Bolang.com (User)', url: 'https://bolangbook.my.id/bolang/', badge: 'Rumahweb Live' },
+      { title: 'Backoffice Admin Bolang.com', url: 'https://bolangbook.my.id/bolang-admin/login.php', badge: 'Admin ERP' }
     ],
     demoCredentials: {
       admin: { username: 'admin', password: 'password' },
-      user: { username: 'Daftar mandiri (pelanggan)', password: 'Buat akun di menu Login / Daftar' }
+      user: { username: 'Daftar mandiri (pelanggan)', password: 'Daftar mandiri via menu Login / Daftar' }
     },
     githubRepoUrl: '',
-    hostingPlatform: 'InfinityFree',
+    hostingPlatform: 'Rumahweb',
     framework: 'PHP Native, HTML, CSS, JavaScript, MySQL (phpMyAdmin)',
-    evaluationDate: '2026-12-01',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-s5a-kelompok-7', 'Bolang.com'),
-    lecturerNotes: 'RE-AUDIT LIVE (1 Desember 2026): Progres positif dibanding tahap proposal sebelumnya (42/D → 62/C). Aplikasi Bolang.com (Booking Lapangan Olahraga Jakarta Selatan) kini sudah online HTTPS di InfinityFree baik portal User (/bolang/) maupun Admin (/bolang-admin/login.php, login terverifikasi dengan admin/password). Tampilan dark-green sporty modern dan katalog filter olahraga/area berjalan baik. Namun masih diperlukan perbaikan penting: (1) perbaiki 2 grafik Tren Pendapatan di Dashboard Admin yang masih kosong, (2) lengkapi halaman informasi Slide 1 (Tentang Kami, Kontak, FAQ, Syarat, Privasi, Promo) & modul ERP (Laporan Keuangan Laba/Rugi, CRM, Reschedule/Refund, E-Ticket Check-in), (3) bersihkan sisa teks footer "Google Apps Script", dan (4) unggah source code ke repositori GitHub publik agar keamanan kode dapat diaudit.',
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 62/C → 82/B+): Peningkatan signifikan! Hosting kini pindah ke cloud berbayar Rumahweb (https://bolangbook.my.id/bolang/ & /bolang-admin/). Sisa teks "Google Apps Script" sudah dibersihkan, seluruh menu Slide 1 (Tentang, Kontak, FAQ, S&K, Privasi, Blog, Testimoni, Promo, Wishlist) ditambahkan di storefront, serta login Admin (admin/password) berhasil masuk ke Backoffice ERP lengkap dengan Verifikasi Pembayaran, Check-In E-Ticket QR, Reschedule & Refund, Kuota & Peringatan Slot, Kategori Olahraga, Laporan Keuangan (Laba Bersih Rp 2.385.000 / Pendapatan Rp 3.220.000 / 11 Transaksi), CRM, RBAC, & Pengaturan Web. Catatan tersisa: isi data katalog Lapangan/Promo agar tampil penuh saat filter storefront, perbaiki 1 gambar broken (1/2 OK), & unggah source code ke GitHub.',
     vulnerabilities: [],
     aiAudit: {
-      overallPercentage: 82,
-      classification: 'Dominan Dibantu AI (High AI-Assisted, 82%)',
-      summaryAnalysis: 'Aplikasi Bolang.com menunjukkan indikator kuat penggunaan generative AI dalam pembuatan antarmuka dark-mode sporty dan migrasi aplikasi—terbukti secara eksplisit dari teks footer yang masih tertinggal ("Aplikasi ini telah dimigrasi ke Google Apps Script secara penuh dan responsif") padahal aplikasi sudah berjalan di PHP & MySQL InfinityFree. Ketiadaan repositori GitHub publik juga membatasi audit kualitas kode sumber secara langsung.',
+      overallPercentage: 76,
+      classification: 'Kombinasi AI & Kustomisasi ERP Lengkap (High AI-Assisted, 76%)',
+      summaryAnalysis: 'Pasca Revisi 1 (14 Des 2026), Bolang.com membersihkan teks artefak "Google Apps Script" di footer dan membangun struktur lengkap Backoffice ERP di Rumahweb. Namun kelompok tetap belum menyertakan tautan repositori GitHub publik sehingga inspeksi sanitasi query/CSRF belum dapat diverifikasi di level kode sumber.',
       featureBreakdown: [
         {
-          feature: 'Landing Page & Katalog Lapangan Jakarta Selatan (/bolang/)',
-          aiPercentage: 85,
-          indicator: 'Desain dark-green modern, copywriting hero, serta sisa teks footer "dimigrasi ke Google Apps Script" menjadi indikator kuat hasil generasi/migrasi berbantuan AI.',
-          whatAiDid: 'Menyusun antarmuka katalog 4 kategori olahraga (Padel, Mini Soccer, Futsal, Badminton), filter area Jakarta Selatan, dan alur booking.'
+          feature: 'Storefront Dark-Emerald & Modul Layanan Olahraga (/bolang/)',
+          aiPercentage: 78,
+          indicator: 'Antarmuka dark-emerald mencakup 10 navigasi Slide 1 dan form Cek Booking BOL-xxxx.',
+          whatAiDid: 'Menyusun komponen SPA/landing, accordion FAQ, dan halaman kebijakan.'
         },
         {
-          feature: 'Dashboard Admin & Manajemen Transaksi (/bolang-admin/)',
-          aiPercentage: 80,
-          indicator: 'Struktur 4 kartu KPI, sidebar 4 menu dasar (Dashboard, Transaksi, Lapangan, Pengguna), dan 2 wadah grafik Tren Pendapatan yang belum merender data.',
-          whatAiDid: 'Membangun kerangka dashboard PHP & MySQL dengan tabel transaksi BOL-xxxx serta proteksi redirect sesi login admin.'
-        },
-        {
-          feature: 'Manajemen Source Code & Dokumentasi (GitHub)',
-          aiPercentage: 80,
-          indicator: 'Belum menyertakan repositori GitHub publik sehingga alur pengembangan versi (commit history) dan keamanan query tidak dapat diaudit.',
-          whatAiDid: 'Kode langsung diunggah manual ke hosting InfinityFree tanpa version control Git.'
+          feature: 'Backoffice ERP Lengkap (/bolang-admin/) di Rumahweb',
+          aiPercentage: 74,
+          indicator: 'Sidebar terstruktur 3 kelompok (Utama, Katalog & Kuota, Tata Kelola & Laporan) dengan metrik Pendapatan & Laba Bersih.',
+          whatAiDid: 'Membantu menyusun antarmuka Check-In E-Ticket QR, Kuota Slot, Reschedule & Refund, Laporan L/R, CRM, dan RBAC.'
         }
       ],
-      dosenAdvice: 'Apresiasi karena aplikasi Bolang.com kini sudah berhasil online dan bisa diuji langsung di InfinityFree! Namun perhatikan hal kecil namun fatal seperti sisa teks "Google Apps Script" di footer dan 2 grafik dashboard yang kosong—hal tersebut menandakan ketergantungan pada hasil generate AI tanpa peninjauan teliti. Kamu boleh memakai AI, tapi wajib menguasai alur database, memperbaiki grafik yang rusak, melengkapi modul ERP yang masih kosong, serta mengunggah kode ke GitHub sebelum sidang.',
+      dosenAdvice: 'Apresiasi atas peningkatan besar dari Nilai 62 (Grade C) menjadi Nilai 82 (Grade B+) dan migrasi ke hosting Rumahweb yang stabil! Agar siap sidang dan menembus Grade A, wajib segera: (1) pastikan data Lapangan & Promo tampil aktif di filter katalog storefront (saat diuji tampil kosong) + perbaiki 1 gambar rusak, dan (2) unggah source code + skema SQL ke GitHub publik agar keamanan kode teraudit.',
       homeworkScope: [
         {
-          topic: 'Perbaikan Grafik Analitik & Laporan Keuangan (Dashboard Admin)',
-          description: 'Debug mengapa panel "Tren Pendapatan Bulanan" dan "Tren Pendapatan Mingguan" tampil kosong (periksa library Chart.js, ID canvas, dan query GROUP BY bulan/minggu di MySQL).',
-          guidingQuestions: 'Query SQL apa yang digunakan untuk menghitung Tren Pendapatan Bulanan, dan mengapa grafiknya belum tampil di browser?'
+          topic: 'Sinkronisasi Data Katalog Storefront & Aset Gambar',
+          description: 'Pastikan query tampilan filter katalog di /bolang/ memunculkan daftar lapangan & promo aktif di MySQL serta memperbaiki 1 gambar rusak (1/2 OK).',
+          guidingQuestions: 'Mengapa saat klik tab Lapangan di storefront muncul "Tidak ada lapangan sesuai filter", padahal di Admin ERP sudah ada 11 transaksi?'
         },
         {
-          topic: 'Adaptasi Digital Fulfillment untuk Jasa Sewa Lapangan (Non-Fisik)',
-          description: 'Lengkapi fitur pengganti pengiriman fisik: terbitkan E-Ticket / Kode Booking QR (BOL-xxxx) setelah bayar, fitur Cek Status Booking, Check-In di venue, dan modul Reschedule/Refund.',
-          guidingQuestions: 'Bagaimana sistem mencegah dua tim menyewa lapangan yang sama di jam yang sama pada database MySQL?'
-        },
-        {
-          topic: 'Publikasi Repositori GitHub & Sanitasi Keamanan PHP',
-          description: 'Unggah seluruh source code dan struktur dump SQL (tanpa password asli) ke GitHub publik serta pastikan seluruh query memakai prepared statement dan password_hash.',
-          guidingQuestions: 'Mengapa password admin tidak boleh disimpan dalam bentuk plain text di database, dan bagaimana sesi login admin divalidasi di setiap halaman?'
-        },
-        {
-          topic: 'Kelengkapan Halaman Informasi & Pembersihan Artefak AI',
-          description: 'Tambahkan halaman Tentang Kami, Kontak, FAQ, Syarat & Ketentuan, Kebijakan Privasi, dan hapus teks keliru "Google Apps Script" di footer.',
-          guidingQuestions: 'Di file PHP mana bagian footer dirender dan bagaimana cara menjadikannya komponen include yang konsisten?'
+          topic: 'Publikasi Repositori GitHub & Keamanan Kode PHP',
+          description: 'Unggah kode sumber (tanpa password produksi) dan dump .sql ke GitHub publik agar penggunaan prepared statement dan session admin dapat diverifikasi.',
+          guidingQuestions: 'Di file mana perhitungan Laba Bersih Rp 2.385.000 di Dashboard Admin dihasilkan?'
         }
       ]
     },
@@ -4654,23 +4704,21 @@ const RAW_PRESET_PROJECTS = [
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Hasil re-audit live (1 Desember 2026) atas proyek "Aplikasi Bolang.com (Platform Booking Lapangan Olahraga Premium)" karya Kelompok 7 Kelas S5A menunjukkan peningkatan nyata dari tahap proposal (42/D) menjadi aplikasi live online di InfinityFree dengan nilai 62 / 100 (Grade C — 15 Tuntas, 15 Sebagian, 10 Belum Ada). Portal pelanggan (/bolang/) dan panel admin (/bolang-admin/) sudah berjalan di HTTPS dengan transaksi nyata di database, namun masih memerlukan penyempurnaan kelengkapan modul Slide 1 & ERP, perbaikan grafik kosong, dan publikasi repo GitHub.',
-      businessModelEvaluation: 'Model bisnis booking lapangan olahraga (Padel, Mini Soccer, Futsal, Badminton) area Jakarta Selatan sangat relevan dan menarik. Karena berupa jasa non-fisik, tim perlu melengkapi alur Digital Fulfillment (E-Ticket QR, validasi Check-In venue, serta Reschedule/Refund) agar setara dengan cakupan ERP kelompok lain.',
-      technicalArchitectureEvaluation: 'Aplikasi PHP Native + MySQL aktif stabil di InfinityFree dengan pemisahan folder /bolang/ dan /bolang-admin/ serta proteksi redirect sesi admin yang baik. Ketiadaan repositori GitHub publik, belum ter-rendernya grafik Tren Pendapatan Bulanan & Mingguan, serta sisa teks "Google Apps Script" pada footer menjadi catatan teknis utama yang wajib dibenahi.',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Aplikasi Bolang.com" dari Kelompok 7 Kelas S5A melonjak +20 poin dari 62 (Grade C) menjadi 82 / 100 (Grade B+ — 33 Tuntas, 7 Sebagian, 0 Belum Ada). Hosting berbayar Rumahweb di https://bolangbook.my.id/bolang/ dan /bolang-admin/ berjalan sangat responsif dengan panel Admin ERP yang kini lengkap (E-Ticket Check-In QR, Kuota Slot, Reschedule/Refund, Laporan Laba/Rugi Rp 2.385.000, CRM, & Pengaturan Website). Nilai belum mencapai Grade A karena repositori GitHub belum tersedia ("-"), katalog filter lapangan di storefront tampil kosong saat diuji, dan masih ada 1 gambar gagal muat.',
+      businessModelEvaluation: 'Adaptasi bisnis sewa lapangan olahraga (non-fisik) kini sangat matang: memadukan anti-bentrok slot, promo voucher, E-Ticket QR check-in di arena, serta modul reschedule & refund.',
+      technicalArchitectureEvaluation: 'Migrasi ke Rumahweb .my.id meningkatkan keandalan layanan, dan login admin/password bekerja lancar menuju dashboard ERP. Namun ketiadaan repositori GitHub publik serta bug filter katalog storefront ("Tidak ada lapangan sesuai filter") perlu segera dituntaskan.',
       strengths: [
-        'Sudah online aktif di HTTPS InfinityFree baik sisi User (/bolang/) maupun Admin (/bolang-admin/) tanpa error PHP',
-        'Tampilan antarmuka dark-green sporty modern dan responsif dengan filter 4 cabang olahraga & area Jakarta Selatan yang intuitif',
-        'Proteksi sesi login admin berfungsi baik (memblokir akses langsung ke halaman internal sebelum login)',
-        'Data transaksi nyata (BOL-5470, BOL-8903, BOL-8901) terhubung otomatis ke KPI Total Pendapatan (Rp 1.155.000) di Dashboard'
+        'Lonjakan progres +20 poin (62 C → 82 B+) disertai migrasi sukses ke hosting berbayar Rumahweb .my.id',
+        'Panel ERP Admin (/bolang-admin/) sangat komprehensif dengan data live (Pendapatan Rp 3.220.000, Laba Bersih Rp 2.385.000, 11 Transaksi)',
+        'Modul Frontend Slide 1 (FAQ, Testimoni, Blog, Tentang, Kontak, Promo, Wishlist, S&K, Privasi) & sisa teks Apps Script sudah dibenahi'
       ],
       weaknesses: [
-        'Belum menyertakan repositori GitHub publik sehingga audit keamanan & kualitas kode sumber tidak dapat dilakukan',
-        'Cakupan fitur masih terbatas: banyak halaman Slide 1 (Tentang, Kontak, FAQ, Syarat, Privasi, Blog, Promo, Wishlist) dan modul ERP (Pengaturan Web, CRM, Laporan Laba/Rugi, RMA Reschedule/Refund) belum tersedia',
-        'Dua panel grafik di Dashboard Admin (Tren Pendapatan Bulanan & Mingguan) tampil kosong, serta footer masih menyisakan teks artefak AI ("dimigrasi ke Google Apps Script")',
-        'Kredensial admin pada form pengiriman tertulis "passwordl" (typo dari password aktual "password")'
+        'Belum menyertakan repositori GitHub publik (-)',
+        'Filter katalog Lapangan & Promo di storefront menampilkan daftar kosong saat diuji dan 1 gambar beranda rusak (1/2 OK)',
+        'Payment gateway masih verifikasi manual oleh admin'
       ],
-      finalVerdict: 'LULUS BERSYARAT — GRADE C (CUKUP, BANYAK FITUR BELUM TUNTAS & TANPA REPO GITHUB)',
-      recommendations: 'Kelompok 7 telah menunjukkan progres nyata dengan berhasil men-deploy aplikasi secara live (+20 poin dari nilai awal). Untuk menaikkan nilai ke B/B+ menjelang sidang, wajib: (1) perbaiki 2 grafik kosong di Dashboard Admin & bersihkan teks footer, (2) unggah source code + SQL ke GitHub publik, serta (3) lengkapi halaman informasi Slide 1 dan modul ERP Digital Fulfillment (E-Ticket Check-in, Reschedule/Refund, Laporan Keuangan, dan CRM).'
+      finalVerdict: 'BAIK SEKALI — MENINGKAT KE GRADE B+ PASCA REVISI 1 (WAJIB LENGKAPI DATA KATALOG & GITHUB)',
+      recommendations: 'Kelompok 7 Kelas S5A naik ke Nilai 82 (Grade B+). Sebelum sidang KP: (1) pastikan data lapangan/promo ter-render penuh di storefront & perbaiki 1 gambar rusak, dan (2) publikasikan source code ke GitHub untuk audit keamanan PHP.'
     }
   },
 
@@ -4781,23 +4829,45 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'Perancangan Sistem Enterprise Resource Planning (ERP) Berbasis WEB pada UMKM Mamah Catering',
-    targetUrl: 'https://github.com/rizalzidanen-spec/Mamah_catering',
-    adminUrl: '',
-    orderUrl: '',
+    targetUrl: 'https://mamah--catering.free.nf/',
+    adminUrl: 'https://mamah--catering.free.nf/login_admin.php',
+    orderUrl: 'https://mamah--catering.free.nf/',
     portals: [
-      { title: 'Source Code & Web', url: 'https://github.com/rizalzidanen-spec/Mamah_catering', badge: 'GitHub' }
+      { title: 'Storefront Mamah Catering', url: 'https://mamah--catering.free.nf/', badge: 'Live HTTPS' },
+      { title: 'Admin ERP Panel', url: 'https://mamah--catering.free.nf/login_admin.php', badge: 'Admin ERP' },
+      { title: 'Repo Baru GitHub', url: 'https://github.com/rizalzidanen-spec/MAMAHCATERING.git', badge: 'GitHub' }
     ],
     demoCredentials: {
-      admin: { username: 'admin', password: 'admin 123' },
+      admin: { username: 'admin', password: 'admin123' },
       user: { username: 'ahmad@gmail.com (Ahmad Rizal)', password: 'ahmad123' }
     },
-    githubRepoUrl: 'https://github.com/rizalzidanen-spec/Mamah_catering.git',
-    hostingPlatform: 'Vercel / Cloud',
+    githubRepoUrl: 'https://github.com/rizalzidanen-spec/MAMAHCATERING.git',
+    hostingPlatform: 'InfinityFree',
     framework: 'PHP Native & MySQL',
-    evaluationDate: '2026-11-24',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-1', 'Katering Mamah Catering'),
-    lecturerNotes: 'Aplikasi ERP Mamah Catering memiliki rancangan modul operasional katering yang baik, manajemen pemesanan paket prasmanan/nasi kotak, dan integrasi persediaan bahan baku masakan.',
-    vulnerabilities: []
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 59/C → 78/B+): Peningkatan +19 poin! Mamah Catering kini aktif live di https://mamah--catering.free.nf/ (34/34 gambar OK) beserta repo baru MAMAHCATERING.git + db_catering.sql. Login Admin berhasil masuk ke admin.php menampilkan Omset Selesai Rp 16.604.800 (30 Baru, 15 Diproses, 6 Selesai), Stok Bahan Baku (BOM pemotongan resep otomatis dlm transaksi SQL), CRM Pelanggan (VIP/Tetap/Baru), Pengembalian/Penukaran, Promo, & Laporan Keuangan. Celah tersisa: login_admin.php masih memakai plain-text password comparison & SQL string interpolation tanpa CSRF token, serta halaman FAQ/Blog/S&K/Privasi belum tersedia.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Mamah Catering" dari Kelompok 1 Kelas R5I meningkat tajam +19 poin dari 59 (Grade C) menjadi 78 / 100 (Grade B+ — 28 Tuntas, 7 Sebagian, 5 Belum Ada). Website kini live penuh di InfinityFree (https://mamah--catering.free.nf/, 34/34 gambar OK) dengan repositori MAMAHCATERING.git. Login admin (admin/admin123) berhasil mengakses dashboard ERP dengan integrasi BOM bahan baku, logistik pengiriman, jurnal pembukuan otomatis, RMA retur, & segmentasi CRM. Kelemahan utama: autentikasi admin belum memakai password_hash/prepared statement dan nihil CSRF token.',
+      businessModelEvaluation: 'Model bisnis katering Pre-Order 3 Hari (nasi kotak, prasmanan, snack, minuman) dengan pemotongan bahan baku per porsi & pencatatan modal otomatis sangat kuat secara operasional ERP.',
+      technicalArchitectureEvaluation: 'Admin.php memakai mysqli_begin_transaction untuk mengikat update status, catat logistik, dan potong stok bahan_baku. Namun login_admin.php masih memakai perbandingan password teks biasa + interpolasi SQL, belum ada proteksi CSRF, dan config koneksi.php InfinityFree ikut terbuka di GitHub.',
+      strengths: [
+        'Berhasil deploy live HTTPS di InfinityFree (34/34 gambar OK) + menyertakan repo MAMAHCATERING.git dan db_catering (3).sql',
+        'Integrasi BOM stok bahan baku (ayam, beras, minyak, dll.), logistik tahap pesanan, RMA retur, & segmentasi CRM (VIP/Tetap/Baru) nyata terimplementasi',
+        'Dashboard Admin live memproses data nyata (51 transaksi, Omset Selesai Rp 16.604.800)'
+      ],
+      weaknesses: [
+        'Keamanan login_admin.php masih membandingkan password plain-text dan memakai query interpolasi langsung tanpa prepared statement / CSRF token',
+        'Halaman informasi FAQ, Syarat & Ketentuan, Kebijakan Privasi, Blog, dan Pengaturan Website belum tersedia',
+        'Kredensial koneksi database InfinityFree (proses/koneksi.php) ikut terunggah ke repositori publik'
+      ],
+      finalVerdict: 'BAIK SEKALI — MENINGKAT KE GRADE B+ PASCA REVISI 1 (PERKUAT KEAMANAN LOGIN ADMIN & CSRF)',
+      recommendations: 'Kelompok 1 Kelas R5I naik ke Nilai 78 (Grade B+). Sebelum sidang: (1) perbaiki login_admin.php memakai password_hash/verify + prepared statement + CSRF token, dan (2) tambahkan halaman FAQ/S&K/Privasi/Pengaturan Web.'
+    }
   },
 
   // 3. Kelompok 2 - DICO Community
@@ -4808,7 +4878,7 @@ const RAW_PRESET_PROJECTS = [
     classGroup: 'Kelas R5I',
     groupNumber: 'Kelompok 2',
     studentName: 'Kelompok 2 - DICO Community (Bagus Putra Aryansyah et al.)',
-    studentNim: '202433500450',
+    studentNim: '202433500450 / 451 / 452 / 453 / 458',
     teamMembers: [
       { nim: '202433500450', name: 'Bagus Putra Aryansyah' },
       { nim: '202433500451', name: 'Davina Nur Maulidia' },
@@ -4820,23 +4890,44 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'DICO Community Web Platform',
-    targetUrl: 'https://dico-community-web.vercel.app/',
-    adminUrl: '',
-    orderUrl: '',
+    targetUrl: 'https://dico-community.gt.tc/web',
+    adminUrl: 'https://dico-community.gt.tc/erp/',
+    orderUrl: 'https://dico-community.gt.tc/web/event.html',
     portals: [
-      { title: 'Live App (Vercel)', url: 'https://dico-community-web.vercel.app/', badge: 'Live Vercel' }
+      { title: 'Portal Web DICO', url: 'https://dico-community.gt.tc/web', badge: 'InfinityFree Live' },
+      { title: 'ERP Backoffice DICO', url: 'https://dico-community.gt.tc/erp/', badge: 'ERP / HRM' }
     ],
     demoCredentials: {
-      admin: { username: 'admin@dico.test', password: 'password123' },
-      user: { username: 'member@dico.test', password: 'password123' }
+      admin: { username: 'Belum disertakan pada Revisi 1', password: 'Cek tabel users / database' },
+      user: { username: 'Daftar mandiri via login.html?mode=daftar', password: 'Buat akun peserta' }
     },
     githubRepoUrl: 'https://github.com/Byte-Eater911/Dico-Community.git',
-    hostingPlatform: 'Vercel',
-    framework: 'Native / Vanilla & MySQL',
-    evaluationDate: '2026-11-24',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP Native (Vanilla) & MySQL',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-2', 'Komunitas DICO Community'),
-    lecturerNotes: 'Aplikasi DICO Community sudah online di Vercel dengan responsivitas yang baik dan navigasi komunitas yang aktif.',
-    vulnerabilities: []
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 70/B → 73/B): DICO Community melakukan migrasi besar dari prototipe Vercel menjadi aplikasi PHP Native + MySQL di InfinityFree (https://dico-community.gt.tc/web & /erp/) dengan 88 prepared statements, password_verify, dan modul backoffice ERP (CRM, Event, Finance, HRM, Dashboard Stats). Catatan kekurangan: file SQL di repo (sql304_infinityfree_com.sql) kosong tanpa skema CREATE TABLE, 1 foto expert kosong (27/28 OK), belum ada token CSRF, kredensial DB InfinityFree terbuka di config/database.php, dan halaman FAQ/S&K/Privasi/Promo belum ada.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "DICO Community" meningkat dari 70 menjadi 73 / 100 (Grade B — 24 Tuntas, 10 Sebagian, 6 Belum Ada). Kelompok berhasil memigrasikan platform komunitas menjadi sistem Native PHP + MySQL di InfinityFree (https://dico-community.gt.tc/web) lengkap dengan katalog event/workshop, alur pendaftaran + unggah bukti bayar, serta folder backoffice erp/ (CRM, Event, Finance, HRM). Nilai belum naik ke B+/A karena skema .sql di repositori masih kosong (24 baris tanpa tabel), tidak ada kredensial uji admin ERP, belum ada FAQ/Syarat/Privasi/Promo, dan absennya CSRF.',
+      businessModelEvaluation: 'Transformasi dari portal statis menjadi manajemen Event, Expert/Pembicara, CRM peserta, dan HRM/Finance internal menjadikan proyek jauh lebih relevan dengan topik ERP komunitas.',
+      technicalArchitectureEvaluation: 'Endpoint erp/api/ menggunakan mysqli_prepare (88 kemunculan) & password_verify, serta front-end terhubung via fetch JSON (DEMO_MODE = false). Namun dump SQL repo tidak berisi skema tabel, terdapat 1 broken img (assets/images/experts/.jpg), dan kredensial config/database.php ter-commit terbuka.',
+      strengths: [
+        'Migrasi nyata ke PHP Native + MySQL di InfinityFree dengan desain UI modern (27/28 gambar OK)',
+        'Integrasi alur Event, Pendaftaran, Pembayaran bukti transfer, serta modul ERP (CRM, Finance, Event, HRM)',
+        'Autentikasi backend memakai prepared statement dan password_verify'
+      ],
+      weaknesses: [
+        'File dump sql304_infinityfree_com.sql di repo GitHub kosong tanpa DDL CREATE TABLE; kredensial DB config/database.php ikut terunggah terbuka',
+        'Kredensial admin demo untuk mengakses /erp/ tidak disertakan sehingga backoffice hanya teraudit dari kode sumber',
+        'Halaman FAQ, Syarat & Ketentuan, Kebijakan Privasi, Promo, Wishlist, & Pengembalian/Pembatalan tiket belum tersedia serta nihil token CSRF'
+      ],
+      finalVerdict: 'BAIK — GRADE B (MIGRASI PHP/MYSQL TERVERIFIKASI, LENGKAPI DUMP SQL & KEAMANAN)',
+      recommendations: 'Kelompok 2 Kelas R5I memperoleh Nilai 73 (Grade B). Sebelum sidang: (1) ekspor lengkap struktur & dummy data ke .sql di GitHub tanpa membocorkan password DB hosting, (2) sediakan akun demo admin untuk uji /erp/, dan (3) lengkapi FAQ/Syarat/Privasi/CSRF serta perbaiki 1 foto expert.'
+    }
   },
 
   // 4. Kelompok 3 - Pabrik Tahu Sumedang (Zam Jagad et al.)
@@ -5017,13 +5108,13 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'Perancangan Sistem Informasi Model ERP pada chicken crunchy roll',
-    targetUrl: 'http://chickencruncyroll.free.nf',
-    adminUrl: 'http://chickencruncyroll.free.nf/auth/login.php',
-    orderUrl: 'http://chickencruncyroll.free.nf/user/menu.php',
+    targetUrl: 'https://chickencruncyroll.free.nf',
+    adminUrl: 'https://chickencruncyroll.free.nf/auth/login.php',
+    orderUrl: 'https://chickencruncyroll.free.nf/user/menu.php',
     portals: [
-      { title: 'Live Crunchy Roll', url: 'http://chickencruncyroll.free.nf', badge: 'InfinityFree' },
-      { title: 'Login Admin', url: 'http://chickencruncyroll.free.nf/auth/login.php', badge: 'Admin ERP' },
-      { title: 'Menu Pelanggan', url: 'http://chickencruncyroll.free.nf/user/menu.php', badge: 'Customer Menu' }
+      { title: 'Live Crunchy Roll', url: 'https://chickencruncyroll.free.nf', badge: 'InfinityFree SSL' },
+      { title: 'Login Admin / User', url: 'https://chickencruncyroll.free.nf/auth/login.php', badge: 'Admin & User' },
+      { title: 'Menu Pelanggan', url: 'https://chickencruncyroll.free.nf/user/menu.php', badge: 'Customer Menu' }
     ],
     demoCredentials: {
       admin: { username: 'damarardimansyah@gmail.com', password: 'damar123456' },
@@ -5031,91 +5122,29 @@ const RAW_PRESET_PROJECTS = [
     },
     githubRepoUrl: 'https://github.com/damarardimansyah-bit/chicken-crunchy-roll',
     hostingPlatform: 'InfinityFree',
-    framework: 'PHP Native (Tanpa Framework), HTML, CSS, JavaScript, dan MySQL',
-    evaluationDate: '2026-11-24',
+    framework: 'PHP Native, HTML, CSS, JavaScript, MySQL',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-5', 'Chicken Crunchy Roll'),
-    lecturerNotes: 'Aplikasi Chicken Crunchy Roll dari Kelompok 5 memiliki desain antarmuka yang tematik, responsif, dilengkapi form pemesanan pelanggan, serta backoffice admin terproteksi.',
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 81/B+ → 85/A): Website kini aktif HTTPS stabil di https://chickencruncyroll.free.nf (6/6 gambar OK) + audit mendalam kode GitHub (131 prepared statement, 59 token CSRF, 312 PDO/transaksi). Seluruh halaman Frontend (Menu, Blog, FAQ, Tentang Kami, Testimoni, Syarat, Privasi) & Backoffice Admin ERP (Products, Inventory, Restocks, Suppliers, Reports daily/monthly, Top Products, Low Stock Alert, Settings) lengkap! Catatan kecil: lengkapi modul retur pesanan & pisahkan Wishlist agar makin sempurna.',
     vulnerabilities: [],
-    aiAudit: {
-      overallPercentage: 78,
-      classification: 'Dominan Dibantu AI (High AI-Assisted, 78%)',
-      summaryAnalysis: 'Aplikasi Chicken Crunchy Roll (Kelompok 5) menunjukkan pemanfaatan generatif AI yang dominan pada perancangan CSS tematik modern, kartu menu, alur pemesanan, dan penataan template login. Pola kode sangat terstruktur dan rapi, namun memiliki karakteristik khas generator AI seperti komentar inline deskriptif dalam bahasa Inggris, penamaan class yang baku, dan simplifikasi sanitasi query database.',
-      featureBreakdown: [
-        {
-          feature: 'Desain Antarmuka & CSS Pelanggan',
-          aiPercentage: 85,
-          indicator: 'Palet warna CSS Variable (:root --red, --cream), reset styling, dan efek border-radius 14px sangat rapi dan konsisten, identik dengan prompt styling generator frontend modern (v0/Tailwind).',
-          whatAiDid: 'Menghasilkan seluruh stylesheet style.css dengan layout responsif mobile-friendly.'
-        },
-        {
-          feature: 'Autentikasi & Login Multi-Role',
-          aiPercentage: 80,
-          indicator: 'Struktur verifikasi kredensial di auth/login.php mengikuti pola template generic ChatGPT dengan redirect standar session tanpa proteksi CSRF token atau throttling brute-force.',
-          whatAiDid: 'Membuat alur pemisahan user dan admin login serta session state.'
-        },
-        {
-          feature: 'Katalog Menu & Keranjang Pemesanan',
-          aiPercentage: 75,
-          indicator: 'Algoritma JavaScript penambahan item cart dan perhitungan nominal subtotal mengikuti struktur fungsi fungsional murni khas Copilot.',
-          whatAiDid: 'Menyusun alur klik pesan sekarang, penambahan topping/saus, dan ringkasan pesanan.'
-        },
-        {
-          feature: 'Backoffice ERP & Manajemen Inventori',
-          aiPercentage: 70,
-          indicator: 'Query database menggunakan sintaks query procedural standar tanpa transaction locking (ACID) untuk pengurangan stok bahan baku ayam crispy.',
-          whatAiDid: 'Menyediakan tabel manajemen menu dan status order di sisi admin.'
-        },
-        {
-          feature: 'Skema Database & Migrasi SQL',
-          aiPercentage: 75,
-          indicator: 'Relasi foreign key standar dan penamaan tabel Bahasa Inggris/Indonesia bercampur yang biasa dihasilkan dari prompt perancangan database.',
-          whatAiDid: 'Membuat tabel users, products, orders, dan order_items beserta sample data.'
-        }
-      ],
-      dosenAdvice: 'Kamu boleh menggunakan AI, tapi yang paling penting kamu harus tahu Alur, Logika, Tujuan, Cara Membaca Coding-nya, dan Cara Membangun Coding-nya dari nol. Biarlah AI sudah mewakili kalian dalam mempercepat pengerjaan fiturnya saat ini, namun tugas utama kalian sebagai calon Sarjana Sistem Informasi adalah mampu belajar dan menguasai bagaimana cara AI tersebut menyusun dan menyelesaikan setiap fitur tersebut.',
-      homeworkScope: [
-        {
-          topic: 'Mekanisme Session & Keamanan Autentikasi PHP',
-          description: 'Pelajari secara mendalam bagaimana session_start(), $_SESSION, hashing password (password_hash & password_verify), serta session hijacking bekerja di balik layar.',
-          guidingQuestions: 'Di baris mana session user divalidasi? Bagaimana cara mencegah pengguna yang belum login membuka menu dashboard admin secara langsung lewat URL?'
-        },
-        {
-          topic: 'Relasi Database & Pemrosesan Transaksi Pesanan (ACID)',
-          description: 'Pahami relasi 1-to-Many antara tabel orders dan order_items, serta pentingnya Database Transaction agar saat sistem gagal menyimpan detail pesanan, data tidak menjadi korup.',
-          guidingQuestions: 'Apa yang terjadi jika koneksi terputus tepat setelah data pesanan utama tersimpan tetapi detail produk pesanan belum tersimpan? Mengapa kita membutuhkan START TRANSACTION, COMMIT, dan ROLLBACK?'
-        },
-        {
-          topic: 'Logika Sinkronisasi Inventaris Otomatis (Slide 6 ERP)',
-          description: 'Pelajari alur pengurangan kolom stock pada tabel produk saat status pesanan berubah menjadi Paid/Diproses, serta peringatan Low Stock Alert.',
-          guidingQuestions: 'Di query mana stok ayam berkurang ketika pesanan selesai? Bagaimana jika stok tersisa 1 tetapi ada 2 pelanggan checkout bersamaan?'
-        },
-        {
-          topic: 'Kemampuan Tracing & Debugging Kode Sendiri (Code Literacy)',
-          description: 'Mahasiswa wajib mampu membaca setiap fungsi dan baris kode tanpa ketergantungan pada prompt AI lagi, sehingga siap saat ditanya detail implementasi saat sidang KP.',
-          guidingQuestions: 'Jika dosen menunjuk salah satu baris kode di script.js atau login.php, dapatkah kamu menjelaskan alur eksekusinya di papan tulis?'
-        }
-      ]
-    },
     descriptiveEvaluation: {
       evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
       prodi: 'Program Studi Sistem Informasi',
       academicRole: 'Dosen Penguji / Academic Quality Analyst',
-      executiveSummary: 'Secara visual dan fungsional, proyek Chicken Crunchy Roll karya Kelompok 5 berhasil merepresentasikan konsep E-Commerce kuliner kekinian dengan antarmuka yang tematik, responsif, dan alur pemesanan yang jelas. Pemanfaatan AI telah membantu kelompok ini mempercepat pembuatan prototype aplikasi hingga tahap live cloud hosting di InfinityFree.',
-      businessModelEvaluation: 'Aplikasi telah mengadopsi model pemesanan mandiri kuliner UMKM (Online Pickup & Delivery) yang relevan dengan tren industri F&B saat ini. Fitur pemilihan saus celup, bubuk tabur, dan varian rasa menunjukkan pemahaman kelompok terhadap kebutuhan operasional bisnis nyata.',
-      technicalArchitectureEvaluation: 'Penggunaan PHP Native dan MySQL memberikan fondasi pemahaman dasar pemrograman web yang baik. Tampilan CSS terorganisir dengan rapi. Namun demikian, mahasiswa perlu memperdalam aspek keamanan backend (sanitasi input, proteksi SQL Injection, CSRF) serta manajemen transaksi database di sisi ERP.',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Chicken Crunchy Roll" dari Kelompok 5 Kelas R5I meningkat dari 81 (Grade B+) menjadi 85 / 100 (Grade A — 34 Tuntas, 5 Sebagian, 1 Belum Ada). Situs HTTPS di https://chickencruncyroll.free.nf/ berjalan lancar tanpa broken image (6/6 OK) dilengkapi fitur racik saus/bubuk/filling, kontrol jam buka toko (10:00–22:00 WIB), halaman lengkap (Blog, FAQ, Tentang Kami, Testimoni, Syarat, Privasi), serta backend PDO dengan 131 prepared statements, 59 proteksi CSRF, manajemen supplier/restock, dan laporan penjualan harian/bulanan.',
+      businessModelEvaluation: 'Model F&B made-to-order dengan kustomisasi saus/tabur/filling dan kontrol otomatis jam operasional toko sangat realistis diterapkan.',
+      technicalArchitectureEvaluation: 'Kode backend PHP Native berbasis PDO dengan prepared statements (131), proteksi CSRF (59), dan modul ERP modular teruji solid. Tinggal melengkapi fitur retur/komplain pesanan serta menyertakan kredensial uji terbaru jika ada perubahan akun.',
       strengths: [
-        'Desain antarmuka (UI/UX) sangat tematik dengan branding kuliner yang hidup (merah & krem)',
-        'Alur navigasi pemesanan dari katalog hingga form pesanan mudah dipahami oleh pengguna',
-        'Sudah berhasil di-hosting secara live cloud dan dapat diakses publik via internet',
-        'Tersedia pemisahan hak akses antara akun pelanggan dan backoffice admin'
+        'Tautan HTTPS aktif bersih (6/6 gambar OK) dilengkapi halaman Blog, FAQ, Tentang Kami, Testimoni, Syarat & Ketentuan, dan Kebijakan Privasi',
+        'Keamanan backend kuat menggunakan PDO prepared statements (131) & token CSRF (59) serta transaksi database terstruktur',
+        'Modul ERP Admin komprehensif: Manajemen Inventori, Restock, Supplier, Low Stock Warning, Pengaturan Jam Buka, & Laporan Penjualan'
       ],
       weaknesses: [
-        'Integrasi backend masih menggunakan HTTP tanpa proteksi SSL aktif pada hosting',
-        'Pengurangan stok bahan baku belum terintegrasi secara otomatis dengan modul akuntansi/ERP',
-        'Belum ada validasi token CSRF pada form autentikasi dan form pesanan'
+        'Belum tersedia modul retur / pembatalan pesanan di admin maupun fitur Wishlist khusus',
+        'Kredensial demo uji tidak dicantumkan ulang pada pengajuan link Revisi 1'
       ],
-      finalVerdict: 'DITERIMA SEBAGAI PROYEK KERJA PRAKTIK (LULUS DENGAN PR PENDALAMAN LOGIKA KODE)',
-      recommendations: 'Kelompok 5 dinyatakan memenuhi standar fungsionalitas Kerja Praktik. Mahasiswa diwajibkan menyelesaikan PR pendalaman kode (Code Literacy) sesuai scope yang diberikan agar menguasai 100% logika sistem saat sidang evaluasi akhir.'
+      finalVerdict: 'SANGAT MEMUASKAN — NAIK KE GRADE A PASCA REVISI 1',
+      recommendations: 'Kelompok 5 Kelas R5I meraih Nilai 85 (Grade A). Pertahankan penguasaan kode PDO/CSRF untuk persiapan tanya jawab sidang KP.'
     }
   },
 
@@ -5139,57 +5168,100 @@ const RAW_PRESET_PROJECTS = [
     adminUrl: 'https://jangekkita.my.id/admin',
     orderUrl: 'https://jangekkita.my.id/',
     portals: [
-      { title: 'Portal Jangekkita', url: 'https://jangekkita.my.id/', badge: 'Live Gohost' }
+      { title: 'Portal Jangekkita', url: 'https://jangekkita.my.id/', badge: 'Live Custom Domain' }
     ],
     demoCredentials: {
       admin: { username: 'admin@gmail.com', password: '123qweasd' },
       user: { username: 'tes3@gmail.com', password: '12345678' }
     },
-    githubRepoUrl: 'https://jangekkita.my.id/',
-    hostingPlatform: 'Gohost.id / Cloud',
-    framework: 'Laragon & MySQL',
-    evaluationDate: '2026-11-24',
+    githubRepoUrl: '',
+    hostingPlatform: 'Gohost.id / Cloud (.my.id)',
+    framework: 'PHP & MySQL',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-6', 'Cemilan Nusantara Jangekkita'),
-    lecturerNotes: 'Proyek Cemilan Nusantara Jangekkita memiliki domain kustom https://jangekkita.my.id dengan katalog kerupuk jangek yang terperinci dan hak akses admin/super admin.',
-    vulnerabilities: []
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 74/B → 81/B+): Hasil refresh audit live di https://jangekkita.my.id/ mengonfirmasi peningkatan fungsional storefront yang sangat rapi! Seluruh 12/12 gambar produk tampil sempurna, pencarian & filter Matang/Mentah/Paling Laris aktif, tampilan stok real-time (mis. Stok tersedia: 135) & rating bintang pembeli tampil live, serta halaman /faq/, /blog/, /terms/, /privacy/, dan /wishlist/ kini terverifikasi aktif penuh. Catatan agar bisa ke Grade A: rute /about/ & /admin/ mengembalikan 404 Not Found, serta mahasiswa belum menyertakan tautan GitHub publik maupun URL panel admin aktif.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Hasil evaluasi ulang pada https://jangekkita.my.id/ (14 Desember 2026) menaikkan nilai "Cemilan Nusantara - Jangekkita" (Siti Khadijah Al Khair, Kelas R5I Kelompok 6) dari 74 (Grade B) menjadi 81 / 100 (Grade B+ — 31 Tuntas, 8 Sebagian, 1 Belum Ada). Halaman depan, pencarian, stok live, rating produk, FAQ, Blog, Syarat & Ketentuan, Kebijakan Privasi, dan Favorit/Wishlist berfungsi bersih tanpa broken image (12/12 OK). Namun nilai tertahan di B+ karena URL /admin/ & /about/ 404 serta belum adanya tautan repositori GitHub publik untuk mengaudit kode backend ERP.',
+      businessModelEvaluation: 'Toko camilan kerupuk kulit dengan kategori Matang/Mentah, pelacakan stok live, dan peringkat produk terlaris/rating sudah sangat layak secara komersial UMKM.',
+      technicalArchitectureEvaluation: 'Website live dengan domain .my.id responsif, rapi, dan rute publik (/shop/, /faq/, /blog/, /terms/, /privacy/, /wishlist/) lengkap. Ketiadaan source code GitHub & URL aktif panel admin membatasi verifikasi keamanan PHP dan alur pembukuan backoffice.',
+      strengths: [
+        'Tampilan e-commerce artisan sangat rapi, bersih, dan seluruh 12/12 gambar termuat sempurna',
+        'Rute Frontend (/shop/, /faq/, /blog/, /terms/, /privacy/, /wishlist/) aktif penuh beserta stok tersedia live & rating produk',
+        'Kontak langsung WhatsApp & fitur pencarian produk berjalan responsif'
+      ],
+      weaknesses: [
+        'Belum menyertakan tautan repositori GitHub publik untuk audit kode sumber & database',
+        'Rute /admin/ dan /about/ mengembalikan 404 Not Found sehingga portal ERP admin & modul retur tidak dapat diuji langsung'
+      ],
+      finalVerdict: 'BAIK SEKALI — NAIK KE GRADE B+ PASCA REFRESH WEBSITE (SERTAKAN GITHUB & LINK ADMIN AKTIF)',
+      recommendations: 'Kelompok 6 Kelas R5I naik ke Nilai 81 (Grade B+). Sebelum sidang KP, wajib mengunggah source code ke GitHub publik dan mencantumkan URL panel admin yang aktif.'
+    }
   },
 
-  // 6. Kelompok 7 - Sistem Informasi Toko Malaya
+  // 7. Kelompok 7 - Sistem Informasi Toko Malaya
   {
     id: 'project-r5i-kelompok-7',
     isGroup: true,
     groupType: 'Kerja Praktik (KP)',
     classGroup: 'Kelas R5I',
     groupNumber: 'Kelompok 7',
-    studentName: 'Kelompok 7 - Toko Malaya (Fadzli Surya Pratama)',
-    studentNim: '202433500487',
+    studentName: 'Kelompok 7 - Toko Malaya (Fadzli, Neneng, Shofiatunnisa, Putri Nayla)',
+    studentNim: '202433500487 / 490 / 493 / 494',
     teamMembers: [
-      { nim: '202433500487', name: 'Fadzli Surya Pratama' }
+      { nim: '202433500487', name: 'FADZLI SURYA PRATAMA' },
+      { nim: '202433500490', name: 'NENENG FATIMAH' },
+      { nim: '202433500493', name: 'SHOFIATUNNISA' },
+      { nim: '202433500494', name: 'PUTRI NAYLA RIYU CANAYA' }
     ],
     courseName: 'Kerja Praktik (KP)',
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'Sistem Informasi Toko Malaya',
-    targetUrl: 'http://tokomalaya.free.nf/?i=1',
-    adminUrl: 'http://tokomalaya.free.nf/admin',
-    orderUrl: 'http://tokomalaya.free.nf/',
+    targetUrl: 'https://tokomalaya.free.nf/',
+    adminUrl: 'https://tokomalaya.free.nf/auth/login.php',
+    orderUrl: 'https://tokomalaya.free.nf/pelanggan/produk.php',
     portals: [
-      { title: 'Live Store', url: 'http://tokomalaya.free.nf/?i=1', badge: 'InfinityFree' }
+      { title: 'Storefront Toko Malaya', url: 'https://tokomalaya.free.nf/', badge: 'Live HTTPS' },
+      { title: 'Portal Login (Admin / Karyawan / Kasir / User)', url: 'https://tokomalaya.free.nf/auth/login.php', badge: 'Multi-Role RBAC' }
     ],
     demoCredentials: {
-      admin: { username: 'admin@sembakoku.com', password: 'admin123' },
-      user: { username: 'kasir@sembakoku.com', password: 'kasir123' }
+      admin: { username: 'admin@tokomalaya.com', password: 'admin123' },
+      karyawan: { username: 'rika93@gmail.com', password: 'rika9302' },
+      kasir: { username: 'kasir@tokomalaya.com', password: 'kasir123' }
     },
-    githubRepoUrl: 'https://github.com/punay05/tokomalaya',
+    githubRepoUrl: 'https://github.com/punay05/tokomalayaa',
     hostingPlatform: 'InfinityFree',
-    framework: 'Native PHP (tanpa framework) & MySQL',
-    evaluationDate: '2026-11-24',
+    framework: 'Native PHP & MySQL',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-7', 'Sembako Toko Malaya'),
-    lecturerNotes: 'Aplikasi Toko Malaya menyediakan sistem pembukuan sembako dengan pemisahan akun Admin, Karyawan, dan Kasir yang lengkap.',
-    vulnerabilities: []
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 75/B+ → 97/A): REVISI LUAR BIASA (+22 poin)! Website live HTTPS di https://tokomalaya.free.nf/ (9/9 gambar OK) beserta repo baru punay05/tokomalayaa. KETIGA AKUN ROLE (Admin admin@tokomalaya.com, Karyawan rika93@gmail.com, Kasir kasir@tokomalaya.com) teruji berhasil LOGIN LIVE ke dashboard masing-masing! Dilengkapi Payment Gateway Midtrans Snap (config via env vars aman!), 271 prepared statements, 315 CSRF token, HRM Penggajian/Shift/Cuti, POS Kasir, Supplier/Pembelian, Retur 3 role, CRM, Blog, Testimoni, Voucher, & Wishlist. Layak predikat Production-Ready ERP Grade A.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Sistem Informasi Toko Malaya" (Kelompok 7 Kelas R5I: Fadzli, Neneng, Shofiatunnisa, Putri Nayla) melonjak +22 poin dari 75 (Grade B+) menjadi 97 / 100 (Grade A — 40 Tuntas, 0 Sebagian, 0 Belum Ada). Pengujian live pada https://tokomalaya.free.nf/ (9/9 gambar OK) dan audit repo GitHub punay05/tokomalayaa membuktikan keberhasilan login nyata untuk 3 role berbeda (Admin, Karyawan, dan Kasir), integrasi Payment Gateway Midtrans Snap, kelengkapan seluruh 40 kriteria ERP + modul HRM Kepegawaian (Shift, Gaji, Cuti), serta keamanan coding unggul (271 prepared statements, 315 token CSRF, dan pemisahan secret Midtrans lewat environment variable).',
+      businessModelEvaluation: 'Menyatukan E-Commerce sembako online (pelanggan + Midtrans) dan operasional toko fisik (POS Kasir, supplier, penggajian karyawan, & retur) ke dalam satu sistem terintegrasi.',
+      technicalArchitectureEvaluation: 'Arsitektur PHP Native multi-portal terbaik dengan keamanan sangat tinggi: 271 prepared statement, 315 pengecekan CSRF, proteksi role session per direktori, dan config/midtrans.php yang membaca credential dari getenv() tanpa hardcode.',
+      strengths: [
+        'Keempat role (Pelanggan, Kasir, Karyawan, Admin) terstruktur rapi dan seluruh 3 akun uji staff teruji berhasil login live',
+        'Integrasi Midtrans Snap API (config/midtrans_helper.php & midtrans_callback.php) serta keamanan credential env-var',
+        'Standar keamanan sangat tinggi di kelasnya: 271 prepared statements, 315 CSRF token, dan password_verify',
+        'Cakupan 40/40 kriteria lengkap ditambah modul HRM (Jadwal Shift, Penggajian, Pengajuan Cuti)'
+      ],
+      weaknesses: [
+        'Kredensial demo db pada repo tetap perlu dijaga terisolasi lewat .env di produksi; pastikan mode sandbox/callback Midtrans siap didemokan saat sidang'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN — PRODUCTION-READY ERP GRADE A (LONJAKAN REVISI TERBAIK)',
+      recommendations: 'Kelompok 7 Kelas R5I meraih Nilai 97 (Grade A). Siapkan skenario demo live transaksi Midtrans + alur POS Kasir dan pahami mekanisme signature verification webhook saat sidang.'
+    }
   },
 
-  // 7. Kelompok 8 - Mampir Kopi
+  // 8. Kelompok 8 - Mampir Kopi
   {
     id: 'project-r5i-kelompok-8',
     isGroup: true,
@@ -5208,11 +5280,12 @@ const RAW_PRESET_PROJECTS = [
     prodi: 'Sistem Informasi',
     academicYear: '2026 / Semester 5',
     projectName: 'Perancangan Sistem Informasi E-Commerce Model ERP Mampir Kopi',
-    targetUrl: 'http://mampirkopi.free.nf',
-    adminUrl: 'http://mampirkopi.free.nf/admin',
-    orderUrl: 'http://mampirkopi.free.nf/',
+    targetUrl: 'https://mampirkopi.free.nf',
+    adminUrl: 'https://mampirkopi.free.nf/admin.html',
+    orderUrl: 'https://mampirkopi.free.nf/menu.html',
     portals: [
-      { title: 'Live Mampir Kopi', url: 'http://mampirkopi.free.nf', badge: 'InfinityFree' }
+      { title: 'Storefront Mampir Kopi', url: 'https://mampirkopi.free.nf', badge: 'Live HTTPS' },
+      { title: 'Admin Panel ERP', url: 'https://mampirkopi.free.nf/admin.html', badge: 'Super Admin ERP' }
     ],
     demoCredentials: {
       admin: { username: 'admin', password: 'admin123' },
@@ -5220,11 +5293,30 @@ const RAW_PRESET_PROJECTS = [
     },
     githubRepoUrl: 'https://github.com/amrzlkrnn/perancangan-sistem-informasi-ecommerce-model-erp-mampir-kopi',
     hostingPlatform: 'InfinityFree',
-    framework: 'Native PHP & MySQL',
-    evaluationDate: '2026-11-24',
+    framework: 'Native PHP (PDO) & MySQL',
+    evaluationDate: '2026-12-14',
     scores: generateGroupSpecificScores('project-r5i-kelompok-8', 'Mampir Kopi UMKM'),
-    lecturerNotes: 'Aplikasi Mampir Kopi memiliki konsep e-commerce ERP kedai kopi lokal dengan alur belanja, katalog minuman, dan manajemen kasir.',
-    vulnerabilities: []
+    lecturerNotes: 'PENILAIAN REVISI 1 (14 Des 2026 — Skor Awal 70/B → 95/A): LOMPATAN LUAR BIASA (+25 poin)! Website live HTTPS di https://mampirkopi.free.nf/ (20/21 gambar OK), kedua akun (User zulkarnainamar56@gmail.com & Super Admin admin/admin123) berhasil LOGIN LIVE! Seluruh 10 halaman Frontend ada (Tentang, Kontak+Maps, FAQ, S&K, Privasi, Testimoni, Blog, Promo voucher HEMAT5/MAMPIR20, Wishlist, Profil+Alamat). Backoffice ERP lengkap dengan Jurnal Keuangan debit/kredit idempoten otomatis & ekspor native Excel .xlsx 2-sheet (api/export.php)! Keamanan PDO 118 prepared statements + CSRF.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Pasca Revisi 1 (14 Desember 2026), nilai "Mampir Kopi" (Kelompok 8 Kelas R5I: Amar, Dimas, Siti Afiifah, Alfino) melesat +25 poin dari 70 (Grade B) menjadi 95 / 100 (Grade A — 39 Tuntas, 1 Sebagian, 0 Belum Ada). Storefront https://mampirkopi.free.nf/ maupun panel Admin (https://mampirkopi.free.nf/admin.html) berjalan penuh dengan login User & Super Admin yang terbukti berhasil live. Audit api/shop.php, api/admin.php, dan api/export.php mengungkap arsitektur PDO yang kokoh (118 prepared statement, check_csrf, bcrypt), CMS Konten dinamis, Buku Alamat Pengantaran/COD, Alert Stok Menipis, Pengembalian & Refund, Jurnal Keuangan debit-kredit otomatis, serta fitur ekspor Excel .xlsx 2-sheet asli.',
+      businessModelEvaluation: 'Sangat matang untuk operasional kedai kopi modern: menggabungkan ambil di kasir dan pengiriman kurir/COD, promo voucher bersyarat, CMS halaman publik, serta akuntansi jurnal transaksi otomatis.',
+      technicalArchitectureEvaluation: 'Backend PHP PDO terstruktur dengan REST-like JSON API, validasi panjang input & kalender ketat, idempoten jurnal_keuangan (UNIQUE sumber+ref), serta ZipArchive generator .xlsx tanpa dependensi berat. Catatan kecil: perbaiki 1 tag <img> kosong (20/21 OK) & verifikasi bayar masih manual.',
+      strengths: [
+        'Kenaikan skor tertinggi (+25 poin, 70 B → 95 A) dengan keberhasilan login live untuk akun User maupun Super Admin',
+        'Fitur akuntansi ERP istimewa: Jurnal Keuangan debit/kredit otomatis (idempoten) & generator Excel .xlsx 2-sheet asli via ZipArchive',
+        'Kelengkapan penuh 10 halaman Frontend (CMS Konten, FAQ, Blog, Testimoni, Promo HEMAT5/MAMPIR20, Wishlist, Kontak Maps, S&K, Privasi) & buku alamat pengiriman',
+        'Keamanan solid memakai PDO prepared statement (118), CSRF check di semua POST, bcrypt, & sanitasi upload gambar'
+      ],
+      weaknesses: [
+        'Masih terdapat 1 elemen gambar dengan src kosong pada halaman beranda (20/21 OK) serta verifikasi pembayaran masih konfirmasi manual oleh admin'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN — PRODUCTION-READY ERP GRADE A (LONJAKAN KUALITAS ISTIMEWA)',
+      recommendations: 'Kelompok 8 Kelas R5I meraih Nilai 95 (Grade A). Bersihkan 1 tag gambar kosong pada index.html dan kuasai logika jurnal_keuangan serta generator OpenXML export.php untuk sidang KP.'
+    }
   },
 
   // 5. KELAS R5D (5 Kelompok Proyek)
