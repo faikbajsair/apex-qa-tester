@@ -964,6 +964,57 @@ export function generateGroupSpecificScores(projectId, domain = '') {
     return res;
   }
 
+  if (projectId === 'project-r5a-kelompok-10') {
+    // Kelas R5A - Kelompok 10 (Djakarta Parfum): Audit Live & GitHub 26 Des 2026
+    const res = createBase(94, 'Aplikasi PHP 8.1+ Native & MySQL modular (137 file PHP) dengan 516 PDO prepared statements, 0 SQL interpolasi, CSRF token, password_verify, row-lock FOR UPDATE stok, & seluruh 8 modul Admin ERP aktif 200 OK di InfinityFree.');
+    res.fe_beranda = { status: 'PASSED', score: 96, note: 'Storefront djakartaparfum.infinityfreeapp.com aktif (200 OK, 57.7 KB HTML) bertema luxury dark/gold dengan 30/30 gambar termuat bersih.' };
+    res.fe_tentang_kami = { status: 'PASSED', score: 94, note: 'user/tentankkami.php (200 OK) menampilkan profil toko, layanan refill & botol, jam buka, & alamat dinamis dari app_settings.' };
+    res.fe_kontak_kami = { status: 'PASSED', score: 94, note: 'user/kontakkami.php (200 OK) dilengkapi formulir pesan kontak tersimpan ke contact_messages & tautan WhatsApp.' };
+    res.fe_faq = { status: 'PASSED', score: 94, note: 'user/faq.php (200 OK) berisi 7 pertanyaan umum interaktif seputar parfum refill, alkohol/non-alkohol, tester, pembayaran, & lacak.' };
+    res.fe_terms = { status: 'PASSED', score: 92, note: 'user/syaratketentuan.php (200 OK) dinamis terhubung ke CMS Admin -> Tampilan (kunci page_syaratketentuan).' };
+    res.fe_privacy = { status: 'PASSED', score: 92, note: 'user/kebijakanprivasi.php (200 OK) memuat kebijakan perlindungan data akun & dapat disesuaikan dari Admin -> Tampilan.' };
+    res.fe_testimoni = { status: 'PASSED', score: 92, note: 'testimoni.php (200 OK) & review_action.php menampilkan ulasan dan rating pelanggan terkelola di admin/testimoni.php.' };
+    res.fe_blog = { status: 'PASSED', score: 94, note: 'user/blog.php (200 OK) terhubung ke CMS admin/blog.php dengan kategori, pencarian, status terbit, & jadwal publikasi.' };
+    res.fe_promo = { status: 'PASSED', score: 94, note: 'promo.php (200 OK) terhubung ke voucher/kupon server-side (admin/promo.php & admin/voucher.php) dengan validasi AJAX.' };
+    res.fe_wishlist = { status: 'PASSED', score: 92, note: 'user/favorit.php & favorit_action.php menyimpan produk favorit persisten ke DB (diproteksi redirect loginUser.php).' };
+
+    res.fe_pengaturan_akun = { status: 'PARTIAL', score: 84, note: 'Registrasi (user/daftar.php), loginUser.php, profil, & alamat lengkap dengan password_hash & CSRF; catatan: kredensial demo Dipa/divanuraulia04@gmail.com gagal masuk di uji live sehingga pengguna baru perlu mendaftar mandiri.' };
+    res.fe_riwayat_pesanan = { status: 'PASSED', score: 94, note: 'user/riwayat_pesanan.php, pesanan_detail.php, & struk.php menyajikan riwayat transaksi dan cetak struk pesanan.' };
+    res.fe_pembayaran_info = { status: 'PASSED', score: 92, note: 'bayar.php & payment_config.php menampilkan instruksi metode pembayaran COD dan QRIS terkonfigurasi.' };
+    res.fe_pengaturan_pengiriman = { status: 'PASSED', score: 92, note: 'checkout.php & user/alamat.php mendukung Pickup di Toko maupun Delivery ke alamat tersimpan dengan validasi alamat.' };
+    res.fe_katalog_produk = { status: 'PASSED', score: 96, note: 'katalog.php, aroma.php, brand.php, & detail_menu.php lengkap dengan filter kategori, aroma, merek, format refill/botol, & varian harga/stok.' };
+    res.fe_keranjang = { status: 'PASSED', score: 96, note: 'keranjang.php (200 OK) & cart_action.php mendukung keranjang tamu/akun dengan penggabungan otomatis (cartMergeGuest) saat login.' };
+    res.fe_payment_action = { status: 'PASSED', score: 92, note: 'bayar.php, qris_dynamic.php, qris_callback.php, & unggah bukti transfer berjalan dengan mode demo/produksi yang terstruktur.' };
+    res.fe_delivery_cod = { status: 'PASSED', score: 94, note: 'Mendukung COD, Ambil Sendiri (Pickup), & Delivery dengan verifikasi ongkir server-side.' };
+    res.fe_checkout = { status: 'PASSED', score: 96, note: 'checkout.php melakukan kalkulasi ulang harga/voucher/ongkir/stok di server dalam DB transaction + FOR UPDATE, CSRF, & token anti double-submit.' };
+
+    res.erp_produk = { status: 'PASSED', score: 96, note: 'admin/produk.php (200 OK) & produk_form.php CRUD produk lengkap beserta varian ml/botol, soft delete, & validasi upload gambar.' };
+    res.erp_pelanggan = { status: 'PASSED', score: 94, note: 'admin/pelanggan.php mengelola master akun pelanggan, riwayat order, & status aktif/nonaktif.' };
+    res.erp_pengiriman = { status: 'PASSED', score: 94, note: 'admin/pengiriman.php & erp_core.php (ERP_SHIP_DELIVERY/PICKUP) mengelola progres pengemasan hingga diterima/diambil.' };
+    res.erp_pembayaran = { status: 'PASSED', score: 94, note: 'admin/pembayaran.php & metode_pembayaran.php memverifikasi status Lunas/Void & mencatat payment_history.' };
+    res.erp_stok = { status: 'PASSED', score: 96, note: 'admin/stok.php (200 OK, 145 KB) & erpStockMove() memakai row lock FOR UPDATE dan mencatat audit stock_movements per varian SKU/refill.' };
+    res.erp_kategori = { status: 'PASSED', score: 94, note: 'admin/kategori.php & taksonomi.php mengelola kategori parfum, merek, & klasifikasi aroma.' };
+    res.erp_pesanan = { status: 'PASSED', score: 96, note: 'admin/pesanan.php & pesanan_detail.php mengelola status pesanan lengkap dengan jejak order_status_history.' };
+
+    res.erp_pengembalian = { status: 'PASSED', score: 96, note: 'admin/pengembalian.php (200 OK), admin/refund.php, user/pengajuan.php, & erp_returns.php mengelola RMA retur/penukaran dengan jendela waktu retur DB & plafon refund.' };
+    res.erp_lacak_pesanan = { status: 'PASSED', score: 96, note: 'user/tracking.php (200 OK) membedakan pemilik akun (info penuh) dan tamu (kode + 4 digit akhir HP + rate limit + CSRF).' };
+    res.erp_users_admin = { status: 'PASSED', score: 92, note: 'AdminParfum berhasil login live (302 -> index.php) dengan password_verify bcrypt, RBAC (rbac.php), lockout 5x gagal, & admin_login_history; catatan: penulisan demo password tertulis huruf kecil (pwadmin 123) padahal di DB live memakai pwAdmin 123.' };
+    res.erp_pengaturan_website = { status: 'PASSED', score: 96, note: 'admin/pengaturan.php (200 OK), operasional.php, & tampilan.php mengelola nama toko, branding, jendela retur, & halaman S&K/Privasi di DB app_settings.' };
+    res.erp_laporan_keuangan = { status: 'PASSED', score: 96, note: 'admin/laporan.php (200 OK), pengeluaran.php, includes/finance.php, & laporan_export.php menyajikan laba-rugi berbasis kas + ekspor Excel/PDF.' };
+    res.erp_crm = { status: 'PASSED', score: 96, note: 'admin/crm.php (200 OK) memetakan segmentasi pelanggan (Baru/Tetap/VIP) langsung dari DB, kelola crm_leads anti-duplikasi, & log interaksi.' };
+    res.erp_analitik_statistik = { status: 'PASSED', score: 96, note: 'admin/analitik.php (200 OK) menyajikan KPI pesanan/omzet/refund, grafik SVG harian, Top 10 produk, performa kategori, & site_visits.' };
+
+    res.ux_responsif = { status: 'PASSED', score: 94, note: 'Tag viewport aktif dengan layout responsif (dp.css & ecom.css) rapi di layar desktop & seluler.' };
+    res.ux_ui_bersih = { status: 'PASSED', score: 96, note: 'Desain visual elegan dark/ivory-gold sangat konsisten; seluruh 30/30 gambar uji termuat HTTP 200.' };
+    res.ux_intuitif = { status: 'PASSED', score: 94, note: 'Filter aroma, merek, format refill/botol, & alur checkout sangat jelas dan mudah diikuti.' };
+    res.ux_informasi_jelas = { status: 'PASSED', score: 94, note: 'Jam operasional (10.00–22.00 WIB), ketersediaan varian, & status lacak pesanan tampil informatif.' };
+
+    res.erp_sync_inventaris = { status: 'PASSED', score: 96, note: 'Pengurangan & pemulihan stok varian (erpOrderStockRestore) terkunci transaksi SQL FOR UPDATE dengan audit log stock_movements.' };
+    res.erp_sync_logistik = { status: 'PASSED', score: 94, note: 'Status pengiriman di shipments & orders sinkron dengan timeline di tracking.php serta order_status_history.' };
+    res.erp_sync_keuangan = { status: 'PASSED', score: 96, note: 'Pembayaran Lunas, refund, & pengeluaran dihitung oleh satu sumber tunggal includes/finance.php sehingga laporan & ekspor selalu konsisten.' };
+    return res;
+  }
+
   if (projectId === 'project-r5a-kelompok-1') {
     // Kelas R5A - Kelompok 1 (Web FilosofiKopi): 76 / 100 - Grade B+
     const res = createBase(94, 'Aplikasi web e-commerce FilosofiKopi aktif di InfinityFree (42web.io).');
@@ -3052,6 +3103,63 @@ const RAW_PRESET_PROJECTS = [
       ],
       finalVerdict: 'DITERIMA SEBAGAI PROYEK KERJA PRAKTIK (LULUS EVALUASI KUALITAS)',
       recommendations: 'Kelompok 8 Kelas R5A dinyatakan lulus evaluasi KP (Nilai 78, Grade B+). Seluruh anggota kelompok diwajibkan menyelesaikan PR pemahaman logika kode sebelum sidang pertanggungjawaban akademik.'
+    }
+  },
+
+  // 0f-10. Kelas R5A - Kelompok 10 (Djakarta Parfum)
+  {
+    id: 'project-r5a-kelompok-10',
+    isGroup: true,
+    groupType: 'Kerja Praktik (KP)',
+    classGroup: 'Kelas R5A',
+    groupNumber: 'Kelompok 10',
+    studentName: 'Kelompok 10 - Djakarta Parfum (Diva Nur Aulia)',
+    studentNim: '202433500033',
+    teamMembers: [
+      { nim: '202433500033', name: 'Diva Nur Aulia' }
+    ],
+    courseName: 'Kerja Praktik (KP)',
+    prodi: 'Sistem Informasi',
+    academicYear: '2024-2026 / Semester 5',
+    projectName: 'Djakarta Parfum - Website E-Commerce Parfum Berbasis PHP dan MySQL',
+    targetUrl: 'https://djakartaparfum.infinityfreeapp.com/',
+    adminUrl: 'https://djakartaparfum.infinityfreeapp.com/admin/login.php',
+    orderUrl: 'https://djakartaparfum.infinityfreeapp.com/katalog.php',
+    portals: [
+      { title: 'Storefront Djakarta Parfum', url: 'https://djakartaparfum.infinityfreeapp.com/', badge: 'InfinityFree Live' },
+      { title: 'Katalog Parfum & Refill', url: 'https://djakartaparfum.infinityfreeapp.com/katalog.php', badge: 'Katalog & Varian' },
+      { title: 'Panel Admin ERP', url: 'https://djakartaparfum.infinityfreeapp.com/admin/login.php', badge: 'Admin RBAC' },
+      { title: 'Repositori GitHub', url: 'https://github.com/Dipaa421/Djakarta-Parfum', badge: 'GitHub' }
+    ],
+    demoCredentials: {
+      admin: { username: 'AdminParfum', password: 'pwAdmin 123 (catatan laporan tertulis: pwadmin 123)' },
+      user: { username: 'Dipa / divanuraulia04@gmail.com (atau Daftar Baru di user/daftar.php)', password: 'Dipa1234' }
+    },
+    githubRepoUrl: 'https://github.com/Dipaa421/Djakarta-Parfum',
+    hostingPlatform: 'InfinityFree',
+    framework: 'PHP 8.1+ Native, HTML, CSS, JavaScript, Bootstrap & MySQL/MariaDB',
+    evaluationDate: '2026-12-26',
+    scores: generateGroupSpecificScores('project-r5a-kelompok-10', 'Djakarta Parfum'),
+    lecturerNotes: 'PENILAIAN AUDIT LIVE & GITHUB (26 Des 2026 — Skor 94 / Grade A): Karya Diva Nur Aulia sangat matang dan terstruktur (137 file PHP, 516 PDO prepared statements, 0 SQL interpolasi, proteksi CSRF di 51 file, bcrypt password_verify, serta row lock FOR UPDATE untuk stok & checkout). Seluruh 17 rute publik & 8 modul Admin ERP (/admin/dashboard.php, produk, stok 145KB, crm, laporan, analitik, pengembalian, pengaturan) aktif HTTP 200 dengan 30/30 gambar termuat bersih. Catatan kecil: (1) password demo admin di live DB memakai huruf besar "pwAdmin 123" (bukan "pwadmin 123"), dan (2) akun demo user Dipa/divanuraulia04@gmail.com gagal login pada uji live sehingga perlu daftar mandiri.',
+    vulnerabilities: [],
+    descriptiveEvaluation: {
+      evaluator: 'Faik Bajsair, S.Kom., M.Kom.',
+      prodi: 'Program Studi Sistem Informasi',
+      academicRole: 'Dosen Penguji / Academic Quality Analyst',
+      executiveSummary: 'Aplikasi Djakarta Parfum oleh Diva Nur Aulia (Kelas R5A Kelompok 10) meraih Nilai 94 / 100 (Grade A — 39 Tuntas, 1 Sebagian, 0 Belum Ada). Dari hasil audit 137 file PHP di repositori GitHub dan pengujian langsung di https://djakartaparfum.infinityfreeapp.com/, arsitektur sistem sangat unggul: seluruh kueri database memakai PDO prepared statements (516 kali, 0 interpolasi SQL), proteksi CSRF konsisten, hashing bcrypt + lockout brute-force, transaksi stok atomik FOR UPDATE (pemisahan varian ml refill vs pcs botol), modul RMA retur, CRM leads/segmentasi otomatis, hingga mesin laporan keuangan tunggal berbasis kas.',
+      businessModelEvaluation: 'Model bisnis toko parfum dengan diferensiasi format Parfum Refill (varian racikan/alkohol & ukuran ml) serta Parfum Botol/Kemasan sangat realistis, didukung jam operasional toko, tester di gerai, voucher promo, COD, dan QRIS.',
+      technicalArchitectureEvaluation: 'Struktur kode terpecah rapi ke dalam modul includes/ (erp_core.php, erp_returns.php, finance.php, rbac.php, variants.php) tanpa membocorkan kredensial InfinityFree di hosting-config.php. Checkout menghitung ulang semua subtotal, voucher, ongkir, dan stok di server dalam satu transaksi SQL dengan token sekali pakai.',
+      strengths: [
+        'Keamanan kode superior: 516 PDO prepared statements, 0 SQL string interpolation, 51 file berproteksi CSRF, bcrypt password_verify, lockout login 5x gagal, serta zero leaked secrets di GitHub',
+        'Kelengkapan penuh 100% fitur Frontend 1 & 2 (Tentang, Kontak DB, FAQ, S&K/Privasi CMS, Blog CMS, Testimoni, Promo Voucher, Wishlist DB, Katalog Aroma/Merek/Varian, Lacak Pesanan tamu + 4 digit HP)',
+        'Integrasi ERP Backend sangat mendalam: mutasi stok atomik FOR UPDATE (stock_movements), pemulihan stok otomatis saat batal, RMA retur berbatas jendela waktu, CRM leads & LTV otomatis, analitik grafik SVG, serta ekspor keuangan Excel/PDF'
+      ],
+      weaknesses: [
+        'Akun demo user (Dipa / divanuraulia04@gmail.com) gagal masuk saat pengujian live sehingga pengujian akun pelanggan mengandalkan fitur registrasi baru (user/daftar.php)',
+        'Kredensial demo admin pada pengumpulan tertulis huruf kecil ("pwadmin 123"), sedangkan password aktif di database live adalah "pwAdmin 123" (sesuai database/buat_adminparfum.sql)'
+      ],
+      finalVerdict: 'SANGAT MEMUASKAN (GRADE A / 94 — SIAP PRODUKSI & TELADAN KEAMANAN ERP)',
+      recommendations: 'Kelompok 10 Kelas R5A meraih Nilai 94 (Grade A). Pastikan akun demo pelanggan Dipa diverifikasi ulang dan penulisan password demo admin disesuaikan ("pwAdmin 123") serta DP_ENV disetel "production" sebelum sidang/operasional penuh.'
     }
   },
 

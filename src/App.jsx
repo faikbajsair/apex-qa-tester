@@ -14,7 +14,7 @@ import NewProjectModal from './components/NewProjectModal';
 import AuthGateModal from './components/AuthGateModal';
 import { encryptData, decryptData } from './utils/cryptoSecurity';
 
-const PRESET_DATA_VERSION = '2026-12-14-rev1-fix-v2';
+const PRESET_DATA_VERSION = '2026-12-26-r5a-k10';
 
 function reconcileProjectsWithPresets(rawList, forceSync = false) {
   const list = Array.isArray(rawList) ? rawList : [];
